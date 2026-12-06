@@ -6,12 +6,12 @@ import conta_ftp
 import enderecos
 import fator
 import idioma
+import tema
 from auditoria import auditar
-from cena import cena
 from config import CFG, FALHAS_MAX, NOME, VALIDADE_CADASTRO, VALIDADE_ETAPA
 from icones import icone
 from idioma import t
-from pagina import e, pagina, prazo_da_sessao, troca_de_idioma
+from pagina import e, pagina, prazo_da_sessao, preferencias
 from senha import senha_confere
 from sessao import (bloqueado, buscar_etapa, buscar_sessao, criar_etapa, criar_sessao, encerrar_etapa, encerrar_sessao,
                     encerrar_sessoes_de, encerrar_sessoes_do_usuario, quem, registrar_falha, token_formulario,
@@ -33,24 +33,19 @@ def cookie_da_etapa(token, prazo=VALIDADE_ETAPA):
 
 def moldura(pedido, codigo, titulo, acesso, extras=()):
     """A tela de quem ainda não entrou: a marca de um lado e, do outro, o que `acesso` pede."""
-    pedido.enviar(codigo, pagina(titulo, f'''<div class="entrada">
-<section class="entrada-marca" aria-label="AllSafe FTP">
-<p class="entrada-nome"><img src="/marca/logo-320.png" alt="ALL-SAFE" width="56" height="56">AllSafe FTP</p>
-<div class="entrada-texto">
+    pedido.enviar(codigo, pagina(titulo, f'''<section class="porta-marca" aria-label="ALL SAFE FTP">
+<p class="entrada-nome"><img src="/marca/logo-320.png" alt="ALL-SAFE" width="56" height="56">ALL SAFE FTP</p>
 <p class="entrada-chamada">{t('Backups e arquivos, guardados em um lugar só.')}</p>
 <ul class="entrada-pontos">
-<li>{icone('equipamento')}{t('Equipamentos de rede, câmeras, sistemas e arquivos de pessoas e empresas')}</li>
-<li>{icone('pasta')}{t('Cada conta presa na própria pasta')}</li>
-<li>{icone('cadeado')}{t('Painel só por HTTPS, atrás do nginx')}</li>
-<li>{icone('relogio')}{t('Sessão encerrada depois de {prazo} sem uso', prazo=prazo_da_sessao())}</li>
+<li>{t('Equipamentos de rede, câmeras, sistemas e arquivos de pessoas e empresas')}</li>
+<li>{t('Cada conta presa na própria pasta')}</li>
+<li>{t('Painel só por HTTPS, atrás do nginx')}</li>
+<li>{t('Sessão encerrada depois de {prazo} sem uso', prazo=prazo_da_sessao())}</li>
 </ul>
-</div>
-{cena()}
 </section>
-<section class="entrada-acesso">
+<section class="acesso vidro">
 {acesso}
-</section>
-</div>''', porta=True), extras=extras)
+</section>''', porta=True), extras=extras)
 
 
 def tela_entrada(pedido, codigo=200, erro='', extras=()):
@@ -70,7 +65,7 @@ def tela_entrada(pedido, codigo=200, erro='', extras=()):
 <button type="submit">{t('Entrar')}</button>
 </form>
 <p class="nota">{t('Uso restrito a quem foi autorizado. As tentativas de entrada ficam registradas.')}</p>
-{troca_de_idioma('token', ficha)}''', extras)
+{preferencias('token', ficha)}''', extras)
 
 
 def sem_aparelho(etapa):
@@ -301,6 +296,14 @@ def idioma_da_entrada(pedido, formulario):
     novo = formulario.get('idioma', '')
     if novo in idioma.IDIOMAS and token_formulario_valido(formulario.get('token', '')):
         return pedido.redirecionar('/entrar', (('Set-Cookie', idioma.cookie(novo)),))
+    return pedido.redirecionar('/entrar')
+
+
+def tema_da_entrada(pedido, formulario):
+    """Troca de tema de quem ainda não entrou, com o token do formulário de entrada, como a do idioma."""
+    novo = formulario.get('tema', '')
+    if novo in tema.TEMAS and token_formulario_valido(formulario.get('token', '')):
+        return pedido.redirecionar('/entrar', (('Set-Cookie', tema.cookie(novo)),))
     return pedido.redirecionar('/entrar')
 
 

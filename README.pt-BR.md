@@ -12,7 +12,7 @@
 
 Desenvolvido pela [allsafe.inf.br](https://allsafe.inf.br) · [github.com/allsafe-inf](https://github.com/allsafe-inf)
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-1.17.0-blue)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-1.18.0-blue)
 ![Status](https://img.shields.io/badge/status-est%C3%A1vel-brightgreen)
 ![Suporte](https://img.shields.io/badge/suporte-LTS-blue)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-Apache--2.0-blue)](LICENSE)
@@ -25,9 +25,9 @@ Desenvolvido pela [allsafe.inf.br](https://allsafe.inf.br) · [github.com/allsaf
 ![Bash](https://img.shields.io/badge/Bash-5.2-4eaa25?logo=gnubash&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.13-3776ab?logo=python&logoColor=white)
 
-<a href="doc/pt-BR/imagens/painel-principal.png"><img src="doc/pt-BR/imagens/painel-principal.png" alt="Aba Visão geral com o menu à esquerda, em dois grupos, a faixa Servidor FTP, que diz No ar e TLS obrigatório no login, as quatro medidas Usuários, Espaço usado, Último envio e Certificado do FTP, cada uma com o atalho para o detalhe, o cartão Servidor e containers, com o processador e a memória do servidor e dos containers, a faixa Envio aos destinos, com os destinos ligados, os enviados, a fila e os não enviados, os gráficos Arquivos recebidos por dia, Último envio por usuário e Espaço por pasta, o cartão Atividade recente, com os seis últimos registros, e o cartão Dados para configurar o equipamento" width="100%"></a>
+<a href="doc/pt-BR/imagens/painel-principal.png"><img src="doc/pt-BR/imagens/painel-principal.png" alt="Aba Visão geral com a barra lateral de vidro à esquerda, a barra de cima com a busca, o estado do FTP, o sino, o tema, o idioma e o perfil, a faixa O que pede ação, o mapa do servidor e dos equipamentos, com o escudo no centro e cada usuário do FTP ligado a ele por um traço, os gráficos Arquivos recebidos por dia e Servidor e containers, a faixa Envio aos destinos e os cartões Dados para configurar o equipamento e Atividade recente" width="100%"></a>
 
-<sub><b>v1.15.0</b> · painel web, aba Visão geral · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · painel web, aba Visão geral · captura de 2026-12-06</sub>
 
 <!-- diagrama: doc/pt-BR/diagramas/visao-geral-diagrama.mmd -->
 ```mermaid
@@ -71,7 +71,7 @@ flowchart LR
 
 Um servidor de arquivos para guardar, em um lugar só, backups e arquivos: a cópia de segurança da configuração de roteadores, switches, OLTs e rádios, as gravações de câmeras e gravadores que salvam por FTP, e os arquivos de empresas e de pessoas. Cada conta entra com usuário e senha, só enxerga a própria pasta e, no padrão, só consegue entrar por conexão criptografada. As contas são criadas pelo navegador, em um **painel web seguro**, ou pela linha de comando. No mesmo painel, os arquivos recebidos são consultados e **baixados pelo navegador**, por quem administra e pelo dono dos arquivos, que entra com o usuário e a senha do FTP e vê só a própria pasta; com a permissão do administrador, o dono também **envia arquivo pelo navegador**. Cada conta pode ter a pasta escolhida por quem administra.
 
-São **três containers**: o servidor FTP, o painel e o **nginx**, a única porta de entrada do painel. O FTP usa o banco local **PureDB** em vez de PostgreSQL: menos memória, menos superfície de ataque e autenticação sem latência de rede. O painel é pequeno de propósito: administradores com usuário e senha, sem JavaScript, sem acesso ao Docker e sem porta de rede própria; quem fala HTTPS com o navegador é o nginx, que confere a rede de origem e o volume de pedidos antes de repassar. Nos três, o sistema de arquivos raiz é somente leitura, as `capabilities` são mínimas e os segredos ficam fora da imagem e do Git.
+São **três containers**: o servidor FTP, o painel e o **nginx**, a única porta de entrada do painel. O FTP usa o banco local **PureDB** em vez de PostgreSQL: menos memória, menos superfície de ataque e autenticação sem latência de rede. O painel é pequeno de propósito: administradores com usuário e senha, com um único script opcional, sem acesso ao Docker e sem porta de rede própria; quem fala HTTPS com o navegador é o nginx, que confere a rede de origem e o volume de pedidos antes de repassar. Nos três, o sistema de arquivos raiz é somente leitura, as `capabilities` são mínimas e os segredos ficam fora da imagem e do Git.
 
 | | |
 |---|---|
@@ -103,6 +103,7 @@ São **três containers**: o servidor FTP, o painel e o **nginx**, a única port
 | **IPv6, se você quiser** | Desligado por padrão. Com `REDE_IPV6=sim`, o FTP e o painel atendem também por IPv6, com a mesma regra de rede privada do IPv4 |
 | **Só o painel publicado, se quiser** | O painel pode ser aberto por um proxy ou túnel do próprio servidor, com o FTP fechado na rede privada; o endereço do cliente só é aceito do proxy declarado |
 | **Painel web seguro** | Cria, troca a senha e remove usuários pelo navegador: só HTTPS, sessão que encerra com 4 horas sem uso, bloqueio depois de cinco senhas erradas e registro de cada ação |
+| **Painel de vidro** | Barra lateral flutuante, que recolhe para só os ícones e vira tab bar no celular, e barra de cima com busca, estado do FTP, sino de alertas, tema claro, escuro ou do sistema, idioma e perfil. A Visão geral traz o mapa do servidor e dos equipamentos: cada usuário do FTP é um equipamento, e o traço diz há quanto tempo chegou o último arquivo |
 | **Segundo fator na entrada do painel** | Obrigatório por padrão para toda conta do painel, administrador e usuário do FTP: depois da senha, o painel pede o código de seis dígitos de um aplicativo autenticador (TOTP). Quem ainda não cadastrou cadastra na própria entrada, por código QR. Só no painel: o FTP não muda |
 | **Arquivos pelo navegador** | O administrador navega, envia, baixa, renomeia e apaga; o dono dos arquivos entra com o usuário e a senha do FTP, vê só a própria pasta e faz o que o perfil dele deixa. Enviar pelo painel depende de permissão dada a cada usuário |
 | **Outras pastas por conta** | O administrador libera a uma conta, só no painel, pastas além da dela, cada uma com a permissão própria: leitura, envio ou completo. Serve para a pasta comum a vários usuários e para a conta de consulta. A pasta do cadastro continua privada, e o FTP não muda |
@@ -138,7 +139,7 @@ O painel web, aba por aba. A aba Visão geral é a imagem do topo desta página,
 | <a href="doc/pt-BR/imagens/aba-administradores.png"><img src="doc/pt-BR/imagens/aba-administradores.png" alt="Aba Usuários com três administradores no começo da lista, admin, com a etiqueta você, noc-plantao e suporte, cada um com o perfil Administrador, as sessões abertas e as ações Trocar senha, Trocar nome e Remover, e, abaixo deles, os usuários do FTP" width="100%"></a> | <a href="doc/pt-BR/imagens/aba-meus-arquivos.png"><img src="doc/pt-BR/imagens/aba-meus-arquivos.png" alt="Tela Meus arquivos do usuário olt-centro, de perfil Completo, com as pastas 2026-09 e 2026-10 e um arquivo de configuração, o aviso da limpeza automática acima da lista, os botões Abrir ou Baixar, Renomear e Apagar em cada linha, os cartões Nova pasta e Enviar arquivo e, no menu, só a aba Meus arquivos, os botões PT, EN e ES, o nome do usuário e o botão Sair" width="100%"></a> |
 | **Administradores** — ficam na aba Usuários, cada pessoa com o próprio nome e a própria senha | **Meus arquivos** — o usuário do FTP vê a própria pasta e faz nela o que o perfil dele deixa |
 
-<sub><b>v1.15.0</b> · painel web, uma foto por aba · capturas de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · painel web, uma foto por aba · capturas de 2026-12-06</sub>
 
 Todas as telas, menu por menu, com a explicação de cada uma: [fotos da aplicação](doc/pt-BR/aplicacao/README.md).
 
@@ -193,7 +194,7 @@ Para atender a rede interna, ajuste no `.env` (modelo em [`.env.example`](.env.e
 | Deixar um usuário enviar arquivo pelo navegador | pelo painel, aba Usuários, **Editar**, caixa **Permitir que este usuário envie arquivo pelo painel**, ou `./manage-user.sh limites backup-olt enviar=1`: veja [Enviar arquivo pelo painel](doc/pt-BR/painel.md#enviar-arquivo) |
 | Dar a um usuário acesso a outra pasta, só leitura ou mais | pelo painel, aba Usuários, **Editar**, cartão **Outras pastas**, ou `./manage-user.sh outras backup-olt comum/relatorios leitura`: veja [Outras pastas](doc/pt-BR/painel.md#outras-pastas) |
 | Guardar só os arquivos mais novos de uma conta | pelo painel, aba Usuários, **Editar**, cartão **Limpeza automática**, ou `./manage-user.sh retencao backup-olt ultimos=30`: veja [Limpeza automática](doc/pt-BR/painel.md#limpeza) |
-| Mandar os arquivos de uma pasta para um S3, um remoto do rclone ou o Telegram | pelo painel, aba Destinos, **Configurar** no cartão do destino; para um arquivo só, aba Arquivos, botão **Telegram**, **rclone** ou **S3** na linha dele: veja [Destinos](doc/pt-BR/painel.md#destinos) |
+| Mandar os arquivos de uma pasta para um S3, um remoto do rclone ou o Telegram | pelo painel, aba Destinos, **Configurar** no cartão do destino; para um arquivo só, aba Arquivos, botão **Telegram**, **rclone** ou **S3**, no menu **⋯** (Mais ações) da linha dele: veja [Destinos](doc/pt-BR/painel.md#destinos) |
 | Mandar a cópia do sistema inteiro para um S3 | pelo painel, aba Destinos, abra o cartão **Cópia do sistema**, **Configurar** e **Copiar e enviar agora**: veja [Cópia do sistema para o S3](doc/pt-BR/painel.md#copia-do-sistema) |
 | Bloquear um endereço ou um prefixo | pelo painel, aba Bloqueios, **Bloquear endereço**, ou `./manage-user.sh endereco-bloquear 203.0.113.7 30`: veja [bloqueio por endereço](doc/pt-BR/seguranca.md#bloqueio-por-endereco) |
 | Criar uma pasta e prender um usuário a ela | pelo painel, aba Arquivos, **Nova pasta** e **Novo usuário nesta pasta**, ou `./manage-user.sh add olt01 clientes/olt-01` |
@@ -598,7 +599,7 @@ O mapa mostra as peças e os volumes. A configuração, os segredos e o registro
 - **Imagens:** [`Dockerfile`](Dockerfile) com três alvos sobre o mesmo `debian:trixie-slim` (Debian 13), fixado por digest: `ftp` (`pure-ftpd` e o usuário `ftpdata`, uid e gid **10000**), `painel` (o mesmo, com `python3`) e `nginx` (só `nginx` e `openssl`, com o usuário `frente`, uid e gid **10001**). As três levam o `LICENSE` e o `NOTICE` do projeto em `/usr/share/doc/allsafe-ftp-stack/`.
 - **Entrypoint do FTP:** [`ftp/entrypoint.sh`](ftp/entrypoint.sh) cria o usuário inicial uma vez e aplica a senha do segredo quando ela muda, gera o certificado autoassinado na primeira subida e executa o `pure-ftpd`.
 - **Entrypoint do painel:** [`painel/entrypoint.sh`](painel/entrypoint.sh) confere a rede privada, gera o certificado do painel, prepara a pasta do nginx e executa o [`painel/servidor.py`](painel/servidor.py), o ponto de entrada dos módulos do painel.
-- **Entrypoint do nginx:** [`nginx/entrypoint.sh`](nginx/entrypoint.sh) recusa rodar como `root`, confere a rede privada, monta a configuração a partir de [`nginx/nginx.conf.modelo`](nginx/nginx.conf.modelo) e executa o `nginx`, que também entrega os arquivos estáticos de [`web/`](web/): a folha de estilo e a marca.
+- **Entrypoint do nginx:** [`nginx/entrypoint.sh`](nginx/entrypoint.sh) recusa rodar como `root`, confere a rede privada, monta a configuração a partir de [`nginx/nginx.conf.modelo`](nginx/nginx.conf.modelo) e executa o `nginx`, que também entrega os arquivos estáticos de [`web/`](web/): a folha de estilo, o script opcional, o fundo, as fontes e a marca.
 
 </details>
 
@@ -647,7 +648,7 @@ Medido em 2026-10-05, na versão `0.32.0`, com os três containers em repouso, n
 - **Total em repouso:** cerca de 19 MiB de memória e processador perto de zero.
 - **Resposta do painel:** a tela de entrada, com uma conexão HTTPS nova a cada pedido, respondeu em 2,8 ms na mediana de 30 pedidos (de 2,4 ms a 3,8 ms).
 - **Frente web, medida em 2026-10-07, na versão `0.42.0`:** a tela de entrada inteira (página, estilo e três imagens) chegou em 8,8 ms por uma conexão só, em HTTP/2; antes eram 11,0 ms em cinco conexões. O estilo passou de 6957 para 2175 bytes na rede. O clique feito depois de 20 e de 45 segundos parado levou 0,8 ms, pela mesma conexão; antes, 2,0 ms, com conexão nova. A memória do nginx ficou em 3,5 MiB.
-- **Sem dependência de terceiros:** o painel não instala pacote do PyPI e não tem JavaScript; o que há para atualizar é a imagem base e os pacotes do Debian.
+- **Sem dependência de terceiros:** o painel não instala pacote do PyPI e só tem um script opcional, o dele; o que há para atualizar é a imagem base e os pacotes do Debian.
 - **Tamanho do código, na versão `0.51.0`:** 7302 linhas de Python em 30 módulos, das quais 1750 são o catálogo dos textos em inglês, 1073 de CSS, 7710 de Bash e 708 de Perl, contando a bateria de testes.
 - **De onde vem o peso das imagens:** da base `debian:13-slim`, com 119 MB, comum às três.
 - **Imagem do FTP, medida em 2026-10-09, na versão `0.48.0`:** passou de 208 MB para 218 MB com o `age`, que cifra a cópia de segurança. As outras duas não mudaram, e nada novo é instalado no host.
@@ -724,7 +725,7 @@ Cada perfil amplia a faixa passiva junto com `FTP_MAX_CLIENTS`: ajuste o firewal
 - **Cópia de segurança cifrada:** o `scripts/backup.sh` cifra com a chave pública de `.secrets/` e nada sem cifra chega ao disco; só a chave privada abre a cópia. Veja [a chave da cópia](doc/pt-BR/backup.md#chave).
 - nginx na frente do painel: é a única porta publicada, roda sem `root` e sem `capability`, aceita só as redes de `PAINEL_REDES_PERMITIDAS` e limita pedidos e conexões por endereço.
 - **Normas seguidas:** FTP sobre TLS, TLS 1.2 e 1.3, HTTP, cookie, download, `security.txt` e `robots.txt` conferidos contra as RFCs, com a situação de cada uma. Veja [conformidade com as RFCs](doc/pt-BR/seguranca.md#conformidade-rfc).
-- Painel só por HTTPS e só de rede privada: senha guardada como hash `scrypt`, sessão que encerra com 4 horas sem uso e em 12 horas de qualquer forma, bloqueio depois de cinco senhas erradas, proteção contra CSRF, sem JavaScript, sem acesso ao Docker e com registro de cada ação. Veja [doc/pt-BR/painel.md](doc/pt-BR/painel.md#protecoes).
+- Painel só por HTTPS e só de rede privada: senha guardada como hash `scrypt`, sessão que encerra com 4 horas sem uso e em 12 horas de qualquer forma, bloqueio depois de cinco senhas erradas, proteção contra CSRF, um único script opcional, sem acesso ao Docker e com registro de cada ação. Veja [doc/pt-BR/painel.md](doc/pt-BR/painel.md#protecoes).
 - Logs rotacionados (`max-size: 10m`, `max-file: 3`).
 
 </details>
@@ -751,7 +752,7 @@ A bateria sobe uma instância de teste separada, em `127.0.0.2`, e a remove ao t
 
 ## 🗂️ Estrutura de arquivos
 
-Na raiz ficam o `compose.yaml`, o `Dockerfile` e os comandos do dia a dia (`deploy.sh`, `manage-user.sh`). Cada serviço tem a pasta dele, com o que vai dentro da imagem: `ftp/`, `painel/` e `nginx/`; `web/` guarda os arquivos estáticos que o nginx entrega, com a logo e o ícone em `web/marca/`; `scripts/` tem o que roda fora dos containers; `tests/` tem a bateria de testes. O `LICENSE`, o `NOTICE` e o `MARCA.md` dizem a licença do código, a autoria e a regra da marca.
+Na raiz ficam o `compose.yaml`, o `Dockerfile` e os comandos do dia a dia (`deploy.sh`, `manage-user.sh`). Cada serviço tem a pasta dele, com o que vai dentro da imagem: `ftp/`, `painel/` e `nginx/`; `web/` guarda os arquivos estáticos que o nginx entrega, com o script opcional em `web/vidro.js`, o fundo em `web/fundo/`, as fontes em `web/fontes/` e a logo e o ícone em `web/marca/`; `scripts/` tem o que roda fora dos containers; `tests/` tem a bateria de testes. O `LICENSE`, o `NOTICE` e o `MARCA.md` dizem a licença do código, a autoria e a regra da marca.
 
 <details>
 <summary>Arquivo por arquivo — clique para expandir</summary>
@@ -779,6 +780,9 @@ Na raiz ficam o `compose.yaml`, o `Dockerfile` e os comandos do dia a dia (`depl
 | [`nginx/entrypoint.sh`](nginx/entrypoint.sh) | Confere a rede privada, monta a configuração e executa o nginx |
 | [`nginx/saude.sh`](nginx/saude.sh) | Healthcheck do nginx: pede `/saude` por HTTPS, de ponta a ponta |
 | [`web/estilo.css`](web/estilo.css) | Aparência do painel, entregue direto pelo nginx |
+| [`web/vidro.js`](web/vidro.js) | Script opcional do painel: troca o tema na hora, lembra a barra recolhida, filtra a busca enquanto se digita e marca a linha selecionada; sem ele, tudo funciona. Entregue direto pelo nginx |
+| [`web/fundo/`](web/fundo/) | O fundo de seda, um papel para cada tema, e o traço de circuito, entregues direto pelo nginx |
+| [`web/fontes/`](web/fontes/) | Fontes Inter e Inter Display em subconjunto latino, com a licença SIL Open Font License 1.1 em `OFL.txt`, entregues direto pelo nginx |
 | [`web/robots.txt`](web/robots.txt) | Aviso aos robôs de busca de que nada do painel é para indexar, entregue direto pelo nginx |
 | [`web/marca/`](web/marca/) | Logo e ícone do painel, entregues direto pelo nginx: seis arquivos prontos e, em `fonte/`, as duas artes de origem |
 | [`scripts/painel-senha.sh`](scripts/painel-senha.sh) | Recupera o acesso ao painel pelo host: define a senha de um administrador ou cria o administrador, gravando só o hash |
@@ -843,7 +847,7 @@ O plano de criação e mudança da stack (fases, testes, evidências e progresso
 
 ## 🏷️ Versão
 
-**1.17.0**, registrada em [`VERSION`](VERSION). Mudanças por versão em [`CHANGELOG.md`](CHANGELOG.md). Cada versão publicada tem uma tag `vX.Y.Z` e uma Release no [repositório oficial](https://github.com/allsafe-inf/allsafe-ftp-stack/releases), o da empresa; o espelho na conta pessoal recebe a mesma versão em seguida.
+**1.18.0**, registrada em [`VERSION`](VERSION). Mudanças por versão em [`CHANGELOG.md`](CHANGELOG.md). Cada versão publicada tem uma tag `vX.Y.Z` e uma Release no [repositório oficial](https://github.com/allsafe-inf/allsafe-ftp-stack/releases), o da empresa; o espelho na conta pessoal recebe a mesma versão em seguida.
 
 A versão avança a cada publicação, sempre no número do meio (`1.1.0`, `1.2.0`) ou no primeiro: o número de correção fica em zero. `0.x` foi a fase de construção; **a `1.0.0` é a primeira versão pronta para produção** e abre a linha de longo prazo (LTS) `1.x`. As versões foram renumeradas em 2026-10-11: o [`CHANGELOG.md`](CHANGELOG.md) traz o que mudou em cada uma e a tabela com os números de antes.
 

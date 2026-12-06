@@ -15,7 +15,7 @@ for trecho in 'Uso próprio' 'Contrato ou venda para terceiros' 'um pedido só' 
 done
 codigo=0; sem=""
 for arquivo in Dockerfile compose.yaml deploy.sh manage-user.sh scripts/*.sh ftp/*.sh painel/*.sh painel/*.py nginx/*.sh nginx/*.conf \
-  nginx/*.modelo web/*.css tests/*.sh tests/etapas/*.sh; do
+  nginx/*.modelo web/*.css web/*.js tests/*.sh tests/etapas/*.sh; do
   codigo=$((codigo + 1)); head -n 2 "$arquivo" | grep -q -F 'SPDX-License-Identifier: Apache-2.0' || sem+="$arquivo "
 done
 ev=""; ok=0

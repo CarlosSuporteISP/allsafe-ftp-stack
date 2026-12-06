@@ -221,13 +221,16 @@ def configuracao():
             versao = arq.read().strip()
     except OSError:
         versao = '?'
-    try:
-        with open(os.path.join(RAIZ, 'ESTILO'), encoding='ascii') as arq:
-            estilo = arq.read(64).strip()
-    except (OSError, ValueError):
-        estilo = ''
-    if not re.fullmatch(r'[0-9a-f]{12}', estilo):
-        estilo = ''
+    marcas = {}
+    for arquivo in ('ESTILO', 'VIDRO'):   # a marca de versão do estilo e a do script de realce
+        try:
+            with open(os.path.join(RAIZ, arquivo), encoding='ascii') as arq:
+                marcas[arquivo] = arq.read(64).strip()
+        except (OSError, ValueError):
+            marcas[arquivo] = ''
+        if not re.fullmatch(r'[0-9a-f]{12}', marcas[arquivo]):
+            marcas[arquivo] = ''
+    estilo, vidro = marcas['ESTILO'], marcas['VIDRO']
     return {
         'ip_publico': publico,
         'redes': redes,
@@ -268,6 +271,7 @@ def configuracao():
         'pasta_host': amb('PAINEL_PASTA_DADOS', 'DATA_DIR/dados').rstrip('/'),
         'versao': versao,
         'estilo': estilo,
+        'vidro': vidro,
     }
 
 

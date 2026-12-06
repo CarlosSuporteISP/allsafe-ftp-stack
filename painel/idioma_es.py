@@ -34,6 +34,15 @@ ES = {
         'Este administrador ya no existe.',
     'Senha trocada':
         'Contraseña cambiada',
+    'Tema claro': 'Tema claro',
+    'Tema escuro': 'Tema oscuro',
+    'Tema do sistema': 'Tema del sistema',
+    'Tema das telas': 'Tema de las pantallas',
+    'Tema não aceito.': 'Tema no aceptado.',
+    'Mais ações':
+        'Más acciones',
+    'Mais ações de {nome}':
+        'Más acciones de {nome}',
     'Trocar nome':
         'Cambiar nombre',
     'Remover administrador':
@@ -1061,10 +1070,6 @@ ES = {
         'leyendo',
     'topo em {velocidade}':
         'tope en {velocidade}',
-    'Processador do servidor':
-        'Procesador del servidor',
-    'Memória do servidor':
-        'Memoria del servidor',
     'sem leitura':
         'sin lectura',
     'Processador dos containers':
@@ -1073,8 +1078,6 @@ ES = {
         'Memoria de los contenedores',
     'Servidor e containers':
         'Servidor y contenedores',
-    'ver o servidor':
-        'ver el servidor',
     'núcleos':
         'núcleos',
     'núcleo':
@@ -1354,8 +1357,6 @@ ES = {
         'Editar',
     'Remover':
         'Eliminar',
-    'Nenhum usuário ainda.':
-        'Ningún usuario todavía.',
     'Dispensado do TLS pelo administrador, em Editar ou ao criar: a senha e os arquivos desse usuário '
     'trafegam em texto puro.':
         'Dispensado del TLS por el administrador, en Editar o al crear: la contraseña y los archivos de ese '
@@ -1670,16 +1671,10 @@ ES = {
     'não entra.':
         'Cuenta lo que está en las carpetas ahora, por la fecha de cada archivo: lo que fue borrado o '
         'sustituido no entra.',
-    'Último envio por usuário':
-        'Último envío por usuario',
     'ver os usuários':
         'ver los usuarios',
-    'Espaço por pasta':
-        'Espacio por carpeta',
     'ver as pastas':
         'ver las carpetas',
-    'não lido':
-        'no leído',
     'não foi possível ler o certificado':
         'no fue posible leer el certificado',
     'vencido há {dias} dias':
@@ -1690,40 +1685,20 @@ ES = {
         'Visión general',
     'arquivos':
         'archivos',
-    'Nenhum usuário cadastrado. O primeiro é criado em <a href="/usuarios">Usuários</a>.':
-        'Ningún usuario registrado. El primero se crea en <a href="/usuarios">Usuarios</a>.',
-    'Nenhum usuário está há mais de 7 dias sem enviar.':
-        'Ningún usuario lleva más de 7 días sin enviar.',
     'Nenhuma pasta de usuário ainda.':
         'Ninguna carpeta de usuario todavía.',
     'Sem enviar há mais de 7 dias':
         'Sin enviar hace más de 7 días',
-    'As {maiores} maiores de {todas} pastas.':
-        'Las {maiores} mayores de {todas} carpetas.',
-    'Situação do servidor':
-        'Estado del servidor',
-    'conferir a segurança':
-        'revisar la seguridad',
-    'contas cadastradas no FTP':
-        'cuentas registradas en el FTP',
     'Espaço usado':
         'Espacio usado',
-    'arquivo mais novo nas pastas':
-        'archivo más nuevo en las carpetas',
     'ver os arquivos':
         'ver los archivos',
-    'conferir a impressão digital':
-        'comprobar la huella digital',
     'Atividade recente':
         'Actividad reciente',
-    'ver o log inteiro':
-        'ver el log entero',
     'Dados para configurar o equipamento':
         'Datos para configurar el equipo',
     'um usuário por equipamento ou por grupo, criado em <a href="/usuarios">Usuários</a>':
         'un usuario por equipo o por grupo, creado en <a href="/usuarios">Usuarios</a>',
-    'e mais {resto}, na aba Usuários.':
-        'y {resto} más, en la pestaña Usuarios.',
     'nas últimas 24 horas':
         'en las últimas 24 horas',
     'entre 1 e 7 dias':
@@ -1774,26 +1749,6 @@ ES = {
         'contacto de seguridad no configurado',
     'Página não encontrada':
         'Página no encontrada',
-    'OLT / rádio':
-        'OLT / radio',
-    'roteador / switch':
-        'router / switch',
-    'empresa / pessoa':
-        'empresa / persona',
-    'câmera':
-        'cámara',
-    '/olt /radio':
-        '/olt /radio',
-    '/roteador /switch':
-        '/router /switch',
-    '/empresa /pessoal':
-        '/empresa /personal',
-    '/cameras':
-        '/camaras',
-    'Pausar movimento':
-        'Pausar movimiento',
-    'Retomar movimento':
-        'Reanudar movimiento',
     'a opção está desligada (<code>FTP_TLS_EXCECOES=nao</code>)':
         'la opción está desactivada (<code>FTP_TLS_EXCECOES=nao</code>)',
     'ela só vale com <code>FTP_TLS_MODE=2</code>, e o FTP está em outro modo':
@@ -3252,6 +3207,146 @@ ES = {
         'Las listas guardan los últimos {guardados} de cada destino, y los números cuentan desde que el destino '
         'fue activado. El archivo enviado uno a uno, con los botones de destino de la pestaña Archivos, no entra '
         'en ellas. Esta pantalla solo lee: no envía, no repite ni borra nada.',
+    'Administradores':
+        'Administradores',
+    'Alertas':
+        'Alertas',
+    'Alertas, nenhum':
+        'Alertas, ninguno',
+    'Alertas, {n} pede atenção':
+        'Alertas, {n} pide atención',
+    'Alertas, {n} pedem atenção':
+        'Alertas, {n} piden atención',
+    'Buscar nesta tela':
+        'Buscar en esta pantalla',
+    'Certificado em ordem':
+        'Certificado en orden',
+    'Certificado não lido':
+        'Certificado no leído',
+    'Certificado perto de vencer':
+        'Certificado a punto de vencer',
+    'Certificado válido até':
+        'Certificado válido hasta',
+    'Certificado válido até <strong>{data}</strong>, faltam {dias} dias.':
+        'Certificado válido hasta <strong>{data}</strong>, faltan {dias} días.',
+    'Certificado vencido':
+        'Certificado vencido',
+    'Certificado vencido em':
+        'Certificado vencido el',
+    'Certificado vencido em <strong>{data}</strong>, há {dias} dias.':
+        'Certificado vencido el <strong>{data}</strong>, hace {dias} días.',
+    'Criar o primeiro usuário':
+        'Crear el primer usuario',
+    'Crie o primeiro: cada equipamento envia com o próprio usuário e a própria pasta.':
+        'Cree el primero: cada equipo envía con su propio usuario y su propia carpeta.',
+    'Crie o primeiro usuário do FTP: cada equipamento envia com o próprio usuário e a própria pasta.':
+        'Cree el primer usuario del FTP: cada equipo envía con su propio usuario y su propia carpeta.',
+    'Disco a {parte}%':
+        'Disco al {parte}%',
+    'e mais {n}':
+        'y {n} más',
+    'e mais {n} equipamento fora do mapa':
+        'y {n} equipo más fuera del mapa',
+    'e mais {n} equipamentos fora do mapa':
+        'y {n} equipos más fuera del mapa',
+    'Enviaram nos últimos 7 dias':
+        'Enviaron en los últimos 7 días',
+    'Equipamento e atividade':
+        'Equipo y actividad',
+    'faltam {dias} dias':
+        'faltan {dias} días',
+    'FTP fora do ar':
+        'FTP fuera de línea',
+    'FTP no ar':
+        'FTP en línea',
+    'FTP sem TLS':
+        'FTP sin TLS',
+    'Legenda do mapa':
+        'Leyenda del mapa',
+    '{livre} livres de {total}':
+        '{livre} libres de {total}',
+    'Mais':
+        'Más',
+    'Mais telas':
+        'Más pantallas',
+    'Mapa do servidor e dos equipamentos':
+        'Mapa del servidor y de los equipos',
+    'Nada encontrado':
+        'Nada encontrado',
+    'Nada na lista combina com a busca.':
+        'Nada en la lista coincide con la búsqueda.',
+    '{n} administrador':
+        '{n} administrador',
+    '{n} administradores':
+        '{n} administradores',
+    '{n} conta do FTP':
+        '{n} cuenta del FTP',
+    '{n} contas do FTP':
+        '{n} cuentas del FTP',
+    'Nenhum alerta agora.':
+        'Ninguna alerta por ahora.',
+    'Nenhum equipamento ainda.':
+        'Ningún equipo todavía.',
+    'Nenhum item desta pasta combina com a busca.':
+        'Ningún elemento de esta carpeta coincide con la búsqueda.',
+    'Nenhum registro combina com a busca.':
+        'Ningún registro coincide con la búsqueda.',
+    'Nenhum usuário ainda':
+        'Ningún usuario todavía',
+    'Nenhum usuário encontrado':
+        'Ningún usuario encontrado',
+    '{n} item':
+        '{n} elemento',
+    '{n} itens':
+        '{n} elementos',
+    '{nomes} entram em texto puro':
+        '{nomes} entran en texto plano',
+    '{n} sem TLS':
+        '{n} sin TLS',
+    'nunca enviou':
+        'nunca envió',
+    '{n} usuário sem enviar há mais de 7 dias':
+        '{n} usuario sin enviar desde hace más de 7 días',
+    '{n} usuários sem enviar há mais de 7 dias':
+        '{n} usuarios sin enviar desde hace más de 7 días',
+    '{n} usuário sem TLS':
+        '{n} usuario sin TLS',
+    '{n} usuários sem TLS':
+        '{n} usuarios sin TLS',
+    'O painel não consegue falar com o FTP.':
+        'El panel no logra comunicarse con el FTP.',
+    'O que pede ação':
+        'Qué pide acción',
+    'Pasta de dados':
+        'Carpeta de datos',
+    'Quem entra sem TLS manda senha e arquivos em texto puro.':
+        'Quien entra sin TLS envía contraseña y archivos en texto plano.',
+    'Recolher a barra lateral':
+        'Contraer la barra lateral',
+    'Recolher ou expandir a barra lateral':
+        'Contraer o expandir la barra lateral',
+    'Senhas e arquivos trafegam em texto puro.':
+        'Contraseñas y archivos viajan en texto plano.',
+    'Servidor e equipamentos':
+        'Servidor y equipos',
+    'Servidor FTP fora do ar':
+        'Servidor FTP fuera de línea',
+    'TLS do FTP opcional':
+        'TLS del FTP opcional',
+    'Válido até {data}, faltam {dias} dias':
+        'Válido hasta {data}, faltan {dias} días',
+    'Ver':
+        'Ver',
+    'Ver o log':
+        'Ver el registro',
+    'Ver o servidor':
+        'Ver el servidor',
+    'Ver os usuários':
+        'Ver los usuarios',
+    'Ver todos em Usuários':
+        'Ver todos en Usuarios',
+    'Visão':
+        'Resumen',
 }
 
 # Mensagem de erro do allsafe-ftp-user (ftp/usuario.sh), que fala português sem acento: a expressão que a

@@ -139,6 +139,45 @@ http {
             add_header Cache-Control no-cache always;
         }
 
+        # Realce em JavaScript do painel (web/vidro.js): opcional, a página funciona sem ele. O endereço leva ?v=<hash>.
+        location = /vidro.js {
+            root /usr/share/allsafe-nginx/web;
+            types { text/javascript js; }
+            default_type application/octet-stream;
+            charset utf-8;
+            access_log off;
+            include /etc/allsafe-nginx/cabecalhos.conf;
+            add_header Cache-Control no-cache always;
+        }
+
+        # Fundo de seda (um papel por tema) e o traço de circuito do papel: só os nomes listados aqui.
+        location ~ ^/fundo/(claro|escuro)\.jpg$ {
+            root /usr/share/allsafe-nginx/web;
+            types { image/jpeg jpg; }
+            default_type application/octet-stream;
+            access_log off;
+            include /etc/allsafe-nginx/cabecalhos.conf;
+            add_header Cache-Control no-cache always;
+        }
+        location = /fundo/circuito.svg {
+            root /usr/share/allsafe-nginx/web;
+            types { image/svg+xml svg; }
+            default_type application/octet-stream;
+            access_log off;
+            include /etc/allsafe-nginx/cabecalhos.conf;
+            add_header Cache-Control no-cache always;
+        }
+
+        # Fontes Inter (OFL 1.1, subconjunto latino): só os nomes listados aqui.
+        location ~ ^/fontes/(inter-(400|500|600|700)|inter-display-(600|700))\.woff2$ {
+            root /usr/share/allsafe-nginx/web;
+            types { font/woff2 woff2; }
+            default_type application/octet-stream;
+            access_log off;
+            include /etc/allsafe-nginx/cabecalhos.conf;
+            add_header Cache-Control no-cache always;
+        }
+
         # Aviso aos robôs de busca (RFC 9309): nada do painel é para indexar. Entregue sem sessão, como o estilo.
         location = /robots.txt {
             root /usr/share/allsafe-nginx/web;

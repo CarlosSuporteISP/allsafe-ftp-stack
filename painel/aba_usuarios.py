@@ -23,7 +23,7 @@ from estado import (bloqueios, executar_usuario, impedimento_da_pasta, pastas_do
                     usuarios, vizinhos, vizinhos_de_todos)
 from icones import icone
 from idioma import N, do_comando, t, tn
-from pagina import cabeca, como, e, pagina, quando, tamanho
+from pagina import cabeca, como, e, menu_acoes, pagina, quando, tamanho, vazio
 from sessao import sessoes_por_admin
 
 # Perfil ➜ nome na tela e o que a conta pode fazer. O administrador é do painel; os outros quatro são do FTP.
@@ -93,6 +93,8 @@ def ou_mais(parcial):
 
 def lista_usuarios(pedido, sessao, consulta, formulario, token):
     aviso = MENSAGENS.get(consulta.get('m', ''), '')
+    busca = consulta.get('q', '').strip()[:64]   # a busca da barra de cima: sem script, o formulário recarrega a lista filtrada
+    chave = busca.lower()
     linhas = []
     cadastro = usuarios()
     excecoes = CFG['tls_excecoes']
@@ -105,11 +107,13 @@ def lista_usuarios(pedido, sessao, consulta, formulario, token):
     abertas = sessoes_por_admin()
     colunas = 7 if excecoes else 6
     com_fator = fator.ligados()
-    for nome in administradores.ler():
+    for ordem, nome in enumerate(administradores.ler()):
+        if chave and chave not in nome.lower():
+            continue
         destino = urllib.parse.quote(nome)
         proprio = nome == sessao['admin']
-        acoes = (f'<a class="botao" href="/administradores/senha?admin={destino}">{icone("chave")}{t("Trocar senha")}</a> '
-                 f'<a class="botao" href="/administradores/nome?admin={destino}">{icone("lapis")}{t("Trocar nome")}</a>')
+        principal = f'<a class="botao" href="/administradores/senha?admin={destino}">{icone("chave")}{t("Trocar senha")}</a>'
+        acoes = f'<a class="botao" href="/administradores/nome?admin={destino}">{icone("lapis")}{t("Trocar nome")}</a>'
         # Ligar, só o próprio administrador; desligar, qualquer um: é a saída de quem perdeu o aparelho.
         if proprio or nome in com_fator:
             acoes += (f' <a class="botao" href="/administradores/fator?admin={destino}">'
@@ -121,11 +125,13 @@ def lista_usuarios(pedido, sessao, consulta, formulario, token):
         marca = f' <span class="etiqueta">{t("você")}</span>' if proprio else ''
         segundo = (t('segundo fator ligado') if nome in com_fator else
                    t('cadastra o segundo fator na próxima entrada') if CFG['fator_obrigatorio'] else t('sem segundo fator'))
-        linhas.append(f'<tr><td><strong>{e(nome)}</strong>{marca}<span class="perfil">{t(NOME_DO_PERFIL["administrador"])}</span></td>'
+        linhas.append(f'<tr data-busca><td><strong>{e(nome)}</strong>{marca}<span class="perfil">{t(NOME_DO_PERFIL["administrador"])}</span></td>'
                       f'<td class="suave" colspan="{colunas - 2}">'
                       f'{tn(quantas, "Painel inteiro; {n} sessão aberta", "Painel inteiro; {n} sessões abertas")}; {segundo}</td>'
-                      f'<td class="acoes">{acoes}</td></tr>')
-    for nome, pasta in cadastro.items():
+                      f'<td class="acoes">{menu_acoes(f"a{ordem}", nome, principal, acoes)}</td></tr>')
+    for ordem, (nome, pasta) in enumerate(cadastro.items()):
+        if chave and chave not in nome.lower() and chave not in pasta.lower():
+            continue
         uso = uso_da_pasta(pasta)
         destino = urllib.parse.quote(nome)
         if pasta:
@@ -138,8 +144,9 @@ def lista_usuarios(pedido, sessao, consulta, formulario, token):
         else:
             celula = f'<span class="suave">{t("fora da pasta dos dados")}</span>'
         mais = ou_mais(uso['parcial'])
-        # A ordem dos botões põe um curto ao lado de um longo: as duas linhas da coluna ficam com largura parecida.
-        acoes = f'<a class="botao" href="/usuarios/editar?usuario={destino}">{icone("lapis")}{t("Editar")}</a>'
+        # Editar fica à vista; o resto vai para o menu da linha, na ordem do mais usado para o que apaga.
+        principal = f'<a class="botao" href="/usuarios/editar?usuario={destino}">{icone("lapis")}{t("Editar")}</a>'
+        acoes = ''
         senha = f' <a class="botao" href="/usuarios/senha?usuario={destino}">{icone("chave")}{t("Trocar senha")}</a>'
         marca = (f' <span class="etiqueta" title="{t("Criado pela instalação, uma vez; removido, não volta sozinho")}">'
                  f'{t("inicial")}</span>' if nome == CFG['ftp_usuario'] else '')
@@ -167,14 +174,20 @@ def lista_usuarios(pedido, sessao, consulta, formulario, token):
         if fator.do_usuario(nome) in com_fator:
             acoes += f' <a class="botao" href="/usuarios/fator?usuario={destino}">{icone("escudo")}{t("Segundo fator")}</a>'
         acoes += senha + remover
-        linhas.append(f'<tr><td><strong>{e(nome)}</strong>{marca}'
+        linhas.append(f'<tr data-busca><td><strong>{e(nome)}</strong>{marca}'
                       f'<span class="perfil">{t(NOME_DO_PERFIL[papeis.get(nome, "completo")])}</span></td>'
                       f'<td class="pasta" data-rotulo="{t("Pasta")}">{celula}</td>'
                       f'<td data-rotulo="{t("Uso")}">{e(tamanho(uso["bytes"]))}{mais}</td>'
                       f'<td data-rotulo="{t("Arquivos")}">{uso["arquivos"]}{mais}</td>'
                       f'<td class="quando" data-rotulo="{t("Último envio")}">{e(quando(uso["ultimo"]))}</td>{coluna_tls}'
-                      f'<td class="acoes">{acoes}</td></tr>')
-    corpo = ''.join(linhas) or f'<tr><td colspan="{colunas}" class="suave">{t("Nenhum usuário ainda.")}</td></tr>'
+                      f'<td class="acoes">{menu_acoes(f"u{ordem}", nome, principal, acoes)}</td></tr>')
+    corpo = ''.join(linhas) or (vazio(colunas, 'lupa', t('Nenhum usuário encontrado'), t('Nada na lista combina com a busca.'))
+                                if busca else vazio(colunas, 'usuarios', t('Nenhum usuário ainda'),
+                                                    t('Crie o primeiro: cada equipamento envia com o próprio usuário e a própria pasta.')))
+    sem_tls_n = len(marcados)
+    resumo_u = ('<p class="resumo-u">' + f'<span class="etiqueta">{tn(len(cadastro), "{n} conta do FTP", "{n} contas do FTP")}</span>'
+                + (f'<span class="etiqueta atencao">{t("{n} sem TLS", n=sem_tls_n)}</span>' if sem_tls_n else '')
+                + f'<span class="etiqueta">{tn(len(administradores.ler()), "{n} administrador", "{n} administradores")}</span></p>')
     nota_tls = (f'<li><span class="etiqueta atencao">{t("sem TLS")}</span> '
                 + t('Dispensado do TLS pelo administrador, em Editar ou ao criar: a senha e os arquivos desse usuário '
                     'trafegam em texto puro.') + '</li>') if excecoes else ''
@@ -198,11 +211,12 @@ def lista_usuarios(pedido, sessao, consulta, formulario, token):
     pedido.enviar(200, pagina(t('Usuários'), f'''{cabeca('Usuários', t('As contas do painel e do FTP, cada uma com o seu perfil.'),
         f'<a class="botao principal" href="/usuarios/novo">{icone("mais")}{t("Novo usuário")}</a>')}
 {f'<p class="ok" role="status">{e(t(aviso))}</p>' if aviso else ''}
-<section class="cartao lista"><div class="rolagem"><table class="blocos contas">
+{resumo_u}
+<section class="cartao lista" data-resultados><div class="rolagem"><table class="blocos contas">
 <thead><tr><th>{t('Usuário e perfil')}</th><th>{t('Pasta')}</th><th>{t('Uso')}</th><th>{t('Arquivos')}</th><th>{t('Último envio')}</th>{tls}<th>{t('Ações')}</th></tr></thead>
 <tbody>{corpo}</tbody></table></div>
 {como(t('Como funcionam os perfis e as etiquetas'), f'<ul class="legenda">{legenda}{nota_tls}</ul>')}</section>''',
-                              sessao, '/usuarios'))
+                              sessao, '/usuarios', busca=busca))
 
 
 def campos_de_senha():

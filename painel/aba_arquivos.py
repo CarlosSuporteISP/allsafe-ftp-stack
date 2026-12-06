@@ -25,11 +25,11 @@ from auditoria import auditar, limpo
 from config import (APAGAR_MAX, APAGAR_NIVEIS, APAGAR_PRAZO, CFG, DONO_DADOS, DOWNLOADS_MAX, ENVIOS_MAX, LISTA_MAX, NIVEL, PASTA,
                     PASTA_DADOS)
 from confirmacao import campo_senha_atual, confirmacao_recusada
-from estado import limpar_cache, uso_da_pasta, usuarios
+from estado import limpar_cache, pastas_do_primeiro_nivel, uso_da_pasta, usuarios
 from icones import icone
-from idioma import N, t
+from idioma import N, t, tn
 from limites import downloads_e_taxa, envio_pelo_painel
-from pagina import cabeca, como, e, pagina, quando, tamanho, vazio
+from pagina import cabeca, como, e, menu_acoes, pagina, quando, tamanho, vazio
 from sessao import quem
 
 VAGAS = threading.BoundedSemaphore(DOWNLOADS_MAX)
@@ -205,10 +205,11 @@ def conteudo(descritor):
 
 
 def trilha(v, lista):
-    """Caminho da pasta aberta, a partir da raiz da vista, com um link em cada nível."""
-    inicio = e(v.inicio) if v.usuario else f'<code>{e(v.inicio)}</code>'
+    """Caminho da pasta aberta, a partir da raiz da vista, com um link em cada nível. A raiz do administrador é a
+    "Pasta de dados": o caminho dela no host fica na aba Usuários, e não na trilha de cada tela."""
+    inicio = e(v.inicio) if v.usuario else t('Pasta de dados')
     if not lista:
-        return f'<strong>{inicio}</strong>' if v.usuario else inicio
+        return f'<strong>{inicio}</strong>' if v.usuario else ''   # na raiz, o título da lista já diz "Pasta de dados"
     niveis = [f'<a href="{v.rota}">{inicio}</a>']
     for indice, parte in enumerate(lista):
         if indice == len(lista) - 1:
@@ -216,6 +217,13 @@ def trilha(v, lista):
         else:
             niveis.append(f'<a href="{e(endereco(v.rota, "pasta", "/".join(lista[:indice + 1])))}">{e(visivel(parte))}</a>')
     return ' / '.join(niveis)
+
+
+def na_tela(v, caminho):
+    """A pasta aberta como os formulários da lista a mostram: a do administrador a partir da "Pasta de dados", como a
+    trilha, e a do usuário do FTP a partir da raiz dele."""
+    raiz = e(v.inicio) if v.usuario else t('Pasta de dados')
+    return f'{raiz}{"/" + e(caminho) if caminho else ""}'
 
 
 def botoes_de_gestao(rota, item):
@@ -230,25 +238,31 @@ def linhas_da_lista(rota, caminho, pastas, arquivos, gerir=False, mais=None):
     base = caminho + '/' if caminho else ''
     linhas = []
     do_tamanho, do_modificado = t('Tamanho'), t('Modificado')
+    # Abrir ou Baixar ficam à vista; renomear, apagar e enviar a um destino vão para o menu da linha.
+    ordem = itertools.count()
     for nome, dados in pastas:
         gestao = botoes_de_gestao(rota, base + nome) if gerir else ''
         destino = e(endereco(rota, "pasta", base + nome))
-        linhas.append(f'<tr><td><a class="item" href="{destino}">{icone("pasta")}<strong>{e(visivel(nome))}</strong></a></td>'
+        abrir = f'<a class="botao" href="{destino}">{icone("pasta")}{t("Abrir")}</a>'
+        linhas.append(f'<tr data-busca><td><a class="item" href="{destino}">{icone("pasta")}<strong>{e(visivel(nome))}</strong></a></td>'
                       f'<td class="suave" data-rotulo="{do_tamanho}">{t("pasta")}</td>'
                       f'<td class="quando" data-rotulo="{do_modificado}">{e(quando(dados.st_mtime))}</td>'
-                      f'<td class="acoes"><a class="botao" href="{destino}">{icone("pasta")}{t("Abrir")}</a>{gestao}</td></tr>')
+                      f'<td class="acoes">{menu_acoes(next(ordem), visivel(nome), abrir, gestao)}</td></tr>')
     for nome, dados in arquivos:
         gestao = botoes_de_gestao(rota, base + nome) if gerir else ''
         if stat.S_ISREG(dados.st_mode):
-            linhas.append(f'<tr><td><span class="item">{icone("arquivo")}{e(visivel(nome))}</span></td><td data-rotulo="{do_tamanho}">{e(tamanho(dados.st_size))}</td>'
+            baixar = (f'<a class="botao" href="{e(endereco(rota + "/baixar", "arquivo", base + nome))}" download>'
+                      f'{icone("baixar")}{t("Baixar")}</a>')
+            outras = (mais(base + nome) if mais else '') + gestao
+            linhas.append(f'<tr data-busca><td><span class="item">{icone("arquivo")}{e(visivel(nome))}</span></td><td data-rotulo="{do_tamanho}">{e(tamanho(dados.st_size))}</td>'
                           f'<td class="quando" data-rotulo="{do_modificado}">{e(quando(dados.st_mtime))}</td>'
-                          f'<td class="acoes"><a class="botao" href="{e(endereco(rota + "/baixar", "arquivo", base + nome))}" download>'
-                          f'{icone("baixar")}{t("Baixar")}</a>{mais(base + nome) if mais else ""}{gestao}</td></tr>')
+                          f'<td class="acoes">{menu_acoes(next(ordem), visivel(nome), baixar, outras)}</td></tr>')
         else:
             tipo = t('link simbólico') if stat.S_ISLNK(dados.st_mode) else t('arquivo especial')
-            linhas.append(f'<tr><td><span class="item">{icone("atalho")}{e(visivel(nome))}</span> <span class="etiqueta">{tipo}</span></td><td class="suave" data-rotulo="{do_tamanho}">—</td>'
-                          f'<td class="quando" data-rotulo="{do_modificado}">{e(quando(dados.st_mtime))}</td><td class="acoes"><span class="suave sem-acao">{t("não abre aqui")}</span>'
-                          f'{gestao}</td></tr>')
+            fechado = f'<span class="suave sem-acao">{t("não abre aqui")}</span>'
+            linhas.append(f'<tr data-busca><td><span class="item">{icone("atalho")}{e(visivel(nome))}</span> <span class="etiqueta">{tipo}</span></td><td class="suave" data-rotulo="{do_tamanho}">—</td>'
+                          f'<td class="quando" data-rotulo="{do_modificado}">{e(quando(dados.st_mtime))}</td><td class="acoes">'
+                          f'{menu_acoes(next(ordem), visivel(nome), fechado, gestao)}</td></tr>')
     # Na pasta liberada (/pastas/<identificador>) a conta não entra por FTP: o texto da lista vazia não fala dele.
     return ''.join(linhas) or vazio(4, 'pasta', t('Pasta vazia'), t('O que for gravado nela aparece aqui.') if rota.startswith('/pastas/')
                                     else t('O que for enviado para ela por FTP aparece aqui.'))
@@ -283,9 +297,16 @@ def lista_arquivos(pedido, sessao, consulta, formulario, token):
         os.close(descritor)
     if not lista:
         pastas = [item for item in pastas if item[0] != AREA_DE_ENTRADA]
+    busca = consulta.get('q', '').strip()[:64]   # a busca da barra de cima; sem script, o formulário recarrega a lista filtrada
+    de_tudo = len(pastas) + len(arquivos)
+    if busca:
+        pastas = [item for item in pastas if busca.lower() in visivel(item[0]).lower()]
+        arquivos = [item for item in arquivos if busca.lower() in visivel(item[0]).lower()]
     import aba_destinos   # aqui, e não no alto do arquivo: destinos.py usa as funções deste módulo
     para_destinos, botoes = aba_destinos.botoes_do_arquivo(sessao)
     corpo, aviso = linhas_da_lista('/arquivos', caminho, pastas, arquivos, gerir=True, mais=botoes), aviso_de_corte(cortado)
+    if busca and not (pastas or arquivos):
+        corpo = vazio(4, 'lupa', t('Nada encontrado'), t('Nenhum item desta pasta combina com a busca.'))
     feito = MENSAGENS.get(consulta.get('m', ''), '')
     do_destino, falha = aba_destinos.volta_do_arquivo(consulta)
     donos = [nome for nome, dele in usuarios().items() if dele == caminho] if caminho else []
@@ -302,11 +323,30 @@ def lista_arquivos(pedido, sessao, consulta, formulario, token):
 {f'<p class="ok" role="status">{e(t(feito) if feito else do_destino)}</p>' if feito or do_destino else ''}
 {f'<p class="erro" role="alert">{e(falha)}</p>' if falha else ''}
 <p class="trilha">{trilha(Vista(sessao), lista)}{novo_usuario}</p>
-{para_destinos}{de_quem}{aviso}<section class="cartao lista"><div class="rolagem"><table class="blocos itens">
+{para_destinos}{de_quem}{aviso}<div class="finder{" sem-coluna" if not lista else ""}">{coluna_de_pastas(lista)}<section class="cartao lista lista-f" data-resultados data-selecionavel aria-labelledby="t-lista">
+<div class="lista-cab"><h2 id="t-lista">{e(visivel(lista[-1])) if lista else t('Pasta de dados')}</h2><p class="suave">{tn(de_tudo, '{n} item', '{n} itens')}</p></div>
+<div class="rolagem"><table class="blocos itens">
 <thead><tr><th>{t('Nome')}</th><th>{t('Tamanho')}</th><th>{t('Modificado')}</th><th>{t('Ações')}</th></tr></thead>
 <tbody>{corpo}</tbody></table></div>
-{como(t('O que dá para fazer nesta aba'), ajuda)}</section>
-{pareados(formulario_envio(sessao, caminho), formulario_nova_pasta(sessao, caminho))}''', sessao, '/arquivos'))
+{como(t('O que dá para fazer nesta aba'), ajuda)}</section></div>
+{pareados(formulario_envio(sessao, caminho), formulario_nova_pasta(sessao, caminho))}''', sessao, '/arquivos', busca=busca, pasta=caminho))
+
+
+def coluna_de_pastas(lista):
+    """A coluna da esquerda da lista, no estilo do Finder: as pastas logo abaixo da pasta dos dados, com a quantidade de
+    arquivos de cada uma e a que está aberta marcada. Só aparece dentro de uma pasta, e a quantidade só sai até 30
+    pastas: cada contagem anda pela pasta (com cache de um minuto), e centenas delas atrasariam a tela."""
+    if not lista:
+        return ''
+    nomes = [nome for nome in pastas_do_primeiro_nivel() if nome != AREA_DE_ENTRADA]
+    if not nomes:
+        return ''
+    itens = ''
+    for nome in nomes:
+        n = f'<span class="n">{uso_da_pasta(nome)["arquivos"]}</span>' if len(nomes) <= 30 else ''
+        marca = ' aria-current="page"' if nome == lista[0] else ''
+        itens += f'<li><a href="{e(endereco("/arquivos", "pasta", nome))}"{marca}>{icone("pasta")}{e(nome)}{n}</a></li>'
+    return f'<aside class="modulo coluna-pastas" aria-label="{t("Pastas")}"><h2 class="cp-t">{t("Pastas")}</h2><ul>{itens}</ul></aside>'
 
 
 def pareados(*cartoes):
@@ -326,7 +366,7 @@ def formulario_nova_pasta(sessao, caminho):
     nasce = (t('A pasta nasce vazia, dentro desta pasta liberada.') if v.area else
              t('A pasta nasce vazia, dentro da sua pasta no FTP.') if v.usuario else
              t('A pasta nasce vazia; para um equipamento gravar nela, crie um usuário com esta pasta.'))
-    dentro = f'{e(v.inicio)}{"/" + e(caminho) if caminho else ""}'
+    dentro = na_tela(v, caminho)
     return f'''<section class="cartao estreito"><h2>{t('Nova pasta')}</h2>
 <form method="post" action="{v.rota}/pasta" autocomplete="off">
 <input type="hidden" name="csrf" value="{e(sessao['csrf'])}">
@@ -701,7 +741,7 @@ def formulario_envio(sessao, caminho=''):
         onde = t('Arquivo, guardado na pasta do usuário no servidor')
         repetido = t('Nome que já existe não substitui o anterior: o novo é guardado com a data e a hora no nome.')
     else:
-        onde = t('Arquivo, gravado em <code>{onde}</code>', onde=f'{e(v.inicio)}{"/" + e(caminho) if caminho else ""}')
+        onde = t('Arquivo, gravado em <code>{onde}</code>', onde=na_tela(v, caminho))
         repetido = t('Nome que já existe na pasta não é substituído: o envio é recusado.')
     return f'''<section class="cartao estreito"><h2>{t('Enviar arquivo')}</h2>
 <form method="post" action="{v.rota}/enviar" enctype="multipart/form-data" autocomplete="off">

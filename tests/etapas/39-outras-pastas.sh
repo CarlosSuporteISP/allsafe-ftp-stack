@@ -109,8 +109,8 @@ caso "$F39" testes 109 "Outra pasta liberada, trocada e retirada pelo terminal e
 
 # ------------------------------------------------------------------ a tela da pasta liberada, nas três permissões
 F39=0
-u_menu="$(v39 b /meus-arquivos)"; u_grupo="$(tem39 'class="grupo">Pastas liberadas')"; u_link="$(tem39 "href=\"/pastas/$C39\" title=\"f39/comum\"")"; u_nome="$(tem39 'class="nome-pasta">comum<')"
-u_l="$(v39 b "/pastas/$C39")"; u_titulo="$(tem39 '<title>Pasta liberada')"; u_ativa="$(tem39 "href=\"/pastas/$C39\" title=\"f39/comum\" class=\"ativa\"")"
+u_menu="$(v39 b /meus-arquivos)"; u_grupo="$(grep -c -E 'class="nav-grupo[^"]*">Pastas liberadas<' "$W/corpo" || true)"; u_link="$(tem39 "href=\"/pastas/$C39\" title=\"f39/comum\"")"; u_nome="$(tem39 'class="nome-pasta">comum<')"
+u_l="$(v39 b "/pastas/$C39")"; u_titulo="$(tem39 '<title>Pasta liberada')"; u_ativa="$(grep -c -E "href=\"/pastas/$C39\" title=\"f39/comum\" class=\"nav-item[^\"]*\" aria-current=\"page\"" "$W/corpo" || true)"
 u_arq="$(tem39 'relatorio.cfg')"; u_fala="$(tem39 'Nesta pasta a permissão desta conta é de leitura')"; u_l_p="$(tem39 "action=\"/pastas/$C39/pasta\"")"; u_l_e="$(tem39 "action=\"/pastas/$C39/enviar\"")"
 c -o "$W/f39.baixado" -b "$W/p39b.jar" "$B/pastas/$C39/baixar?arquivo=relatorio.cfg"; cmp -s "$W/f39.rel" "$W/f39.baixado"; u_igual=$?
 u_c="$(v39 a "/pastas/$C39")"; u_c_p="$(tem39 "action=\"/pastas/$C39/pasta\"")"; u_c_e="$(tem39 "action=\"/pastas/$C39/enviar\"")"

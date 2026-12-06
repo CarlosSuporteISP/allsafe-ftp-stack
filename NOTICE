@@ -32,3 +32,8 @@ Cada um mantém a própria licença, que acompanha o pacote dentro da imagem, em
 A imagem do painel inclui também o rclone, no binário publicado pelo projeto
 dele, sob a licença MIT. O texto da licença acompanha o binário dentro da
 imagem, em /usr/share/doc/rclone/copyright.
+
+A imagem do nginx inclui as fontes Inter e Inter Display (Copyright 2016-2023
+The Inter Project Authors), em subconjunto latino, sob a SIL Open Font License
+1.1. O texto da licença fica em web/fontes/OFL.txt e, dentro da imagem, em
+/usr/share/doc/allsafe-ftp-stack/fontes-inter-OFL.txt.

@@ -17,7 +17,7 @@ texto_admin() { { cat "$1"; echo; } >> "$W/senhas-admin"; }
 gerada_na_tela() { sed -n 's/.*<p class="segredo"><code>\([^<]*\)<\/code>.*/\1/p' "$1" | head -1 | tr -d '\n'; }
 gerada_no_host() { awk 'achou { print; exit } /^Senha nova do administrador/ { achou = 1 }' "$1" | tr -d '\r\n'; }
 quem_entrou() { aba -b "$1" "$B/" > /dev/null; sed -n 's/.*class="quem"[^>]*>\([^<]*\)<.*/\1/p' "$W/corpo" | head -1; }
-sem_token() { sed 's/name="token" value="[^"]*"/name="token"/' "$1"; }
+sem_token() { sed 's/name="token" value="[^"]*"/name="token"/g' "$1"; }
 soma_admins() { docker exec "$PAINEL" sha256sum /painel/administradores 2>/dev/null | cut -c1-16; }
 K="$(csrf)"; proibir "$K"
 

@@ -327,33 +327,52 @@ def rede(amostras):
                       (t('Sem tráfego há'), duracao(parada) if parada > recursos.REDE_VALE else '')))
 
 
+def medida_grande(nome, parte, texto):
+    """Uma medida do servidor na Visão geral: o nome, a parte em uso em número grande, a barra e o uso contra o teto."""
+    if parte is None:
+        return (f'<div class="mg"><p class="mg-l"><span>{nome}</span><strong>—</strong></p>{tira((), 100)}'
+                f'<p class="leg">{texto}</p></div>')
+    tom = 'ruim' if parte >= PARTE_RUIM else 'atencao' if parte >= PARTE_ATENCAO else 'bom'
+    return (f'<div class="mg"><p class="mg-l"><span>{nome}</span><strong>{parte:.0f}%</strong></p>'
+            f'{tira(((tom, parte),), 100)}<p class="leg">{texto}</p></div>')
+
+
 def resumo():
-    """Faixa da Visão geral: o servidor e os containers da stack em quatro medidas, cada uma com o uso contra o que
-    há ou o que foi alocado. O detalhe fica nesta aba."""
+    """Módulo da Visão geral: o processador, a memória e o disco do servidor em medida grande, e os containers da
+    stack em duas medidas finas, cada uma com o uso contra o que há ou o que foi alocado. O detalhe fica nesta aba."""
     amostras = recursos.historico()
     lido, lida = recursos.ler_processador(), recursos.ler_memoria()
     cpu, cota, em_uso, teto, quantos = somas(recursos.containers())
     uso = next((amostra[0] for amostra in reversed(amostras) if amostra[0] is not None), None)
-    medidas = ''
     if lido and uso is not None:
-        medidas += medida(t('Processador do servidor'), uso, de(nucleos(uso * lido[2] / 100, False), nucleos(lido[2])))
+        grandes = medida_grande(t('Processador'), uso, de(nucleos(uso * lido[2] / 100, False), nucleos(lido[2])))
     else:
-        medidas += medida(t('Processador do servidor'), None, t('lendo') if lido else t('sem leitura'))
+        grandes = medida_grande(t('Processador'), None, t('lendo') if lido else t('sem leitura'))
     if lida:
         usada = lida['total'] - lida['disponivel']
-        medidas += medida(t('Memória do servidor'), 100 * usada / lida['total'], de(e(tamanho(usada)), e(tamanho(lida['total']))))
+        grandes += medida_grande(t('Memória'), 100 * usada / lida['total'], de(e(tamanho(usada)), e(tamanho(lida['total']))))
     else:
-        medidas += medida(t('Memória do servidor'), None, t('sem leitura'))
+        grandes += medida_grande(t('Memória'), None, t('sem leitura'))
+    try:
+        ocupado = shutil.disk_usage(PASTA_DADOS)
+    except OSError:
+        grandes += medida_grande(t('Disco'), None, t('sem leitura'))
+    else:
+        total = ocupado.used + ocupado.free
+        grandes += medida_grande(t('Disco'), 100 * ocupado.used / total if total else 0,
+                                 t('{parte} de {todo} em uso', parte=e(tamanho(ocupado.used)), todo=e(tamanho(total))))
     if cpu is not None and cota:
-        medidas += medida(t('Processador dos containers'), 100 * cpu / cota, de(nucleos(cpu, False), nucleos(cota)))
+        finas = medida(t('Processador dos containers'), 100 * cpu / cota, de(nucleos(cpu, False), nucleos(cota)))
     else:
-        medidas += medida(t('Processador dos containers'), None, t('lendo') if quantos else t('sem leitura'))
+        finas = medida(t('Processador dos containers'), None, t('lendo') if quantos else t('sem leitura'))
     if quantos and teto:
-        medidas += medida(t('Memória dos containers'), 100 * em_uso / teto, de(e(tamanho(em_uso)), e(tamanho(teto))))
+        finas += medida(t('Memória dos containers'), 100 * em_uso / teto, de(e(tamanho(em_uso)), e(tamanho(teto))))
     else:
-        medidas += medida(t('Memória dos containers'), None, e(tamanho(em_uso)) if quantos else t('sem leitura'))
-    return (f'<section class="cartao recurso"><div class="topo"><h2>{icone("pulso")}{t("Servidor e containers")}</h2>'
-            f'<p class="atalho"><a href="/servidor">{t("ver o servidor")}</a></p></div><div class="medidas">{medidas}</div></section>')
+        finas += medida(t('Memória dos containers'), None, e(tamanho(em_uso)) if quantos else t('sem leitura'))
+    return (f'<section class="modulo servidor-m" aria-labelledby="h-srv"><div class="m-cab">{icone("pulso")}'
+            f'<h2 id="h-srv" class="m-cab-t">{t("Servidor e containers")}</h2><a class="fim" href="/servidor">'
+            f'<span class="fim-t">{t("Ver o servidor")}</span>{icone("chev-r", classe="p")}</a></div>'
+            f'<div class="mgs">{grandes}</div><div class="medidas">{finas}</div></section>')
 
 
 def servidor(pedido, sessao, consulta, formulario, token):

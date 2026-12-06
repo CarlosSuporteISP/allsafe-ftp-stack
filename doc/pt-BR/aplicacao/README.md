@@ -8,7 +8,7 @@
 
 ## 💡 Em poucas palavras
 
-Todas as telas do painel web, menu por menu, com a foto de cada uma e a explicação do que dá para fazer nela. As fotos são capturas reais da versão **1.15.0**, em tema escuro e em português, com usuários de exemplo, como `olt-centro`, `switch-core` e `roteador-borda`. O painel acompanha o tema claro ou escuro do sistema e também abre em inglês e em espanhol: veja [Idioma](#idioma). Clique em qualquer foto para abri-la em tamanho real.
+Todas as telas do painel web, menu por menu, com a foto de cada uma e a explicação do que dá para fazer nela. As fotos são capturas reais da versão **1.18.0**, em tema claro e em português, com usuários de exemplo, como `olt-centro`, `olt-norte`, `switch-core` e `roteador-borda`. O painel tem tema claro, escuro ou do sistema e também abre em inglês e em espanhol: veja [Idioma](#idioma). Clique em qualquer foto para abri-la em tamanho real.
 
 O painel tem uma tela de entrada, nove abas para quem administra (Visão geral, Usuários, Arquivos, Destinos, Servidor, Serviço, Segurança, Bloqueios e Log) e uma tela para o usuário do FTP, que muda com o perfil da conta: Meus arquivos ou Envio de arquivos. As pastas que o administrador liberou a mais para a conta abrem na tela Pasta liberada. Os administradores ficam na aba Usuários, junto com as contas do FTP. Como abrir, criar administradores e o que protege o painel está em [Painel web](../painel.md).
 
@@ -27,9 +27,9 @@ O painel tem uma tela de entrada, nove abas para quem administra (Visão geral, 
 
 ## 🚪 Entrar
 
-<a href="imagens/entrar.png"><img src="imagens/entrar.png" alt="Tela de entrada do painel: à esquerda, a logo, a chamada Backups e arquivos, guardados em um lugar só, quatro pontos sobre a stack e a cena de OLT, rádio, roteador, switch, empresa, pessoa e câmera enviando por FTPS para as pastas do servidor, com o botão Pausar movimento; à direita, o título Entrar no painel, os campos Usuário e Senha, o botão Entrar, a nota de uso restrito a quem foi autorizado e os botões PT, EN e ES" width="100%"></a>
+<a href="imagens/entrar.png"><img src="imagens/entrar.png" alt="Tela de entrada do painel, em tema claro: à esquerda, a logo ALL SAFE FTP, a chamada Backups e arquivos, guardados em um lugar só e quatro pontos sobre a stack; à direita, o cartão de vidro com o título Entrar no painel, os campos Usuário e Senha, o botão Entrar, a nota de uso restrito a quem foi autorizado e os botões de idioma PT, EN e ES e de tema, claro, escuro e do sistema" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela de entrada · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela de entrada · captura de 2026-12-06</sub>
 
 **Para que serve:** conferir o usuário e a senha antes de mostrar qualquer dado da stack. É a mesma tela para quem administra e para o usuário do FTP.
 
@@ -43,8 +43,8 @@ O painel tem uma tela de entrada, nove abas para quem administra (Visão geral, 
 | Texto abaixo do título | Diz quem entra por esta tela. Com `PAINEL_ACESSO_USUARIOS_FTP=nao`, passa a ser `Painel de administração da stack.` |
 | Nota abaixo do botão | Lembra que o uso é restrito a quem foi autorizado e que as tentativas de entrada ficam registradas. A tela de entrada não diz como a instalação está publicada: isso só o administrador lê, depois de entrar |
 | **PT** · **EN** · **ES** | Trocam o idioma da tela antes da entrada; a escolha fica guardada no navegador: veja [Idioma](#idioma) |
-| Lado esquerdo | Apresenta a stack: a chamada, três pontos (cada equipamento preso na própria pasta, painel só por HTTPS e o tempo de sessão sem uso) e a cena em que roteador, switch, OLT e rádio mandam o backup por FTPS para as pastas. Em tela estreita, ficam só a logo e a chamada |
-| **Pausar movimento** | Para a animação da cena e a retoma; com o sistema configurado para reduzir movimento, a cena já abre parada |
+| Lado esquerdo | Apresenta a stack: a chamada e quatro pontos (equipamentos de rede, câmeras e sistemas; cada conta presa na própria pasta; painel só por HTTPS; sessão encerrada depois do tempo sem uso). Em tela estreita, ficam só a logo e a chamada |
+| **Tema** (sol, lua e o do sistema) | Troca o tema da tela de entrada: claro, escuro ou o do sistema, que é o padrão; a escolha fica guardada no navegador, por um ano, e vale também depois da entrada: veja [Painel web](../painel.md#barra-de-cima) |
 
 <details>
 <summary>Entrar ➜ Entrada recusada — clique para expandir</summary>
@@ -53,7 +53,7 @@ O painel tem uma tela de entrada, nove abas para quem administra (Visão geral, 
 
 <a href="imagens/entrar-recusada.png"><img src="imagens/entrar-recusada.png" alt="Tela de entrada com a mensagem Não foi possível entrar acima dos campos Usuário e Senha" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela de entrada, entrada recusada · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela de entrada, entrada recusada · captura de 2026-12-06</sub>
 
 | Mensagem | Quando aparece | O que fazer |
 |---|---|---|
@@ -71,7 +71,7 @@ O painel tem uma tela de entrada, nove abas para quem administra (Visão geral, 
 
 <a href="imagens/entrar-cadastro.png"><img src="imagens/entrar-cadastro.png" alt="Tela Cadastre o segundo fator, no lugar do formulário de entrada: o aviso de que a senha conferiu e de que o painel exige o código de um aplicativo autenticador, os três passos com o código QR e a chave em grupos de quatro caracteres, o campo Código do aplicativo, o botão Cadastrar e entrar, o aviso de que a chave não será mostrada de novo e o atalho Voltar para usuário e senha" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela de entrada, cadastro do segundo fator, com uma chave de exemplo que não foi gravada · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela de entrada, cadastro do segundo fator, com uma chave de exemplo que não foi gravada · captura de 2026-12-06</sub>
 
 Com `PAINEL_SEGUNDO_FATOR_OBRIGATORIO=sim`, que é o padrão, aparece logo depois da senha para toda conta que ainda não cadastrou um aplicativo autenticador, administrador ou usuário do FTP: a senha certa não abre o painel, leva a esta tela. Serve qualquer aplicativo de código por tempo (TOTP). Vale só para a entrada neste painel: o FTP não muda.
 
@@ -104,7 +104,7 @@ Depois de 10 minutos sem o primeiro código, a tela de entrada volta, sem mensag
 
 <a href="imagens/entrar-codigo.png"><img src="imagens/entrar-codigo.png" alt="Tela Código de verificação, no lugar do formulário de entrada: o aviso de que a senha conferiu, o campo Código, o botão Confirmar, a nota para quem está sem o aparelho e o atalho Voltar para usuário e senha" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela de entrada, código do segundo fator · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela de entrada, código do segundo fator · captura de 2026-12-06</sub>
 
 Aparece para toda conta que já tem o [segundo fator](#segundo-fator), administrador ou usuário do FTP: a senha certa não abre o painel, leva a esta tela. A conta que ainda não tem, com o segundo fator obrigatório, passa pela tela Cadastre o segundo fator, acima; com `PAINEL_SEGUNDO_FATOR_OBRIGATORIO=nao`, entra só com a senha.
 
@@ -146,9 +146,9 @@ Código errado conta como erro de usuário e senha do endereço, igual à senha 
 
 ## 📊 Visão geral
 
-<a href="imagens/visao-geral.png"><img src="imagens/visao-geral.png" alt="Aba Visão geral com o menu à esquerda, em dois grupos, a faixa Servidor FTP, que diz No ar e TLS obrigatório no login, as quatro medidas Usuários, Espaço usado, Último envio e Certificado do FTP, cada uma com o atalho para o detalhe, o cartão Servidor e containers, com o processador e a memória do servidor e dos containers, a faixa Envio aos destinos, com os destinos ligados, os enviados, a fila e os não enviados, os gráficos Arquivos recebidos por dia, Último envio por usuário e Espaço por pasta, o cartão Atividade recente, com os seis últimos registros, e o cartão Dados para configurar o equipamento" width="100%"></a>
+<a href="imagens/visao-geral.png"><img src="imagens/visao-geral.png" alt="Aba Visão geral com a barra lateral de vidro à esquerda, em dois grupos, Operação e Sistema, e a barra de cima com a pílula FTP no ar, o sino com a marca 3, o tema, o idioma e o perfil; o aviso de que dois usuários, central-pabx e radio-antigo, entram no FTP sem TLS; a faixa com disco a 86%, quatro usuários sem enviar há mais de 7 dias e certificado em ordem; o mapa do servidor e dos equipamentos, com o escudo no centro, que diz No ar, TLS obrigatório no login com exceção por usuário e a validade do certificado, e olt-centro, roteador-borda, olt-pop-sul, switch-core, consulta-filiais, radio-antigo, central-pabx, nobreak-sala e transfer ligados a ele por um traço; os gráficos Arquivos recebidos por dia e Servidor e containers; o cartão Dados para configurar o equipamento e o cartão Atividade recente" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Visão geral · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Visão geral · captura de 2026-12-06</sub>
 
 **Para que serve:** ver de uma vez se o FTP está no ar e quais dados digitar no equipamento que vai mandar o backup.
 
@@ -156,19 +156,17 @@ Código errado conta como erro de usuário e senha do endereço, igual à senha 
 
 | Item da tela | O que mostra |
 |---|---|
-| **Servidor FTP** | `No ar` ou `Fora do ar`, e o modo de TLS em uso, com atalho para a aba Segurança |
-| **Usuários** | Quantidade de usuários do FTP, com atalho para a aba Usuários |
-| **Espaço usado** | Soma das pastas dos usuários e o espaço livre no disco, com atalho para as pastas, na aba Arquivos |
-| **Último envio** | Data do arquivo mais novo entre todas as pastas, com atalho para a aba Arquivos |
-| **Certificado do FTP** | A data em que o certificado vence e quantos dias faltam, com atalho para a impressão digital, na aba Segurança |
-| **Servidor e containers** | Processador e memória do servidor inteiro e dos três containers da stack, em uso e alocados, com atalho para a aba Servidor |
-| **Envio aos destinos** | Com destino gravado: quantos estão ligados, os arquivos enviados, o que está na fila e os não enviados, somados todos os destinos, com atalho para a aba Serviço |
+| **Aviso de TLS** | No alto da tela, quando há: quantos e quais usuários entram no FTP sem TLS, ou o aviso de que o FTP aceita texto puro |
+| **O que pede ação** | Uma linha por item, cada uma com o atalho **Ver** para a aba que resolve: FTP fora do ar, disco a partir de 85%, usuários sem enviar há mais de 7 dias e o certificado do FTP, vencido, a menos de 30 dias de vencer ou em ordem |
+| **Servidor e equipamentos** | O mapa. O escudo no centro diz `No ar` ou `Fora do ar`, o modo de TLS e a validade do certificado. Cada usuário do FTP é um equipamento ligado ao escudo por um traço, e a forma do traço diz há quanto tempo chegou o último arquivo da pasta dele: nas últimas 24 horas, de 1 a 7 dias, há mais de 7 dias ou sem arquivo na pasta. O traço cortado (//) marca o equipamento sem TLS. De um lado ficam os que enviaram nos últimos 7 dias; do outro, os que estão há mais tempo sem enviar. O mapa mostra até 10 equipamentos, primeiro os que pedem ação e depois os mais recentes; o resto vira `e mais N equipamentos fora do mapa`, com o link para a aba Usuários, e a legenda conta todos, por classe. Sem nenhum usuário, o mapa convida a criar o primeiro. Em tela estreita, vira uma lista equivalente. Cada equipamento leva à aba Usuários já buscando o nome dele |
 | **Arquivos recebidos por dia** | Uma coluna por dia dos últimos 14 dias, com o total do período em cima. Conta o que está nas pastas agora, pela data de cada arquivo: o que foi apagado ou substituído não entra |
-| **Último envio por usuário** | Os usuários divididos pela data do arquivo mais novo da pasta de cada um: nas últimas 24 horas, entre 1 e 7 dias, há mais de 7 dias e sem arquivo na pasta. Embaixo, a lista de quem está há mais de 7 dias sem enviar, com atalho para a aba Usuários |
-| **Espaço por pasta** | As pastas que mais ocupam, da maior para a menor, cada uma com a barra, o tamanho e a quantidade de arquivos, e o atalho para a pasta na aba Arquivos |
-| **Atividade recente** | Os seis últimos registros do painel, com a hora e o endereço de quem fez, e o atalho para a aba Log |
+| **Servidor e containers** | Processador, memória e disco do servidor, em medida grande, e processador e memória dos containers da stack, em uso e alocados. O atalho **Ver o servidor** leva à aba Servidor |
+| **Envio aos destinos** | Com destino gravado: quantos estão ligados, os arquivos enviados, o que está na fila e os não enviados, somados todos os destinos, com atalho para a aba Serviço |
 | **Dados para configurar o equipamento** | Servidor, porta de controle, portas passivas, protocolo e de onde vem o usuário: o que preencher no equipamento |
-| Menu de todas as telas | À esquerda, em tela de 1280 px de largura ou mais: o símbolo e o nome, as nove abas em dois grupos (**Operação** e **Sistema**), cada uma com o seu ícone e a aba em uso marcada, e, embaixo, os botões de idioma **PT**, **EN** e **ES**, o nome e o papel de quem entrou e o botão **Sair**. Em tela mais estreita, o menu vira uma faixa em cima, com as abas numa linha que rola para o lado. Com a instalação publicada, um sinal de alerta fica ao lado de **Segurança** |
+| **Atividade recente** | Os seis últimos registros do painel, com a hora e o endereço de quem fez, e o atalho **Ver o log** para a aba Log |
+| Barra lateral | Uma barra de vidro que flutua à esquerda, em tela de 721 px de largura ou mais: a marca **ALL SAFE FTP**, as abas em dois grupos, **Operação** (Visão geral, Usuários e Arquivos) e **Sistema** (Servidor, Destinos, Serviço, Segurança, Bloqueios e Log), cada uma com o seu ícone e a aba em uso marcada. O botão no pé da barra a recolhe para só os ícones, e com o `vidro.js` o navegador lembra a escolha. Com a instalação publicada, um sinal de alerta fica ao lado de **Segurança** |
+| Tab bar do celular | Até 720 px de largura, a barra vira uma tab bar flutuante embaixo, com Visão, Usuários, Arquivos, Servidor e **Mais**, que abre as outras abas |
+| Barra de cima | **Buscar nesta tela**, que filtra a lista de Usuários, de Arquivos (na pasta aberta), de Meus arquivos e das pastas liberadas e o Log, e só aparece nessas telas; a pílula **FTP no ar** ou **FTP fora do ar**, que leva à aba Servidor; o sino, com os alertas reais; o tema; o idioma; e o perfil, com o nome, o papel, **Administradores** e **Sair**. A pílula e o sino são só do administrador: veja [Painel web](../painel.md#barra-de-cima) |
 | Título de cada aba | O nome da aba e uma frase que diz para que ela serve |
 | Rodapé de todas as telas | A versão da stack, o lembrete de rede privada (ou, só para o administrador, como a instalação está publicada), a autoria e o endereço do repositório oficial |
 
@@ -179,9 +177,9 @@ Nada é alterado por esta aba.
 
 ### Visão geral ➜ Alerta de usuário sem TLS
 
-<a href="imagens/visao-geral-alerta-tls.png"><img src="imagens/visao-geral-alerta-tls.png" alt="Aba Visão geral com o alerta no topo de que dois usuários, central-pabx e radio-antigo, entram no FTP sem TLS, e o cartão Servidor FTP indicando TLS obrigatório no login, com exceção por usuário" width="100%"></a>
+<a href="imagens/visao-geral-alerta-tls.png"><img src="imagens/visao-geral-alerta-tls.png" alt="Aba Visão geral com o alerta no topo de que dois usuários, central-pabx e radio-antigo, entram no FTP sem TLS, e o mapa do servidor e dos equipamentos com o traço cortado nos dois equipamentos sem TLS" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Visão geral, alerta de usuário sem TLS · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Visão geral, alerta de usuário sem TLS · captura de 2026-12-06</sub>
 
 | Alerta no começo da tela | Quando aparece | Como some |
 |---|---|---|
@@ -209,9 +207,9 @@ O mesmo alerta abre a aba Segurança. As condições para dispensar um usuário 
 
 ## 👥 Usuários
 
-<a href="imagens/usuarios.png"><img src="imagens/usuarios.png" alt="Aba Usuários com o botão Novo usuário e a lista das contas: primeiro o administrador admin, com a etiqueta você, a situação segundo fator ligado e o botão Segundo fator, depois os usuários do FTP, cada um com o perfil embaixo do nome e as etiquetas inicial, limites, limpeza e bloqueado, a pasta, com a etiqueta dividida em duas, uso, arquivos, último envio, a coluna TLS, com obrigatório em todas as linhas, as ações Editar, Dispensar TLS, Trocar senha e Remover, mais Segundo fator na conta que já cadastrou o dela, e, abaixo da lista, o recolhido Como funcionam os perfis e as etiquetas" width="100%"></a>
+<a href="imagens/usuarios.png"><img src="imagens/usuarios.png" alt="Aba Usuários com o botão Novo usuário, as contagens 9 contas do FTP, 2 sem TLS e 2 administradores e a lista das contas: primeiro os administradores admin e lab, este com a etiqueta você, cada um com o perfil Administrador, as sessões abertas, a situação sem segundo fator e o botão Trocar senha; depois os usuários do FTP, cada um com o perfil embaixo do nome e as etiquetas inicial em transfer, limites e limpeza em olt-centro, a pasta, uso, arquivos, último envio, a coluna TLS, com obrigatório nas linhas e sem TLS em central-pabx e radio-antigo, a ação Editar e o menu de três pontos de cada linha, e, abaixo da lista, o recolhido Como funcionam os perfis e as etiquetas" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários · captura de 2026-12-06</sub>
 
 **Para que serve:** criar a conta de cada equipamento ou pessoa, escolher o perfil dela, escolher e trocar a pasta em que ela fica presa, trocar a senha, dar limites próprios, permitir o envio de arquivo pelo painel, ligar a limpeza automática dos arquivos antigos, tirar o bloqueio por senha errada e remover a conta, com ou sem a pasta, sem linha de comando. É também onde ficam os administradores do painel.
 
@@ -229,6 +227,7 @@ O mesmo alerta abre a aba Segurança. As condições para dispensar um usuário 
 | Etiqueta `bloqueado` | O FTP está recusando o usuário por senhas erradas demais vindas de um endereço; sai sozinha no fim do prazo, ou em **Editar** |
 | Uso · Arquivos · Último envio | Espaço ocupado, quantidade de arquivos e data do envio mais recente |
 | Coluna TLS · **Dispensar TLS** · **Exigir TLS** | Como o usuário entra no FTP e o caminho para mudar: veja [Usuários ➜ TLS por usuário](#usuarios) |
+| **⋯** (Mais ações) | Fica ao lado de **Editar**, que é a única ação à vista na linha, e abre o menu com as demais: **Dispensar TLS** ou **Exigir TLS**, **Segundo fator**, **Trocar senha** e **Remover**. Fecha com Esc ou com um clique fora |
 | **Editar** | Abre a tela do usuário, com a troca do perfil e da pasta, os limites próprios, a limpeza automática e os bloqueios |
 | **Trocar senha** | Abre o formulário de troca de senha daquele usuário |
 | **Segundo fator** | Só aparece na linha do usuário que já cadastrou o segundo fator na entrada do painel: abre a tela que desliga o dele. Veja [Segundo fator do usuário do FTP](#segundo-fator) |
@@ -258,9 +257,9 @@ A tela de cada perfil está em [Meus arquivos](#meus-arquivos); as regras, a pas
 
 ### Usuários ➜ Novo usuário
 
-<a href="imagens/usuarios-novo.png"><img src="imagens/usuarios-novo.png" alt="Formulário Novo usuário com o campo Perfil, que lista Administrador, Completo, Envio, Só envio e Leitura, cada um com o que permite, os campos Nome do usuário, Pasta, Senha e Repita a senha, o aviso de pasta dividida, a caixa Equipamento sem suporte a TLS, desmarcada, com o alerta do texto puro, e os botões Criar usuário e Cancelar" width="100%"></a>
+<a href="imagens/usuarios-novo.png"><img src="imagens/usuarios-novo.png" alt="Formulário Novo usuário com o campo Perfil, que lista Administrador, Completo, Envio, Só envio e Leitura, cada um com o que permite, e Completo marcado, os campos Nome do usuário, Pasta, Senha e Repita a senha em branco, o aviso de pasta dividida, a caixa Equipamento sem suporte a TLS, desmarcada, com o alerta do texto puro, e os botões Criar usuário e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, formulário Novo usuário · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, formulário Novo usuário · captura de 2026-12-06</sub>
 
 | Campo | Obrigatório | O que preencher |
 |---|---|---|
@@ -273,7 +272,7 @@ A tela de cada perfil está em [Meus arquivos](#meus-arquivos); as regras, a pas
 
 **Resultado esperado:** a lista volta com a mensagem `Usuário criado.` e o usuário já entra por FTPS, sem reiniciar o FTP, preso na pasta escolhida e com o perfil escolhido.
 
-> ⚠️ **Pasta dividida:** dois usuários com a mesma pasta, ou com uma dentro da outra, alcançam os arquivos um do outro, cada um até onde o perfil dele deixa. Na lista de usuários do começo desta seção, `filiais/olt-norte` fica dentro de `filiais`, a pasta de uma conta de consulta, de perfil Leitura, e as duas levam a etiqueta `dividida`: a conta de consulta baixa o que a OLT enviou e não grava nem apaga nada. Para um equipamento não alcançar o backup de outro, dê a cada um a própria pasta.
+> ⚠️ **Pasta dividida:** dois usuários com a mesma pasta, ou com uma dentro da outra, alcançam os arquivos um do outro, cada um até onde o perfil dele deixa. Na lista de usuários do começo desta seção, nenhuma linha leva a etiqueta `dividida`: cada conta tem a própria pasta, e `consulta-filiais`, de perfil Leitura, fica em `filiais`. Se a pasta de um equipamento ficasse dentro de `filiais`, as duas levariam a etiqueta, e a conta de consulta baixaria o que o equipamento enviou, sem gravar nem apagar nada. Para um equipamento não alcançar o backup de outro, dê a cada um a própria pasta.
 
 </details>
 
@@ -282,9 +281,9 @@ A tela de cada perfil está em [Meus arquivos](#meus-arquivos); as regras, a pas
 
 ### Usuários ➜ Novo usuário recusado
 
-<a href="imagens/usuarios-novo-recusado.png"><img src="imagens/usuarios-novo-recusado.png" alt="Formulário Novo usuário com a mensagem Já existe um usuário com este nome acima dos campos" width="100%"></a>
+<a href="imagens/usuarios-novo-recusado.png"><img src="imagens/usuarios-novo-recusado.png" alt="Formulário Novo usuário com a mensagem Já existe um usuário com este nome acima dos campos, com Completo marcado e os campos Nome do usuário e Pasta preenchidos com olt-centro" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, cadastro recusado · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, cadastro recusado · captura de 2026-12-06</sub>
 
 O painel devolve o formulário com o motivo no topo e nada é criado.
 
@@ -305,9 +304,9 @@ Pasta que passa por link simbólico, ou por um nome que já é de um arquivo, ta
 
 ### Usuários ➜ Senha gerada pelo painel
 
-<a href="imagens/usuarios-senha-gerada.png"><img src="imagens/usuarios-senha-gerada.png" alt="Tela Usuário criado com a senha gerada pelo painel, aqui substituída por REDACTED, e o aviso de que ela não será mostrada de novo" width="100%"></a>
+<a href="imagens/usuarios-senha-gerada.png"><img src="imagens/usuarios-senha-gerada.png" alt="Tela Usuário criado, do usuário ap-deposito, com a senha gerada pelo painel, aqui substituída por <REDACTED>, o aviso de que ela não será mostrada de novo e o botão Já copiei: voltar para a lista" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, senha gerada · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, senha gerada · captura de 2026-12-06</sub>
 
 Aparece quando os dois campos de senha ficam em branco, no cadastro ou na troca de senha. A senha é mostrada **uma única vez**: copie para o equipamento ou para o cofre de senhas antes de sair da tela. Na foto, o valor foi trocado por `<REDACTED>`.
 
@@ -318,9 +317,9 @@ Aparece quando os dois campos de senha ficam em branco, no cadastro ou na troca 
 
 ### Usuários ➜ Editar
 
-<a href="imagens/usuarios-editar.png"><img src="imagens/usuarios-editar.png" alt="Tela Editar usuário de roteador-borda, com o cartão Perfil, que lista os quatro perfis do FTP, com o que cada um permite, e traz o botão Gravar perfil, o cartão Pasta, que mostra a pasta atual, diz que ela está liberada no painel a olt-centro e traz o campo Pasta nova, o cartão Outras pastas, sem nenhuma pasta liberada, com o campo Pasta a liberar e as três permissões, o cartão TLS, que diz que o usuário só entra com TLS e traz o botão Dispensar TLS, o cartão Limites preenchido com sessões, taxas, horário, downloads pelo painel, senhas erradas até o bloqueio e minutos de bloqueio, com a caixa que permite o envio de arquivo pelo painel, e o cartão Limpeza automática, desligada, com o aviso de que a pasta também é alcançada por olt-centro" width="100%"></a>
+<a href="imagens/usuarios-editar.png"><img src="imagens/usuarios-editar.png" alt="Tela Editar usuário de roteador-borda, com o topo que leva a Trocar senha e a Voltar para a lista, o cartão Perfil, que lista os quatro perfis do FTP, com o que cada um permite, traz Envio marcado e o botão Gravar perfil, o cartão Pasta, que mostra a pasta atual, com 14 arquivos e 4,6 MiB, diz que ela está liberada no painel a olt-norte e traz o campo Pasta nova, o cartão Outras pastas, sem nenhuma pasta liberada, com o campo Pasta a liberar e as três permissões, o cartão TLS, que diz que o usuário só entra com TLS e traz o botão Dispensar TLS, o cartão Limites, com os campos de sessões, taxas, horário, downloads pelo painel, senhas erradas até o bloqueio e minutos de bloqueio em branco e a caixa que permite o envio de arquivo pelo painel desmarcada, e o cartão Limpeza automática, desligada, com o aviso de que a pasta também é alcançada por olt-norte" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, tela Editar usuário · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, tela Editar usuário · captura de 2026-12-06</sub>
 
 Reúne o que muda em um usuário sem criá-lo de novo. O nome não muda: é com ele que o equipamento entra no FTP.
 
@@ -362,9 +361,9 @@ Administrador não está entre as opções: administrador e usuário do FTP são
 
 ### Usuários ➜ Limites
 
-<a href="imagens/usuarios-limites-gravados.png"><img src="imagens/usuarios-limites-gravados.png" alt="Aba Usuários com a mensagem Limites gravados, valem na próxima entrada do usuário no FTP, e a etiqueta limites ao lado do nome roteador-borda" width="100%"></a>
+<a href="imagens/usuarios-limites-gravados.png"><img src="imagens/usuarios-limites-gravados.png" alt="Aba Usuários com a mensagem Limites gravados, valem na próxima entrada do usuário no FTP, e a etiqueta limites ao lado do nome olt-centro, entre as 14 contas do FTP" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, limites gravados · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, limites gravados · captura de 2026-12-06</sub>
 
 O cartão **Limites** da tela **Editar** vale só para aquele usuário, seja a conta de um equipamento, que só envia, seja a de uma pessoa, que entra, envia e baixa. Campo em branco quer dizer sem limite próprio: vale o da stack.
 
@@ -383,7 +382,7 @@ O cartão **Limites** da tela **Editar** vale só para aquele usuário, seja a c
 
 A permissão de envio vale na hora. O arquivo enviado pelo painel tem até o tamanho de `PAINEL_ENVIO_MAX_MB` (1024 MB, por padrão), segue a taxa de envio do usuário e nunca substitui um arquivo que já existe: veja [Meus arquivos ➜ Enviar arquivo](#meus-arquivos).
 
-Na foto da tela **Editar**, `roteador-borda` está com 2 sessões, 2048 KB por segundo de download, 1024 de envio, entrada das `22:00` às `06:00`, 1 download por vez pelo painel e bloqueio de 30 minutos na terceira senha errada. A pasta dele aparece como liberada a `olt-centro`, que a consulta pelo painel: veja [Usuários ➜ Outras pastas](#usuarios).
+Na foto da tela **Editar**, `roteador-borda` ainda não tem limite próprio: os campos do cartão **Limites** estão em branco, a caixa de envio pelo painel está desmarcada e valem os padrões da stack. A pasta dele aparece como liberada a `olt-norte`, que a consulta pelo painel: veja [Usuários ➜ Outras pastas](#usuarios).
 
 > ⚠️ **Taxa de envio e arquivo pequeno:** com a taxa de envio definida, o servidor segura cada arquivo enviado por cerca de `256 ÷ taxa` segundos. Para equipamento que manda muitos arquivos pequenos, use uma taxa alta ou deixe em branco. Os valores e o que cada limite muda para o usuário estão em [Painel web](../painel.md#limites).
 
@@ -394,9 +393,9 @@ Na foto da tela **Editar**, `roteador-borda` está com 2 sessões, 2048 KB por s
 
 ### Usuários ➜ Outras pastas
 
-<a href="imagens/usuarios-outras-pastas.png"><img src="imagens/usuarios-outras-pastas.png" alt="Tela Editar usuário de olt-centro no cartão Outras pastas: o aviso Pasta liberada, a lista com comum/relatorios, de permissão Envio e alcançada também por consulta-filiais e nobreak-sala, e roteador-borda, de permissão Leitura, o alerta de que roteador-borda é a pasta de outro usuário, o campo Pasta a liberar, as permissões Leitura, Envio e Completo e o botão Liberar pasta" width="100%"></a>
+<a href="imagens/usuarios-outras-pastas.png"><img src="imagens/usuarios-outras-pastas.png" alt="Tela Editar usuário de olt-norte no cartão Outras pastas: a lista com comum/relatorios, de permissão Envio e sem outra conta que a alcance, e roteador-borda, de permissão Leitura e alcançada por roteador-borda, cada uma com o botão Retirar, o alerta de que roteador-borda é a pasta de roteador-borda, o campo Pasta a liberar, as permissões Leitura, Envio e Completo e o botão Liberar pasta" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, cartão Outras pastas · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, cartão Outras pastas · captura de 2026-12-06</sub>
 
 Libera a um usuário pastas além da do cadastro, só no painel e cada uma com a permissão dela. A pasta do cadastro continua privada, e por FTP a conta continua entrando só nela.
 
@@ -410,7 +409,7 @@ Libera a um usuário pastas além da do cadastro, só no painel e cada uma com a
 
 **Resultado esperado:** o cartão volta com `Pasta liberada. Vale no próximo pedido do usuário no painel.`; a troca de permissão, com `Permissão trocada. Vale no próximo pedido do usuário no painel.`; e **Retirar**, com `Pasta retirada do usuário. Os arquivos continuam nela.`
 
-Na foto, `olt-centro` abre no painel a pasta comum `comum/relatorios`, onde também envia, e consulta a pasta de `roteador-borda` sem poder alterá-la. A pasta comum é a mesma de `consulta-filiais` e `nobreak-sala`, que só leem.
+Na foto, `olt-norte` abre no painel a pasta comum `comum/relatorios`, onde também envia, e consulta a pasta de `roteador-borda` sem poder alterá-la. Na pasta comum, a foto não mostra outra conta que a alcance.
 
 Até 20 pastas por usuário; o perfil Só envio não recebe nenhuma. As regras e o que acontece na remoção e na troca de perfil estão em [Painel web](../painel.md#outras-pastas); o que o usuário vê, em [Meus arquivos ➜ Pasta liberada](#meus-arquivos).
 
@@ -421,9 +420,9 @@ Até 20 pastas por usuário; o perfil Só envio não recebe nenhuma. As regras e
 
 ### Usuários ➜ Limpeza automática
 
-<a href="imagens/usuarios-editar-limpeza.png"><img src="imagens/usuarios-editar-limpeza.png" alt="Tela Editar usuário de olt-centro no cartão Limpeza automática: o estado Desligada, os campos Manter só os arquivos mais recentes, com 30, e Apagar o arquivo com mais de tantos dias, com 60, o aviso de que o painel não tem lixeira, o campo Sua senha atual e o botão Gravar limpeza" width="100%"></a>
+<a href="imagens/usuarios-editar-limpeza.png"><img src="imagens/usuarios-editar-limpeza.png" alt="Tela Editar usuário de roteador-sul no cartão Limpeza automática: o estado Desligada, os campos Manter só os arquivos mais recentes e Apagar o arquivo com mais de tantos dias em branco, o aviso de que o painel não tem lixeira, o campo Sua senha atual e o botão Gravar limpeza" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, cartão Limpeza automática · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, cartão Limpeza automática · captura de 2026-12-06</sub>
 
 O cartão **Limpeza automática** da tela **Editar** faz o painel apagar sozinho os arquivos antigos da pasta daquele usuário e das pastas de dentro dela. Nasce desligada: sem regra gravada, nenhum arquivo é apagado sozinho.
 
@@ -437,11 +436,11 @@ Campo em branco desliga aquela regra, e os dois em branco desligam a limpeza. Co
 
 <a href="imagens/usuarios-limpeza-gravada.png"><img src="imagens/usuarios-limpeza-gravada.png" alt="Aba Usuários com a mensagem Limpeza automática gravada, vale na próxima passada do painel, e a etiqueta limpeza ao lado do nome olt-centro" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, limpeza automática gravada · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, limpeza automática gravada · captura de 2026-12-06</sub>
 
 **Resultado esperado:** depois de **Gravar limpeza**, a lista volta com a mensagem `Limpeza automática gravada. Vale na próxima passada do painel.` e a etiqueta `limpeza` ao lado do nome; passando o mouse sobre ela, aparece a regra. Gravada com os dois campos em branco, a mensagem é `Limpeza automática desligada. Nenhum arquivo deste usuário é apagado sozinho.`
 
-Na foto, `olt-centro` fica com os 30 arquivos mais recentes de cada pasta e sem arquivo com mais de 60 dias.
+Na foto da tela **Editar**, `roteador-sul` está com a limpeza desligada e os dois campos em branco. Na lista, a etiqueta `limpeza` aparece ao lado de `olt-centro`.
 
 | O que a limpeza faz | Como |
 |---|---|
@@ -461,9 +460,9 @@ Na foto, `olt-centro` fica com os 30 arquivos mais recentes de cada pasta e sem 
 
 ### Usuários ➜ Bloqueios
 
-<a href="imagens/usuarios-editar-bloqueios.png"><img src="imagens/usuarios-editar-bloqueios.png" alt="Tela Editar usuário de switch-core com o cartão Bloqueios: a origem bloqueada, a quantidade de senhas erradas, a hora do bloqueio, até quando ele vale e o botão Desbloquear" width="100%"></a>
+<a href="imagens/usuarios-editar-bloqueios.png"><img src="imagens/usuarios-editar-bloqueios.png" alt="Tela Editar usuário de olt-norte com o cartão Bloqueios no alto: a origem bloqueada, a quantidade de senhas erradas, a hora do bloqueio, até quando ele vale e o botão Desbloquear, seguido dos cartões Perfil, Pasta, Outras pastas, TLS, Limites, com 2 senhas erradas e 30 minutos de bloqueio, e Limpeza automática" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, cartão Bloqueios · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, cartão Bloqueios · captura de 2026-12-06</sub>
 
 O endereço que erra a senha de um usuário no FTP vezes demais fica bloqueado para aquele usuário, pelo tempo configurado: até lá, nem a senha certa entra dali. Na lista, o nome ganha a etiqueta `bloqueado`; passando o mouse sobre ela, aparecem os endereços.
 
@@ -477,9 +476,9 @@ O endereço que erra a senha de um usuário no FTP vezes demais fica bloqueado p
 1. Corrija a senha no equipamento: se ele continuar errando, o bloqueio volta.
 2. Clique em **Desbloquear**.
 
-<a href="imagens/usuarios-desbloqueado.png"><img src="imagens/usuarios-desbloqueado.png" alt="Aba Usuários com a mensagem Bloqueio removido, o usuário volta a poder entrar no FTP, e o nome switch-core sem a etiqueta bloqueado" width="100%"></a>
+<a href="imagens/usuarios-desbloqueado.png"><img src="imagens/usuarios-desbloqueado.png" alt="Aba Usuários com a mensagem Bloqueio removido, o usuário volta a poder entrar no FTP, e o nome olt-norte com a etiqueta limites e sem a etiqueta bloqueado" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, depois do desbloqueio · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, depois do desbloqueio · captura de 2026-12-06</sub>
 
 **Resultado esperado:** a lista volta com a mensagem `Bloqueio removido. O usuário volta a poder entrar no FTP.`, sem a etiqueta `bloqueado`, e a entrada seguinte do equipamento passa.
 
@@ -496,7 +495,7 @@ Este é o bloqueio curto, de um usuário para um endereço. O endereço que erra
 
 <a href="imagens/usuarios-trocar-senha.png"><img src="imagens/usuarios-trocar-senha.png" alt="Formulário Trocar senha do usuário switch-core, com os campos Senha e Repita a senha e os botões Trocar senha e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, formulário Trocar senha · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, formulário Trocar senha · captura de 2026-12-06</sub>
 
 | Campo | Obrigatório | O que preencher |
 |---|---|---|
@@ -512,9 +511,9 @@ Este é o bloqueio curto, de um usuário para um endereço. O endereço que erra
 
 ### Usuários ➜ Remover
 
-<a href="imagens/usuarios-remover.png"><img src="imagens/usuarios-remover.png" alt="Tela Remover usuário de ap-deposito, com o aviso dos arquivos da pasta, a caixa Apagar também a pasta e tudo o que há nela marcada, o campo Sua senha atual e os botões Sim, remover o usuário e Cancelar" width="100%"></a>
+<a href="imagens/usuarios-remover.png"><img src="imagens/usuarios-remover.png" alt="Tela Remover usuário de ap-deposito, com o aviso de que a pasta dele tem 0 arquivos, a caixa Apagar também a pasta e tudo o que há nela desmarcada, o aviso de que o painel não tem lixeira, o campo Sua senha atual e os botões Sim, remover o usuário e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, confirmação de remoção · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, confirmação de remoção · captura de 2026-12-06</sub>
 
 | Item da tela | O que faz |
 |---|---|
@@ -524,15 +523,15 @@ Este é o bloqueio curto, de um usuário para um endereço. O endereço que erra
 | **Sim, remover o usuário** | Apaga a conta: o login deixa de funcionar na hora |
 | **Cancelar** | Volta para a lista sem alterar nada |
 
-<a href="imagens/usuarios-removido.png"><img src="imagens/usuarios-removido.png" alt="Aba Usuários depois da remoção, com a mensagem Usuário removido e pasta apagada" width="100%"></a>
+<a href="imagens/usuarios-removido.png"><img src="imagens/usuarios-removido.png" alt="Aba Usuários depois da remoção, com a mensagem Usuário removido e pasta apagada, 13 contas do FTP e ap-deposito fora da lista" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, depois da remoção · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, depois da remoção · captura de 2026-12-06</sub>
 
-**Resultado esperado:** com a caixa marcada e a senha certa, como na foto, a lista volta com a mensagem `Usuário removido e pasta apagada.` e a pasta some. Sem a caixa, a mensagem é `Usuário removido. Os arquivos continuam na pasta.`: a pasta fica em `DATA_DIR/dados` e continua visível na aba Arquivos, onde pode ser apagada depois.
+**Resultado esperado:** com a caixa marcada e a senha certa, como na foto da lista acima, a lista volta com a mensagem `Usuário removido e pasta apagada.` e a pasta some. Sem a caixa, a mensagem é `Usuário removido. Os arquivos continuam na pasta.`: a pasta fica em `DATA_DIR/dados` e continua visível na aba Arquivos, onde pode ser apagada depois.
 
-<a href="imagens/usuarios-remover-inicial.png"><img src="imagens/usuarios-remover-inicial.png" alt="Tela Remover usuário do usuário inicial transfer, com o aviso de que, removido, ele não volta nas próximas subidas do serviço ftp, a caixa Apagar também a pasta e tudo o que há nela marcada, o campo Sua senha atual e os botões Sim, remover o usuário e Cancelar" width="100%"></a>
+<a href="imagens/usuarios-remover-inicial.png"><img src="imagens/usuarios-remover-inicial.png" alt="Tela Remover usuário do usuário inicial transfer, com o aviso de que, removido, ele não volta nas próximas subidas do serviço ftp, o aviso de que a pasta dele tem 0 arquivos, a caixa Apagar também a pasta e tudo o que há nela desmarcada, o aviso de que o painel não tem lixeira, o campo Sua senha atual e os botões Sim, remover o usuário e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, remoção do usuário inicial · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, remoção do usuário inicial · captura de 2026-12-06</sub>
 
 O usuário inicial, o `FTP_USER` da instalação (`transfer`, no exemplo), é removido do mesmo jeito, com ou sem a pasta. A tela avisa que ele não volta nas próximas subidas do serviço `ftp`: para tê-lo de novo, crie um usuário com o mesmo nome.
 
@@ -543,9 +542,9 @@ O usuário inicial, o `FTP_USER` da instalação (`transfer`, no exemplo), é re
 
 ### Usuários ➜ TLS por usuário
 
-<a href="imagens/usuarios-tls.png"><img src="imagens/usuarios-tls.png" alt="Aba Usuários com o aviso de que o usuário foi dispensado do TLS e a senha e os arquivos dele passam em texto puro, a coluna TLS, que mostra obrigatório ou sem TLS em cada linha, e os botões Dispensar TLS e Exigir TLS ao lado de Editar, Trocar senha e Remover" width="100%"></a>
+<a href="imagens/usuarios-tls.png"><img src="imagens/usuarios-tls.png" alt="Aba Usuários com o aviso de que o usuário foi dispensado do TLS e a senha e os arquivos dele passam em texto puro, as 14 contas do FTP, a coluna TLS, que mostra obrigatório em quase todas as linhas e sem TLS em central-pabx e radio-antigo, e a ação Editar e o menu de três pontos em cada linha" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, coluna TLS · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, coluna TLS · captura de 2026-12-06</sub>
 
 A coluna e os dois botões servem para o equipamento antigo que não fala TLS: ele é dispensado sozinho, e os demais continuam obrigados. O mesmo se faz na criação, com a caixa **Equipamento sem suporte a TLS** do **Novo usuário**, e no cartão **TLS** da tela **Editar**.
 
@@ -557,21 +556,21 @@ A coluna e os dois botões servem para o equipamento antigo que não fala TLS: e
 | Caixa **Equipamento sem suporte a TLS**, em **Novo usuário** | Cria o usuário já dispensado do TLS; sem marcar, ele só entra com TLS |
 | Cartão **TLS**, em **Editar** | Diz como aquele usuário entra e leva à mesma confirmação |
 
-<a href="imagens/usuarios-novo-sem-tls.png"><img src="imagens/usuarios-novo-sem-tls.png" alt="Formulário Novo usuário preenchido para central-pabx, com a caixa Equipamento sem suporte a TLS marcada e o alerta de que a senha e os arquivos deste usuário passam a trafegar em texto puro" width="100%"></a>
+<a href="imagens/usuarios-novo-sem-tls.png"><img src="imagens/usuarios-novo-sem-tls.png" alt="Formulário Novo usuário preenchido para central-pabx, com o perfil Completo, a pasta central-pabx, as duas senhas mascaradas, a caixa Equipamento sem suporte a TLS marcada e o alerta de que a senha e os arquivos deste usuário passam a trafegar em texto puro" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, usuário novo sem TLS · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, usuário novo sem TLS · captura de 2026-12-06</sub>
 
 Na criação, a caixa marcada grava o usuário já dispensado, e a lista volta com a mensagem `Usuário criado e dispensado do TLS: a senha e os arquivos dele passam em texto puro.`
 
 <a href="imagens/usuarios-editar-tls.png"><img src="imagens/usuarios-editar-tls.png" alt="Tela Editar usuário de central-pabx, com o cartão TLS avisando que este usuário entra sem TLS e o botão Exigir TLS" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, cartão TLS da tela Editar · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, cartão TLS da tela Editar · captura de 2026-12-06</sub>
 
 Na tela **Editar**, o cartão **TLS** diz como o usuário entra e traz o botão para trocar: **Dispensar TLS** para quem é obrigado, **Exigir TLS** para quem está dispensado. Para o usuário que já existe, o botão abre a confirmação:
 
-<a href="imagens/usuarios-tls-dispensar.png"><img src="imagens/usuarios-tls-dispensar.png" alt="Tela Dispensar TLS do usuário radio-antigo, com o aviso de que a senha e os arquivos passam a trafegar em texto puro e os botões Sim, deixar este usuário entrar sem TLS e Cancelar" width="100%"></a>
+<a href="imagens/usuarios-tls-dispensar.png"><img src="imagens/usuarios-tls-dispensar.png" alt="Tela Dispensar TLS do usuário nobreak-sala, com o aviso de que a senha e os arquivos passam a trafegar em texto puro, a nota de que a dispensa vale em instantes e os botões Sim, deixar este usuário entrar sem TLS e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, confirmação da dispensa do TLS · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, confirmação da dispensa do TLS · captura de 2026-12-06</sub>
 
 **Resultado esperado:** a lista volta com a mensagem `Usuário dispensado do TLS: a senha e os arquivos dele passam em texto puro.`, a linha dele mostra `sem TLS` e as abas Visão geral e Segurança abrem com o alerta. A dispensa vale em instantes, sem derrubar quem está conectado. Ao voltar a exigir, a mensagem é `O usuário volta a ser obrigado a usar TLS.`
 
@@ -601,9 +600,9 @@ Na tela **Editar**, o cartão **TLS** diz como o usuário entra e traz o botão 
 
 ## 🛡️ Administradores
 
-<a href="imagens/administradores.png"><img src="imagens/administradores.png" alt="Aba Usuários com três administradores no começo da lista, admin, com a etiqueta você, noc-plantao e suporte, cada um com o perfil Administrador, as sessões abertas e a situação do segundo fator, ligado em admin e em suporte e a cadastrar na próxima entrada em noc-plantao, e as ações Trocar senha, Trocar nome, Segundo fator e Remover, e, abaixo deles, os usuários do FTP" width="100%"></a>
+<a href="imagens/administradores.png"><img src="imagens/administradores.png" alt="Aba Usuários com quatro administradores no começo da lista, admin, lab, com a etiqueta você, noc-plantao e suporte, cada um com o perfil Administrador, as sessões abertas e a situação do segundo fator, sem segundo fator em admin, lab e noc-plantao e ligado em suporte, e a ação Trocar senha e o menu de três pontos, e, abaixo deles, os usuários do FTP" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, administradores na lista · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, administradores na lista · captura de 2026-12-06</sub>
 
 **Para que serve:** dar a cada pessoa que administra o painel o próprio usuário e a própria senha, e trocar o usuário e a senha do primeiro administrador depois da instalação.
 
@@ -628,7 +627,7 @@ Todos têm o mesmo acesso, e o que cada um faz fica na aba Log com o nome de que
 
 <a href="imagens/administradores-novo.png"><img src="imagens/administradores-novo.png" alt="Formulário Novo usuário com o perfil Administrador marcado: o campo Perfil, os campos Nome do usuário, Senha, Repita a senha e Sua senha atual, sem a pasta e sem a caixa do TLS, e os botões Criar usuário e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, formulário Novo usuário com o perfil Administrador · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, formulário Novo usuário com o perfil Administrador · captura de 2026-12-06</sub>
 
 Clique em **Novo usuário** e marque o perfil **Administrador**: os campos da pasta e do TLS dão lugar à sua senha atual.
 
@@ -651,7 +650,7 @@ Clique em **Novo usuário** e marque o perfil **Administrador**: os campos da pa
 
 <a href="imagens/administradores-trocar-senha.png"><img src="imagens/administradores-trocar-senha.png" alt="Formulário Trocar senha de administrador, do administrador suporte, com os campos Senha, Repita a senha e Sua senha atual e os botões Trocar senha e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, formulário Trocar senha de administrador · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, formulário Trocar senha de administrador · captura de 2026-12-06</sub>
 
 | Campo | Obrigatório | O que preencher |
 |---|---|---|
@@ -670,9 +669,9 @@ Clique em **Novo usuário** e marque o perfil **Administrador**: os campos da pa
 
 ### Administradores ➜ Trocar nome
 
-<a href="imagens/administradores-trocar-nome.png"><img src="imagens/administradores-trocar-nome.png" alt="Formulário Trocar nome de administrador, do administrador suporte, com o campo Nome novo preenchido com suporte-redes, o campo Sua senha atual e os botões Trocar nome e Cancelar" width="100%"></a>
+<a href="imagens/administradores-trocar-nome.png"><img src="imagens/administradores-trocar-nome.png" alt="Formulário Trocar nome de administrador, do administrador suporte, com o campo Nome novo preenchido com suporte-redes, o campo Sua senha atual, mascarado, e os botões Trocar nome e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, formulário Trocar nome de administrador · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, formulário Trocar nome de administrador · captura de 2026-12-06</sub>
 
 | Campo | Obrigatório | O que preencher |
 |---|---|---|
@@ -692,7 +691,7 @@ Trocar o nome do primeiro administrador pelo painel não mexe no `.env`: o `PAIN
 
 <a href="imagens/administradores-remover.png"><img src="imagens/administradores-remover.png" alt="Tela Remover administrador pedindo a confirmação para remover noc-plantao, com o campo Sua senha atual e os botões Sim, remover o administrador e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, confirmação de remoção de administrador · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, confirmação de remoção de administrador · captura de 2026-12-06</sub>
 
 | Item da tela | O que faz |
 |---|---|
@@ -711,11 +710,11 @@ Trocar o nome do primeiro administrador pelo painel não mexe no `.env`: o `PAIN
 
 ### Administradores ➜ Segundo fator
 
-<a href="imagens/administradores-segundo-fator.png"><img src="imagens/administradores-segundo-fator.png" alt="Tela Ligar o segundo fator: a explicação de que o painel passa a pedir o código de seis dígitos de um aplicativo autenticador, os três passos com o código QR e a chave em grupos de quatro caracteres, o aviso de que a chave não será mostrada de novo, os campos Código do aplicativo e Sua senha atual e os botões Ligar o segundo fator e Cancelar" width="100%"></a>
+<a href="imagens/administradores-segundo-fator.png"><img src="imagens/administradores-segundo-fator.png" alt="Tela Ligar o segundo fator, aberta pela conta suporte: a explicação de que o painel passa a pedir o código de seis dígitos de um aplicativo autenticador, os três passos com o código QR e a chave em grupos de quatro caracteres, o aviso de que a chave não será mostrada de novo, os campos Código do aplicativo e Sua senha atual e os botões Ligar o segundo fator e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, tela Ligar o segundo fator, com o segundo fator opcional e uma chave de exemplo que não foi gravada · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, tela Ligar o segundo fator, com o segundo fator opcional e uma chave de exemplo que não foi gravada · captura de 2026-12-06</sub>
 
-Com o segundo fator obrigatório, que é o padrão, cada conta cadastra o dela na entrada: veja [Entrar ➜ Cadastre o segundo fator](#entrar). Esta tela é a do segundo fator opcional (`PAINEL_SEGUNDO_FATOR_OBRIGATORIO=nao`) e a de quem desligou o próprio e quer cadastrar de novo sem sair do painel: clique em **Segundo fator** na linha da própria conta. Cada administrador liga o dele, com qualquer aplicativo autenticador de código por tempo (TOTP).
+Com o segundo fator obrigatório, que é o padrão, cada conta cadastra o dela na entrada: veja [Entrar ➜ Cadastre o segundo fator](#entrar). Esta tela é a do segundo fator opcional (`PAINEL_SEGUNDO_FATOR_OBRIGATORIO=nao`) e a de quem desligou o próprio e quer cadastrar de novo sem sair do painel: clique em **Segundo fator**, no menu **⋯** (Mais ações) da linha da própria conta. Cada administrador liga o dele, com qualquer aplicativo autenticador de código por tempo (TOTP).
 
 | Item da tela | O que faz |
 |---|---|
@@ -732,9 +731,9 @@ Com o segundo fator obrigatório, que é o padrão, cada conta cadastra o dela n
 
 ### Administradores ➜ Desligar o segundo fator
 
-<a href="imagens/administradores-segundo-fator-desligar.png"><img src="imagens/administradores-segundo-fator-desligar.png" alt="Tela Desligar o segundo fator, da conta suporte, com o segundo fator obrigatório: o aviso de que a conta cadastra um aplicativo de novo na próxima entrada, com uma chave nova, e de que a chave guardada é apagada, o alerta para trocar também a senha quando o aparelho foi perdido ou roubado, o campo Sua senha atual e os botões Sim, desligar o segundo fator e Cancelar" width="100%"></a>
+<a href="imagens/administradores-segundo-fator-desligar.png"><img src="imagens/administradores-segundo-fator-desligar.png" alt="Tela Desligar o segundo fator, da conta suporte: o aviso de que a conta volta a entrar só com usuário e senha e de que a chave guardada é apagada, com os códigos do aplicativo deixando de valer, o campo Sua senha atual e os botões Sim, desligar o segundo fator e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, tela Desligar o segundo fator, da conta de outro administrador · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, tela Desligar o segundo fator, da conta de outro administrador · captura de 2026-12-06</sub>
 
 Com o segundo fator ligado, o mesmo botão **Segundo fator** abre esta tela, na própria linha ou na de outro administrador: é o caminho de quem perdeu o aparelho. Com o segundo fator obrigatório, desligar é mandar a conta cadastrar de novo: na entrada seguinte, ela passa pela tela Cadastre o segundo fator, com uma chave nova.
 
@@ -750,11 +749,11 @@ Com o segundo fator ligado, o mesmo botão **Segundo fator** abre esta tela, na 
 
 ### Usuários ➜ Segundo fator do usuário do FTP
 
-<a href="imagens/usuarios-segundo-fator.png"><img src="imagens/usuarios-segundo-fator.png" alt="Tela Desligar o segundo fator, da conta olt-centro, de usuário do FTP: o aviso de que a conta cadastra um aplicativo de novo na próxima entrada, com uma chave nova, e de que a chave guardada é apagada, o alerta para trocar também a senha quando o aparelho foi perdido ou roubado, o campo Sua senha atual e os botões Sim, desligar o segundo fator e Cancelar" width="100%"></a>
+<a href="imagens/usuarios-segundo-fator.png"><img src="imagens/usuarios-segundo-fator.png" alt="Tela Desligar o segundo fator, da conta olt-fator, de usuário do FTP, aberta pelo administrador suporte: o aviso de que, na próxima entrada, a conta cadastra um aplicativo de novo, com uma chave nova, e de que a chave guardada é apagada, o alerta para trocar também a senha quando o aparelho foi perdido ou roubado, o campo Sua senha atual e os botões Sim, desligar o segundo fator e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, tela Desligar o segundo fator, de um usuário do FTP · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, tela Desligar o segundo fator, de um usuário do FTP · captura de 2026-12-06</sub>
 
-O usuário do FTP cadastra o segundo fator dele na entrada do painel, e só lá. Depois disso, a linha dele na aba Usuários ganha o botão **Segundo fator**, que abre esta tela: o administrador só desliga, não vê a chave e não cadastra por ele. Vale só para o painel: no FTP, a conta continua entrando com a senha.
+O usuário do FTP cadastra o segundo fator dele na entrada do painel, e só lá. Depois disso, o menu **⋯** (Mais ações) da linha dele na aba Usuários ganha o botão **Segundo fator**, que abre esta tela: o administrador só desliga, não vê a chave e não cadastra por ele. Vale só para o painel: no FTP, a conta continua entrando com a senha.
 
 | Item da tela | O que faz |
 |---|---|
@@ -762,7 +761,7 @@ O usuário do FTP cadastra o segundo fator dele na entrada do painel, e só lá.
 | **Sim, desligar o segundo fator** | Apaga a chave guardada do usuário. Com o segundo fator obrigatório, ele cadastra um aplicativo de novo na entrada seguinte; com o opcional, volta a entrar no painel só com usuário e senha |
 | **Cancelar** | Volta para a lista sem alterar nada |
 
-**Resultado esperado:** a lista volta com a mesma mensagem do desligamento de um administrador, e o botão **Segundo fator** sai da linha do usuário. Remover o usuário pelo painel também apaga o segundo fator dele.
+**Resultado esperado:** a lista volta com a mesma mensagem do desligamento de um administrador, e o botão **Segundo fator** sai do menu da linha do usuário. Remover o usuário pelo painel também apaga o segundo fator dele.
 
 </details>
 
@@ -795,9 +794,9 @@ O usuário do FTP cadastra o segundo fator dele na entrada do painel, e só lá.
 
 ## 📁 Arquivos
 
-<a href="imagens/arquivos.png"><img src="imagens/arquivos.png" alt="Aba Arquivos no primeiro nível, com a lista das pastas dos usuários, a data de cada uma, os botões Renomear e Apagar em cada linha e os cartões Nova pasta e Enviar arquivo" width="100%"></a>
+<a href="imagens/arquivos.png"><img src="imagens/arquivos.png" alt="Aba Arquivos no primeiro nível, com a lista de nove pastas de usuários, a data de cada uma, o botão Abrir e o menu de três pontos em cada linha, o recolhido O que dá para fazer nesta aba e os cartões Enviar arquivo e Nova pasta" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Arquivos · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Arquivos · captura de 2026-12-06</sub>
 
 **Para que serve:** ver o que cada equipamento enviou, baixar um backup pelo navegador, enviar um arquivo para qualquer pasta, criar a pasta de um usuário novo, trocar o nome e apagar arquivo e pasta, sem cliente de FTP.
 
@@ -805,15 +804,16 @@ O usuário do FTP cadastra o segundo fator dele na entrada do painel, e só lá.
 
 | Item da tela | O que faz |
 |---|---|
-| Caminho no alto da lista | Mostra a pasta aberta e volta a qualquer nível |
+| Caminho no alto da lista | Começa em **Pasta de dados**, sem o caminho do servidor; mostra a pasta aberta e volta a qualquer nível |
 | Nome de uma pasta | Entra na pasta |
+| Coluna de pastas, ao lado da lista | As pastas da raiz, como no Finder. Com o `vidro.js`, um clique em uma linha da lista a seleciona |
 | Tamanho · Modificado | Tamanho do arquivo e data da última alteração |
 | **Baixar** | Entrega o arquivo ao navegador, com o nome original |
 | **Telegram** · **rclone** · **S3** | Com o destino gravado na aba Destinos, envia aquele arquivo ao destino na hora |
 | **Renomear** | Abre a tela que troca o nome do arquivo ou da pasta, dentro da mesma pasta, e pede a sua senha atual; nome que já existe é recusado |
 | **Apagar** | Abre a tela de confirmação: mostra o que vai sair, pede a caixa marcada e a sua senha atual e apaga de vez, sem lixeira |
-| **Nova pasta** | Cria uma pasta vazia dentro da que está aberta |
-| **Enviar arquivo** | Recebe um arquivo do navegador e o grava na pasta que está aberta; nome que já existe é recusado |
+| **Nova pasta** | Cria uma pasta vazia dentro da que está aberta; o formulário diz `Pasta de dados/<pasta>` |
+| **Enviar arquivo** | Recebe um arquivo do navegador e o grava na pasta que está aberta, mostrada no formulário como `Pasta de dados/<pasta>`; nome que já existe é recusado |
 | **Novo usuário nesta pasta** | Dentro de uma pasta, abre o cadastro de usuário com o campo Pasta preenchido |
 
 O painel navega, baixa, envia, cria pasta, troca o nome e apaga. Os equipamentos continuam enviando por FTP: o envio por aqui serve para o arquivo avulso, de quem está no navegador. A pasta de um usuário do FTP não é renomeada nem apagada por aqui: sai junto com o usuário, em [Usuários ➜ Remover](#usuarios). As regras e os limites estão em [Painel web](../painel.md#arquivos).
@@ -823,9 +823,9 @@ O painel navega, baixa, envia, cria pasta, troca o nome e apaga. Os equipamentos
 
 ### Arquivos ➜ Pasta de um usuário e download
 
-<a href="imagens/arquivos-pasta.png"><img src="imagens/arquivos-pasta.png" alt="Aba Arquivos dentro da pasta roteador-borda, com o caminho no alto, a linha que diz de qual usuário do FTP é a pasta, o botão Novo usuário nesta pasta e os botões Baixar, Renomear e Apagar em cada arquivo" width="100%"></a>
+<a href="imagens/arquivos-pasta.png"><img src="imagens/arquivos-pasta.png" alt="Aba Arquivos dentro da pasta roteador-borda, com o caminho no alto, a linha que diz de qual usuário do FTP é a pasta, o botão Novo usuário nesta pasta, a coluna de pastas à esquerda, os 14 arquivos borda-AAAAMMDD.rsc com o tamanho e a data, o botão Baixar e o menu de três pontos em cada arquivo e os cartões Enviar arquivo e Nova pasta" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Arquivos, pasta de um usuário · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Arquivos, pasta de um usuário · captura de 2026-12-06</sub>
 
 1. Clique no nome da pasta para entrar.
 2. Confira, na linha `Pasta do usuário do FTP`, de quem é a pasta.
@@ -846,9 +846,9 @@ O painel navega, baixa, envia, cria pasta, troca o nome e apaga. Os equipamentos
 
 ### Arquivos ➜ Nova pasta
 
-<a href="imagens/arquivos-pasta-criada.png"><img src="imagens/arquivos-pasta-criada.png" alt="Aba Arquivos com a mensagem Pasta criada e a pasta clientes na lista" width="100%"></a>
+<a href="imagens/arquivos-pasta-criada.png"><img src="imagens/arquivos-pasta-criada.png" alt="Aba Arquivos com a mensagem Pasta criada e a pasta clientes entre as 10 pastas da lista" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Arquivos, pasta criada · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Arquivos, pasta criada · captura de 2026-12-06</sub>
 
 | Campo | Obrigatório | O que preencher |
 |---|---|---|
@@ -872,7 +872,7 @@ O painel navega, baixa, envia, cria pasta, troca o nome e apaga. Os equipamentos
 
 <a href="imagens/arquivos-enviado.png"><img src="imagens/arquivos-enviado.png" alt="Aba Arquivos dentro da pasta clientes, com a mensagem Arquivo enviado, o arquivo planilha-de-clientes.csv na lista e o cartão Enviar arquivo, com os campos Gravar com o nome e Arquivo e o botão Enviar arquivo" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Arquivos, depois do envio · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Arquivos, depois do envio · captura de 2026-12-06</sub>
 
 1. Entre na pasta em que o arquivo deve ficar.
 2. No cartão **Enviar arquivo**, escolha o arquivo.
@@ -907,9 +907,9 @@ O painel navega, baixa, envia, cria pasta, troca o nome e apaga. Os equipamentos
 
 ### Arquivos ➜ Enviar a um destino
 
-<a href="imagens/arquivos-enviado-ao-destino.png"><img src="imagens/arquivos-enviado-ao-destino.png" alt="Aba Arquivos dentro da pasta clientes, com a mensagem Armazenamento S3: arquivo enviado e, na linha do arquivo planilha-de-clientes.csv, os botões Baixar, Telegram, rclone, S3, Renomear e Apagar" width="100%"></a>
+<a href="imagens/arquivos-enviado-ao-destino.png"><img src="imagens/arquivos-enviado-ao-destino.png" alt="Aba Arquivos dentro da pasta clientes, com a mensagem Armazenamento S3: arquivo enviado e, na linha do arquivo planilha-de-clientes.csv, o botão Baixar e o menu de três pontos" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Arquivos, depois do envio a um destino · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Arquivos, depois do envio a um destino · captura de 2026-12-06</sub>
 
 Depois que um destino é gravado na aba [Destinos](#destinos), cada arquivo ganha um botão com o nome dele, **Telegram**, **rclone** ou **S3**, ao lado do **Baixar**. O botão envia aquele arquivo ao destino na hora, sem esperar a passada.
 
@@ -917,9 +917,9 @@ Depois que um destino é gravado na aba [Destinos](#destinos), cada arquivo ganh
 2. Na linha do arquivo, clique em **Telegram**, em **rclone** ou em **S3**.
 3. Com mais de um destino pronto daquele tipo, escolha o **Destino que recebe** e clique em **Enviar**.
 
-<a href="imagens/arquivos-escolher-destino.png"><img src="imagens/arquivos-escolher-destino.png" alt="Tela Enviar este arquivo para o armazenamento S3, com o caminho do arquivo, a frase que diz que ele continua no servidor e que o andamento das passadas não muda, a escolha Destino que recebe com Armazenamento S3 e Armazenamento S3: Clientes, cada um com o bucket e o prefixo, e os botões Enviar e Cancelar" width="100%"></a>
+<a href="imagens/arquivos-escolher-destino.png"><img src="imagens/arquivos-escolher-destino.png" alt="Tela Enviar este arquivo para o armazenamento S3, com o caminho clientes/planilha-de-clientes.csv, a frase que diz que ele continua no servidor e que o andamento das passadas não muda, a escolha Destino que recebe com Armazenamento S3 e Armazenamento S3: Clientes, cada um com o bucket backups-da-rede e o prefixo copias ou clientes, e os botões Enviar e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Arquivos, escolha do destino · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Arquivos, escolha do destino · captura de 2026-12-06</sub>
 
 **Resultado esperado:** a tela volta para a mesma pasta com a mensagem `Armazenamento S3: arquivo enviado.`, `Remoto do rclone: arquivo enviado.` ou `Bot do Telegram: arquivo enviado.`, com o nome do destino quando ele tem um, e a aba Log ganha a linha `Arquivo enviado para o destino a pedido`, com o administrador, o destino e o arquivo.
 
@@ -942,18 +942,18 @@ Depois que um destino é gravado na aba [Destinos](#destinos), cada arquivo ganh
 
 ### Arquivos ➜ Renomear
 
-<a href="imagens/arquivos-renomear.png"><img src="imagens/arquivos-renomear.png" alt="Tela Renomear do arquivo switch-core-antigo.cfg, com a pasta em que ele fica, o campo Nome novo preenchido, o campo Sua senha atual e os botões Trocar nome e Cancelar" width="100%"></a>
+<a href="imagens/arquivos-renomear.png"><img src="imagens/arquivos-renomear.png" alt="Tela Renomear do arquivo olt-norte-antigo.cfg, com a pasta em que ele fica, o campo Nome novo preenchido com olt-norte-2026-11.cfg, o campo Sua senha atual, mascarado, e os botões Trocar nome e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Arquivos, tela Renomear · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Arquivos, tela Renomear · captura de 2026-12-06</sub>
 
 | Campo | Obrigatório | O que preencher |
 |---|---|---|
 | Nome novo | Sim | Letras, números, `_`, `-` e ponto; não começa com ponto; até 64 caracteres |
 | Sua senha atual | Sim | A senha de quem está usando o painel, para confirmar |
 
-<a href="imagens/arquivos-renomeado.png"><img src="imagens/arquivos-renomeado.png" alt="Aba Arquivos dentro da pasta switch-core, com a mensagem Nome trocado e o arquivo com o nome novo na lista" width="100%"></a>
+<a href="imagens/arquivos-renomeado.png"><img src="imagens/arquivos-renomeado.png" alt="Aba Arquivos dentro da pasta olt-norte, com a mensagem Nome trocado e a lista de três itens: a pasta 2026-12 e os arquivos olt-norte-2026-11.cfg, com o nome novo, e teste-de-envio.txt" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Arquivos, depois da troca de nome · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Arquivos, depois da troca de nome · captura de 2026-12-06</sub>
 
 **Resultado esperado:** a pasta volta com a mensagem `Nome trocado.` e o item com o nome novo, no mesmo lugar. O painel não move de uma pasta para outra, e o equipamento que grava com o nome antigo cria outro arquivo no envio seguinte.
 
@@ -971,9 +971,9 @@ Depois que um destino é gravado na aba [Destinos](#destinos), cada arquivo ganh
 
 ### Arquivos ➜ Apagar
 
-<a href="imagens/arquivos-apagar.png"><img src="imagens/arquivos-apagar.png" alt="Tela Apagar do arquivo teste-de-envio.txt, com o tamanho, a data e a pasta dele, o aviso de que o painel não tem lixeira, a caixa de confirmação marcada, o campo Sua senha atual e os botões Apagar de vez e Cancelar" width="100%"></a>
+<a href="imagens/arquivos-apagar.png"><img src="imagens/arquivos-apagar.png" alt="Tela Apagar do arquivo teste-de-envio.txt, com o tamanho, a data e a pasta dele, o aviso de que o painel não tem lixeira, a caixa Conferi o nome e quero apagar marcada, o campo Sua senha atual, mascarado, e os botões Apagar de vez e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Arquivos, confirmação de apagar · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Arquivos, confirmação de apagar · captura de 2026-12-06</sub>
 
 | Item da tela | O que faz |
 |---|---|
@@ -983,9 +983,9 @@ Depois que um destino é gravado na aba [Destinos](#destinos), cada arquivo ganh
 | **Apagar de vez** | Apaga o arquivo, ou a pasta com tudo o que tem dentro |
 | **Cancelar** | Volta para a pasta sem alterar nada |
 
-<a href="imagens/arquivos-apagado.png"><img src="imagens/arquivos-apagado.png" alt="Aba Arquivos dentro da pasta switch-core, com a mensagem Apagado e a lista sem o arquivo teste-de-envio.txt" width="100%"></a>
+<a href="imagens/arquivos-apagado.png"><img src="imagens/arquivos-apagado.png" alt="Aba Arquivos dentro da pasta olt-norte, com a mensagem Apagado e a lista de dois itens, a pasta 2026-12 e o arquivo olt-norte-2026-11.cfg, sem o arquivo teste-de-envio.txt" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Arquivos, depois de apagar · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Arquivos, depois de apagar · captura de 2026-12-06</sub>
 
 **Resultado esperado:** a pasta volta com a mensagem `Apagado.` e sem o item, e a aba Log ganha a linha `Arquivo ou pasta apagado`.
 
@@ -998,9 +998,9 @@ Depois que um destino é gravado na aba [Destinos](#destinos), cada arquivo ganh
 | Tela `Apagado em parte` | A pasta tem mais do que o painel apaga em um pedido: repita para continuar |
 | Tela `Nada foi apagado` | O painel já está apagando outra pasta, ou um item não pôde ser removido |
 
-<a href="imagens/arquivos-pasta-de-usuario.png"><img src="imagens/arquivos-pasta-de-usuario.png" alt="Tela Pasta de usuário do FTP, que recusa apagar a pasta roteador-borda por ser a pasta de um usuário e indica Usuários, Editar e Usuários, Remover" width="100%"></a>
+<a href="imagens/arquivos-pasta-de-usuario.png"><img src="imagens/arquivos-pasta-de-usuario.png" alt="Tela Pasta de usuário do FTP, que recusa apagar a pasta roteador-borda por ser a pasta de um usuário, indica Usuários, Editar e Usuários, Remover e traz o atalho Voltar para a pasta" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Arquivos, pasta de usuário recusada · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Arquivos, pasta de usuário recusada · captura de 2026-12-06</sub>
 
 A pasta de um usuário do FTP, e a pasta que tem a de um usuário dentro, não é renomeada nem apagada pela aba Arquivos: o cadastro ficaria apontando para uma pasta que não existe. Para dar outra pasta ao usuário, use **Usuários ➜ Editar**; para apagar a pasta junto com ele, **Usuários ➜ Remover**. O que está dentro dela é renomeado e apagado item por item.
 
@@ -1028,9 +1028,9 @@ A pasta de um usuário do FTP, e a pasta que tem a de um usuário dentro, não �
 
 ## 📥 Meus arquivos
 
-<a href="imagens/meus-arquivos.png"><img src="imagens/meus-arquivos.png" alt="Tela Meus arquivos do usuário olt-centro, de perfil Completo, com as pastas 2026-09 e 2026-10 e um arquivo de configuração, o aviso da limpeza automática acima da lista, os botões Abrir ou Baixar, Renomear e Apagar em cada linha, os cartões Nova pasta e Enviar arquivo e, no menu, só a aba Meus arquivos, os botões PT, EN e ES, o nome do usuário e o botão Sair" width="100%"></a>
+<a href="imagens/meus-arquivos.png"><img src="imagens/meus-arquivos.png" alt="Tela Meus arquivos do usuário olt-norte, de perfil Completo, com a pasta 2026-12 e dois arquivos de configuração, os botões Abrir ou Baixar e o menu de três pontos em cada linha, o recolhido O que esta conta pode fazer, o cartão Nova pasta e, no menu, a aba Meus arquivos e o grupo Pastas liberadas, com relatorios e roteador-borda, e, no alto, a busca, o tema, o idioma e o perfil" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela Meus arquivos, do usuário do FTP de perfil Completo · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela Meus arquivos, do usuário do FTP de perfil Completo · captura de 2026-12-06</sub>
 
 **Para que serve:** o dono dos arquivos navega na própria pasta e baixa os backups pelo navegador, sem depender de quem administra e sem conta nova. O que mais ele faz depende do perfil da conta e, no envio de arquivo, da permissão que o administrador dá.
 
@@ -1058,9 +1058,9 @@ Nesta tela, o usuário vê só a pasta do cadastro dele e o que há dentro dela.
 
 ### Meus arquivos ➜ Dentro de uma pasta
 
-<a href="imagens/meus-arquivos-pasta.png"><img src="imagens/meus-arquivos-pasta.png" alt="Tela Meus arquivos do usuário olt-centro dentro da pasta 2026-10, com dez arquivos de backup, o tamanho e a data de cada um e os botões Baixar, Renomear e Apagar em cada linha" width="100%"></a>
+<a href="imagens/meus-arquivos-pasta.png"><img src="imagens/meus-arquivos-pasta.png" alt="Tela Meus arquivos do usuário olt-norte dentro da pasta 2026-12, com dez arquivos de configuração, o tamanho e a data de cada um, o botão Baixar e o menu de três pontos em cada linha e o cartão Nova pasta" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela Meus arquivos, dentro de uma pasta · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela Meus arquivos, dentro de uma pasta · captura de 2026-12-06</sub>
 
 1. Clique no nome da pasta para entrar.
 2. Clique em **Baixar** na linha do arquivo.
@@ -1081,9 +1081,9 @@ Nesta tela, o usuário vê só a pasta do cadastro dele e o que há dentro dela.
 
 ### Meus arquivos ➜ Enviar arquivo
 
-<a href="imagens/meus-arquivos-enviado.png"><img src="imagens/meus-arquivos-enviado.png" alt="Tela Meus arquivos do usuário olt-centro com a mensagem Arquivo enviado, o arquivo olt-centro-manual.cfg na lista e o cartão Enviar arquivo, com os campos Gravar com o nome e Arquivo e o botão Enviar arquivo" width="100%"></a>
+<a href="imagens/meus-arquivos-enviado.png"><img src="imagens/meus-arquivos-enviado.png" alt="Tela Meus arquivos do usuário olt-norte com a mensagem Arquivo enviado, o arquivo olt-norte-manual.cfg na lista, ao lado da pasta 2026-12 e do arquivo olt-norte-2026-11.cfg, e os cartões Enviar arquivo, com os campos Gravar com o nome e Arquivo e o botão Enviar arquivo, e Nova pasta" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela Meus arquivos, depois do envio · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela Meus arquivos, depois do envio · captura de 2026-12-06</sub>
 
 O cartão **Enviar arquivo** aparece para a conta que tem a permissão **Permitir que este usuário envie arquivo pelo painel**, marcada pelo administrador em [Usuários ➜ Limites](#usuarios). O perfil Leitura não envia, com ou sem a permissão.
 
@@ -1113,11 +1113,11 @@ O cartão **Enviar arquivo** aparece para a conta que tem a permissão **Permiti
 
 ### Meus arquivos ➜ Perfil Envio
 
-<a href="imagens/meus-arquivos-envio.png"><img src="imagens/meus-arquivos-envio.png" alt="Tela Meus arquivos do usuário roteador-borda, de perfil Envio, com os arquivos de backup do roteador, só o botão Baixar em cada linha e o formulário Nova pasta, sem Renomear, Apagar nem Enviar arquivo" width="100%"></a>
+<a href="imagens/meus-arquivos-envio.png"><img src="imagens/meus-arquivos-envio.png" alt="Tela Meus arquivos do usuário roteador-sul, de perfil Envio, com os seis arquivos de configuração do roteador, só o botão Baixar em cada linha, o recolhido O que esta conta pode fazer e o cartão Nova pasta, sem Renomear, Apagar nem Enviar arquivo" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela Meus arquivos, perfil Envio · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela Meus arquivos, perfil Envio · captura de 2026-12-06</sub>
 
-A conta de perfil Envio navega, baixa e cria pasta. Não há **Renomear** nem **Apagar**: o que já chegou ao servidor fica como chegou, no FTP e no painel. Na foto, `roteador-borda` não tem a permissão de envio pelo painel, e o cartão **Enviar arquivo** não aparece.
+A conta de perfil Envio navega, baixa e cria pasta. Não há **Renomear** nem **Apagar**: o que já chegou ao servidor fica como chegou, no FTP e no painel. Na foto, `roteador-sul` não tem a permissão de envio pelo painel, e o cartão **Enviar arquivo** não aparece.
 
 </details>
 
@@ -1126,11 +1126,11 @@ A conta de perfil Envio navega, baixa e cria pasta. Não há **Renomear** nem **
 
 ### Meus arquivos ➜ Perfil Leitura
 
-<a href="imagens/meus-arquivos-leitura.png"><img src="imagens/meus-arquivos-leitura.png" alt="Tela Meus arquivos do usuário consulta-filiais, de perfil Leitura, com a pasta olt-norte e só o botão Abrir, sem Nova pasta, Renomear nem Apagar" width="100%"></a>
+<a href="imagens/meus-arquivos-leitura.png"><img src="imagens/meus-arquivos-leitura.png" alt="Tela Meus arquivos do usuário consulta-regional, de perfil Leitura, com a pasta olt-norte e só o botão Abrir, sem Nova pasta, Renomear nem Apagar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela Meus arquivos, perfil Leitura · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela Meus arquivos, perfil Leitura · captura de 2026-12-06</sub>
 
-A conta de perfil Leitura só navega e baixa, e não envia por nenhum caminho. Na foto, a pasta de `consulta-filiais` é `filiais`, que tem dentro a pasta de `olt-filial-norte`: a conta de consulta baixa o que a OLT enviou e não grava nada.
+A conta de perfil Leitura só navega e baixa, e não envia por nenhum caminho. Na foto, a conta `consulta-regional` vê só a pasta `olt-norte`: ela baixa o que a OLT enviou e não grava nada.
 
 </details>
 
@@ -1139,9 +1139,9 @@ A conta de perfil Leitura só navega e baixa, e não envia por nenhum caminho. N
 
 ### Meus arquivos ➜ Perfil Só envio
 
-<a href="imagens/meus-arquivos-so-envio.png"><img src="imagens/meus-arquivos-so-envio.png" alt="Tela Envio de arquivos do usuário olt-pop-sul, de perfil Só envio, com o cartão Enviar arquivo, o caminho de cada arquivo em três passos, do equipamento até a pasta do usuário, os dados para enviar por FTP e a explicação do que a conta faz, sem lista de arquivos" width="100%"></a>
+<a href="imagens/meus-arquivos-so-envio.png"><img src="imagens/meus-arquivos-so-envio.png" alt="Tela Envio de arquivos do usuário olt-leste, de perfil Só envio, com o caminho de cada arquivo em três passos, do equipamento até a pasta do usuário, os dados para enviar por FTP, o usuário e a explicação do que a conta faz, sem lista de arquivos e sem o cartão Enviar arquivo" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela Envio de arquivos, perfil Só envio · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela Envio de arquivos, perfil Só envio · captura de 2026-12-06</sub>
 
 A conta de perfil Só envio não vê os backups, nem os que ela mesma enviou. No lugar de Meus arquivos, ela abre a tela **Envio de arquivos**, que explica o caminho do arquivo e traz os dados para configurar o equipamento.
 
@@ -1163,9 +1163,9 @@ Quem precisa conferir ou baixar o que foi enviado pede a um administrador ou usa
 
 ### Meus arquivos ➜ Pasta liberada
 
-<a href="imagens/pasta-liberada.png"><img src="imagens/pasta-liberada.png" alt="Tela Pasta liberada do usuário olt-centro na pasta comum/relatorios: o menu com Meus arquivos e o grupo Pastas liberadas, com relatorios e roteador-borda, a lista com uma pasta e quatro arquivos, cada um com o botão Baixar, e os cartões Enviar arquivo e Nova pasta" width="100%"></a>
+<a href="imagens/pasta-liberada.png"><img src="imagens/pasta-liberada.png" alt="Tela Pasta liberada do usuário olt-norte na pasta comum/relatorios: o menu com Meus arquivos e o grupo Pastas liberadas, com relatorios e roteador-borda, a lista com quatro arquivos relatorio-semanal, cada um com o botão Baixar, o recolhido O que esta conta pode fazer e o cartão Nova pasta" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela Pasta liberada, permissão Envio · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela Pasta liberada, permissão Envio · captura de 2026-12-06</sub>
 
 Cada pasta que o administrador liberou à conta ganha uma entrada no menu, no grupo **Pastas liberadas**, com o último nome do caminho; o caminho inteiro aparece no alto da tela. A tela funciona como a Meus arquivos, com o que a permissão daquela pasta deixa fazer, e não o perfil da conta.
 
@@ -1175,7 +1175,7 @@ Cada pasta que o administrador liberou à conta ganha uma entrada no menu, no gr
 | Envio | Também o cartão **Nova pasta** e, com a permissão de envio pelo painel, o cartão **Enviar arquivo** |
 | Completo | Também **Renomear** e **Apagar** em cada linha, com a senha do FTP da conta |
 
-Na foto, `olt-centro` tem a permissão Envio em `comum/relatorios`: navega, baixa, cria pasta e envia, mas não troca o nome nem apaga, embora o perfil dele seja Completo. Em `roteador-borda`, a outra entrada do menu, ele só navega e baixa.
+Na foto, `olt-norte` tem a permissão Envio em `comum/relatorios`: navega, baixa e cria pasta, mas não troca o nome nem apaga, embora o perfil dele seja Completo; o cartão **Enviar arquivo** não aparece porque a foto não mostra a permissão de envio pelo painel. Em `roteador-borda`, a outra entrada do menu, ele só navega e baixa.
 
 O recolhido **O que esta conta pode fazer** diz que a pasta foi liberada pelo administrador, que ela abre só no painel e que outras contas podem ter acesso a ela, sem dizer quais. A pasta que o administrador retira some do menu no pedido seguinte, e o endereço dela passa a responder `404`. As regras estão em [Painel web](../painel.md#outras-pastas).
 
@@ -1201,9 +1201,9 @@ O recolhido **O que esta conta pode fazer** diz que a pasta foi liberada pelo ad
 
 ## ☁️ Destinos
 
-<a href="imagens/destinos.png"><img src="imagens/destinos.png" alt="Aba Destinos com o cartão Cópia do sistema no alto, recolhido e marcado como não configurada, o cartão Armazenamento S3 ligado, com o endereço, o bucket e o prefixo, a região, a pasta enviada, as passadas a cada 60 minutos, Copiar depois do envio, as chaves gravadas sem aparecer na tela, a última passada e o total enviado, o cartão Remoto do rclone: Servidor de arquivos ligado, com o tipo SFTP, a pasta no remoto, a pasta enviada, as passadas a cada 60 minutos, Copiar depois do envio, o acesso gravado sem aparecer na tela, a chave do servidor com a impressão digital, a última passada e o total enviado, o cartão Bot do Telegram ligado, com a pasta, as passadas a cada 5 minutos, o maior arquivo que o bot envia, o idioma das mensagens, a última passada e o total enviado, os botões Testar, Enviar agora, Alterar, Novo com o mesmo acesso e Remover em cada cartão e, no alto da tela, os botões Novo S3, Novo remoto e Novo bot e a explicação Como o painel envia, recolhida" width="100%"></a>
+<a href="imagens/destinos.png"><img src="imagens/destinos.png" alt="Aba Destinos com os botões Novo S3, Novo remoto e Novo bot no alto, o recolhido Como o painel envia, o cartão Cópia do sistema, recolhido e marcado como não configurada, o cartão Armazenamento S3 ligado, com o endereço, o bucket e o prefixo, a região, a pasta enviada roteador-borda, as passadas a cada 60 minutos, Copiar depois do envio, as chaves gravadas sem aparecer na tela e a última passada como nenhuma ainda, o cartão Remoto do rclone: Servidor de arquivos, com a etiqueta falta testar e o aviso de que o painel ainda não guardou a chave do servidor, o tipo SFTP, a pasta no remoto copias, a pasta enviada olt-centro, as passadas a cada 60 minutos, o acesso gravado sem aparecer na tela e a última passada como nenhuma ainda, e o cartão Bot do Telegram ligado, com a pasta clientes, as passadas a cada 5 minutos, o maior arquivo que o bot envia, o idioma das mensagens e a última passada como nenhuma ainda, cada cartão com os botões Testar, Enviar agora, Alterar, Novo com o mesmo acesso e Remover" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos · captura de 2026-12-06</sub>
 
 **Para que serve:** mandar sozinho, para fora do servidor, os arquivos que chegam em uma pasta. São três tipos de destino, com até 20 de cada um: o armazenamento S3, que guarda a segunda cópia ou fica com os arquivos e libera o disco, o remoto do rclone, que leva a pasta a um servidor de arquivos, a uma nuvem de arquivos, ao armazenamento de um provedor de nuvem ou a um serviço de transferência de arquivos, em 41 tipos, e o bot do Telegram, que entrega cada arquivo novo a uma pessoa, a um grupo ou a um canal.
 
@@ -1243,7 +1243,7 @@ Cada destino tem a pasta, o intervalo e os segredos dele, e um não depende do o
 
 <a href="imagens/destinos-sem-destino.png"><img src="imagens/destinos-sem-destino.png" alt="Aba Destinos de uma instalação nova, com o cartão Cópia do sistema recolhido e marcado como não configurada, e os cartões Armazenamento S3, Remoto do rclone e Bot do Telegram marcados como não configurado, cada um com a explicação do que envia e o botão Configurar, e, no alto da tela, a explicação Como o painel envia, recolhida" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, sem destino gravado · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, sem destino gravado · captura de 2026-12-06</sub>
 
 A instalação nasce sem destino: enquanto o administrador não gravar um, nada sai do servidor e o painel não abre conexão para fora. Cada cartão diz o que o destino faz e leva ao formulário dele, pelo botão **Configurar**.
 
@@ -1254,9 +1254,9 @@ A instalação nasce sem destino: enquanto o administrador não gravar um, nada 
 
 ### Destinos ➜ Armazenamento S3
 
-<a href="imagens/destinos-s3.png"><img src="imagens/destinos-s3.png" alt="Formulário Armazenamento S3 preenchido com um serviço de exemplo: endereço do serviço, região, bucket, prefixo, endereço do bucket no caminho, chave de acesso de exemplo, chave secreta mascarada, o campo Nome, a caixa Ligado, a pasta enviada, o intervalo de 60 minutos, Copiar depois do envio, os avisos sobre Guardar no S3 e sobre o nome do objeto, o campo Sua senha atual e os botões Gravar e Cancelar" width="100%"></a>
+<a href="imagens/destinos-s3.png"><img src="imagens/destinos-s3.png" alt="Formulário Armazenamento S3 preenchido com um serviço de exemplo: endereço do serviço, região sa-east-1, bucket backups-da-rede, prefixo copias, endereço do bucket no caminho, chave de acesso de exemplo, chave secreta mascarada, o campo Nome em branco, a caixa Ligado marcada, a pasta enviada roteador-borda, o intervalo de 60 minutos, Copiar depois do envio, os avisos sobre Guardar no S3 e sobre o nome do objeto, o campo Sua senha atual e os botões Gravar e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, formulário do S3 · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, formulário do S3 · captura de 2026-12-06</sub>
 
 Serve qualquer serviço que fale o protocolo do S3, na nuvem ou na rede interna. Antes de começar, crie o bucket no serviço e uma chave que só possa gravar nele.
 
@@ -1283,7 +1283,7 @@ Serve qualquer serviço que fale o protocolo do S3, na nuvem ou na rede interna.
 
 <a href="imagens/destinos-gravado.png"><img src="imagens/destinos-gravado.png" alt="Aba Destinos com o aviso Destino gravado, vale a partir da próxima passada, o cartão Cópia do sistema recolhido, não configurada, os cartões Armazenamento S3 e Bot do Telegram ligados, cada um com o que foi gravado, os segredos gravados sem aparecer na tela e a última passada como nenhuma ainda, e o cartão Remoto do rclone ainda não configurado" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, depois de gravar · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, depois de gravar · captura de 2026-12-06</sub>
 
 **Resultado esperado:** a aba volta com o aviso `Destino gravado. Vale a partir da próxima passada.`, e o cartão mostra a etiqueta `ligado`, o endereço, o bucket, a pasta e que as chaves estão gravadas, sem mostrá-las. A primeira passada começa em até um minuto e envia tudo o que já está na pasta.
 
@@ -1306,7 +1306,7 @@ Serve qualquer serviço que fale o protocolo do S3, na nuvem ou na rede interna.
 
 <a href="imagens/destinos-rclone-tipo.png"><img src="imagens/destinos-rclone-tipo.png" alt="Tela Remoto do rclone: novo destino, com a frase que diz que o remoto só recebe, a lista de seleção Tipo do remoto ainda em Escolha na lista, o aviso de que o tipo fica fixo depois de gravado, o aviso de que serviço compatível com S3 usa o destino S3 e os botões Continuar e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, escolha do tipo do remoto · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, escolha do tipo do remoto · captura de 2026-12-06</sub>
 
 O rclone é o programa de envio de arquivos que vem dentro da imagem do painel. Por ele, a pasta vai para o que o S3 não alcança, em 41 tipos de remoto: servidores de arquivos (SFTP, WebDAV, FTP com TLS e Seafile), nuvens de arquivos (Google Drive, OneDrive, Dropbox, pCloud, Box, Mega e outras), armazenamento de provedores de nuvem e serviços de transferência de arquivos para empresas. O remoto só recebe: o painel não lista, não baixa, não sincroniza e não apaga nada nele.
 
@@ -1315,7 +1315,7 @@ O rclone é o programa de envio de arquivos que vem dentro da imagem do painel. 
 
 <a href="imagens/destinos-rclone.png"><img src="imagens/destinos-rclone.png" alt="Formulário Remoto do rclone do tipo SFTP, preenchido com um servidor de exemplo: a pasta no remoto copias, o nome Servidor de arquivos, a caixa Ligado, a pasta enviada olt-centro, o intervalo de 60 minutos e, no acesso do remoto, o servidor, a porta em branco, o usuário, a senha mascarada e os campos Chave privada, Frase da chave privada e Chave pública do servidor em branco, a explicação do caminho do arquivo no remoto, o campo Sua senha atual e os botões Gravar e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, formulário do remoto SFTP · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, formulário do remoto SFTP · captura de 2026-12-06</sub>
 
 3. Preencha a **Pasta no remoto**, a **Pasta enviada** e o **Intervalo entre as passadas**.
 4. Em **Acesso do remoto**, preencha os campos do tipo escolhido.
@@ -1339,19 +1339,19 @@ O rclone é o programa de envio de arquivos que vem dentro da imagem do painel. 
 
 Os campos do acesso mudam com o tipo. Os dos outros 40 tipos estão em [Painel web](../painel.md#destinos). O formulário de cada tipo traz só os campos dele e, quando a conta tem alguma condição, o aviso dela. O do Mega, por exemplo, pede o usuário e a senha:
 
-<a href="imagens/destinos-rclone-mega.png"><img src="imagens/destinos-rclone-mega.png" alt="Formulário do remoto do rclone do tipo Mega, preenchido com uma conta de exemplo: a pasta no remoto copias, o nome Nuvem de arquivos, a caixa Ligado, a pasta enviada olt-centro, o intervalo de 60 minutos e, no acesso do remoto, o aviso de que conta com verificação em duas etapas não serve de destino, o usuário e a senha mascarada, a explicação do caminho do arquivo no remoto, o campo Sua senha atual e os botões Gravar e Cancelar" width="100%"></a>
+<a href="imagens/destinos-rclone-mega.png"><img src="imagens/destinos-rclone-mega.png" alt="Formulário do remoto do rclone do tipo Mega, preenchido com uma conta de exemplo: a pasta no remoto em branco, o nome Nuvem de arquivos, a caixa Ligado, a pasta enviada olt-centro, o intervalo de 60 minutos e, no acesso do remoto, o aviso de que conta com verificação em duas etapas não serve de destino, o usuário e a senha mascarada, a explicação do caminho do arquivo no remoto, o campo Sua senha atual e os botões Gravar e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, formulário do remoto Mega, com uma conta de exemplo que não foi gravada · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, formulário do remoto Mega, com uma conta de exemplo que não foi gravada · captura de 2026-12-06</sub>
 
 <a href="imagens/destinos-rclone-gravado.png"><img src="imagens/destinos-rclone-gravado.png" alt="Aba Destinos com o aviso Destino gravado, vale a partir da próxima passada, os botões Novo S3, Novo remoto e Novo bot no alto e o cartão Remoto do rclone: Servidor de arquivos com a etiqueta falta testar, o aviso de que o painel ainda não guardou a chave deste servidor e que até o Testar nada é enviado, o tipo SFTP, a pasta no remoto copias, a pasta enviada olt-centro, as passadas a cada 60 minutos, Copiar depois do envio, o acesso gravado sem aparecer na tela e a última passada como nenhuma ainda, ao lado dos cartões Armazenamento S3 e Bot do Telegram" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, remoto gravado e ainda sem o teste · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, remoto gravado e ainda sem o teste · captura de 2026-12-06</sub>
 
 6. De volta à aba, clique em **Testar** no cartão do remoto.
 
-<a href="imagens/destinos-rclone-testado.png"><img src="imagens/destinos-rclone-testado.png" alt="Aba Destinos com o aviso Teste concluído: o destino recebeu, e o cartão Remoto do rclone: Servidor de arquivos com a etiqueta ligado e a linha Chave do servidor, com o tipo da chave e a impressão digital dela, ao lado dos cartões Armazenamento S3 e Bot do Telegram" width="100%"></a>
+<a href="imagens/destinos-rclone-testado.png"><img src="imagens/destinos-rclone-testado.png" alt="Aba Destinos com o aviso Teste concluído: o destino recebeu, e o cartão Remoto do rclone: Servidor de arquivos ainda com a etiqueta falta testar e o aviso de que o painel ainda não guardou a chave do servidor, ao lado dos cartões Armazenamento S3 e Bot do Telegram" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, remoto depois do teste · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, remoto depois do teste · captura de 2026-12-06</sub>
 
 **Resultado esperado:** ao gravar, a aba volta com o aviso `Destino gravado. Vale a partir da próxima passada.` e o cartão do remoto, com o tipo, a pasta no remoto, a pasta enviada e o acesso gravado, sem mostrá-lo. No SFTP, o cartão fica com a etiqueta `falta testar`. O teste grava o arquivo `allsafe-ftp-stack-teste.txt` na pasta do remoto e responde `Teste concluído: o destino recebeu.`; o cartão passa a `ligado` e ganha a linha **Chave do servidor**, com a impressão digital para conferir com a do servidor. A primeira passada começa em até um minuto e envia tudo o que já está na pasta.
 
@@ -1385,7 +1385,7 @@ Os campos do acesso mudam com o tipo. Os dos outros 40 tipos estão em [Painel w
 
 <a href="imagens/destinos-telegram.png"><img src="imagens/destinos-telegram.png" alt="Formulário Bot do Telegram com a frase que diz que o bot só envia, o token do bot mascarado, a conversa que recebe com um nome de canal de exemplo, o campo Nome, a caixa Ligado, a pasta enviada, o intervalo de 5 minutos, o idioma das mensagens, a explicação do limite de 50 MiB por arquivo e do envio em instantes, o campo Sua senha atual e os botões Gravar e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, formulário do bot · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, formulário do bot · captura de 2026-12-06</sub>
 
 Antes de começar, crie o bot no criador de bots do Telegram e guarde o token que ele entrega. Coloque o bot no grupo ou no canal que vai receber; para uma pessoa, ela precisa ter iniciado a conversa com o bot.
 
@@ -1423,7 +1423,7 @@ Antes de começar, crie o bot no criador de bots do Telegram e guarde o token qu
 
 <a href="imagens/destinos-mesmo-acesso.png"><img src="imagens/destinos-mesmo-acesso.png" alt="Formulário Armazenamento S3: novo destino, com a frase que diz que o segredo deixado em branco é copiado do destino Armazenamento S3 dentro do servidor, o endereço, a região e o bucket já preenchidos com os dele, o prefixo clientes, as duas chaves em branco com a legenda em branco usa o do destino de origem, o nome Clientes, a caixa Ligado, a pasta enviada clientes, o intervalo de 60 minutos, Copiar depois do envio, o campo Sua senha atual e os botões Gravar e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, destino novo com o acesso de outro · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, destino novo com o acesso de outro · captura de 2026-12-06</sub>
 
 Cada tipo aceita até 20 destinos. O destino novo pode usar o acesso de um que já funciona: serve para mandar outra pasta ao mesmo bucket, a mesma pasta a outro bucket, outra pasta ao mesmo servidor pelo rclone ou outra pasta a outro grupo pelo mesmo bot.
 
@@ -1431,9 +1431,9 @@ Cada tipo aceita até 20 destinos. O destino novo pode usar o acesso de um que j
 2. Dê um **Nome** ao destino e troque a **Pasta enviada** ou o lugar: o prefixo ou o bucket, no S3; a pasta no remoto, no rclone; a conversa, no bot.
 3. Deixe os segredos em branco, digite a sua senha e clique em **Gravar**. No rclone, o acesso é um só: em branco vale o do destino de origem inteiro.
 
-<a href="imagens/destinos-varios.png"><img src="imagens/destinos-varios.png" alt="Aba Destinos com o aviso Destino gravado, os botões Novo S3, Novo remoto e Novo bot no alto, o cartão Cópia do sistema recolhido e quatro cartões ligados: Armazenamento S3, com o prefixo copias e a pasta roteador-borda; Armazenamento S3: Clientes, com o mesmo endereço e o mesmo bucket, o prefixo clientes, a pasta clientes e nenhuma passada ainda; Remoto do rclone: Servidor de arquivos, com a pasta olt-centro; e Bot do Telegram, com a pasta clientes" width="100%"></a>
+<a href="imagens/destinos-varios.png"><img src="imagens/destinos-varios.png" alt="Aba Destinos com o aviso Destino gravado, os botões Novo S3, Novo remoto e Novo bot no alto, o cartão Cópia do sistema recolhido e quatro cartões: Armazenamento S3, ligado, com o prefixo copias, a pasta roteador-borda, o aviso de que a última passada parou antes do fim e a última passada com 0 arquivos enviados; Armazenamento S3: Clientes, ligado, com o mesmo endereço e o mesmo bucket, o prefixo clientes, a pasta clientes e nenhuma passada ainda; Remoto do rclone: Servidor de arquivos, com a etiqueta falta testar e a pasta olt-centro; e Bot do Telegram, ligado, com a pasta clientes" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, com dois destinos S3 · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, com dois destinos S3 · captura de 2026-12-06</sub>
 
 **Resultado esperado:** a aba volta com o aviso `Destino gravado. Vale a partir da próxima passada.` e um cartão a mais, com o tipo e o nome dado. O segredo deixado em branco foi copiado do outro destino dentro do servidor, sem passar pelo navegador.
 
@@ -1452,9 +1452,9 @@ Cada tipo aceita até 20 destinos. O destino novo pode usar o acesso de um que j
 
 ### Destinos ➜ Testar e Enviar agora
 
-<a href="imagens/destinos-teste.png"><img src="imagens/destinos-teste.png" alt="Aba Destinos com o aviso Teste concluído, o destino recebeu, acima do cartão Cópia do sistema, recolhido, e dos cartões Armazenamento S3, Remoto do rclone e Bot do Telegram, cada um destes com a data da última passada" width="100%"></a>
+<a href="imagens/destinos-teste.png"><img src="imagens/destinos-teste.png" alt="Aba Destinos com o aviso Teste concluído, o destino recebeu, acima do cartão Cópia do sistema, recolhido, e dos cartões Armazenamento S3, Remoto do rclone, com a etiqueta falta testar, e Bot do Telegram, cada um com a última passada como nenhuma ainda" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, depois do teste · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, depois do teste · captura de 2026-12-06</sub>
 
 1. No cartão do destino, clique em **Testar**.
 2. Para não esperar o intervalo, clique em **Enviar agora** e atualize a tela em seguida.
@@ -1479,7 +1479,7 @@ O que cada motivo quer dizer e o que fazer está em [Solução de problemas](../
 
 <a href="imagens/destinos-copia.png"><img src="imagens/destinos-copia.png" alt="Formulário Cópia do sistema, com a frase que diz que a cópia leva as pastas auth, dados, certs e painel, cifradas com a chave pública da cópia, e que o .env e os segredos não entram, a escolha Armazenamento S3 que recebe com os dois destinos gravados, a Pasta no bucket com copia-do-sistema, a Rotina de 1 dia, a Hora da rotina às 03:00, o campo Sua senha atual e os botões Gravar e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, formulário da cópia do sistema · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, formulário da cópia do sistema · captura de 2026-12-06</sub>
 
 O cartão **Cópia do sistema**, no alto da aba, manda o sistema inteiro, cifrado, para um dos armazenamentos S3 gravados. Ele fica recolhido: um clique no título o abre. Aberto, oferece o **Configurar** depois que existe um S3 com os segredos.
 
@@ -1489,9 +1489,9 @@ O cartão **Cópia do sistema**, no alto da aba, manda o sistema inteiro, cifrad
 4. Digite a sua senha e clique em **Gravar**.
 5. De volta à aba, abra o cartão de novo, clique em **Copiar e enviar agora** e atualize a tela em seguida.
 
-<a href="imagens/destinos-copia-feita.png"><img src="imagens/destinos-copia-feita.png" alt="Aba Destinos com o cartão Cópia do sistema no alto, aberto, com a marca rotina ligada, o destino Armazenamento S3, o bucket backups-da-rede e a pasta copia-do-sistema, a rotina de todo dia às 03:00, a linha Última cópia com a data, o tamanho, a quantidade de arquivos e o nome do objeto, e os botões Copiar e enviar agora e Alterar, acima dos cartões dos dois armazenamentos S3, do Remoto do rclone e do Bot do Telegram" width="100%"></a>
+<a href="imagens/destinos-copia-feita.png"><img src="imagens/destinos-copia-feita.png" alt="Aba Destinos com o aviso Cópia do sistema gravada, a rotina vale a partir de agora, e o cartão Cópia do sistema aberto, com a marca rotina ligada, o destino Armazenamento S3, o bucket backups-da-rede e a pasta copia-do-sistema, a rotina de todo dia às 03:00, a linha Última cópia como nenhuma ainda e os botões Copiar e enviar agora e Alterar, acima dos cartões dos dois armazenamentos S3, do Remoto do rclone e do Bot do Telegram" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, depois da cópia do sistema · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, depois da cópia do sistema · captura de 2026-12-06</sub>
 
 **Resultado esperado:** ao gravar, o aviso é `Cópia do sistema gravada. A rotina vale a partir de agora.`; depois do botão, `Cópia do sistema pedida: ela é feita em segundo plano. Atualize a tela para acompanhar.` No fim, a linha **Última cópia** traz a data, o tamanho, a quantidade de arquivos e o nome do objeto gravado no bucket.
 
@@ -1515,7 +1515,7 @@ O funcionamento completo está em [Cópia do sistema para o S3](../painel.md#cop
 
 <a href="imagens/destinos-remover.png"><img src="imagens/destinos-remover.png" alt="Tela Remover destino do Bot do Telegram, com a frase que diz o que o painel apaga e que nenhum arquivo do servidor sai, o campo Sua senha atual e os botões Sim, remover o destino e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Destinos, confirmação de remoção · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Destinos, confirmação de remoção · captura de 2026-12-06</sub>
 
 1. No cartão do destino, clique em **Remover**.
 2. Digite a sua senha e clique em **Sim, remover o destino**.
@@ -1544,11 +1544,11 @@ O funcionamento completo está em [Cópia do sistema para o S3](../painel.md#cop
 
 <a href="imagens/servidor.png"><img src="imagens/servidor.png" alt="Aba Servidor com o botão Atualizar sozinha, o cartão Containers da stack, com um quadro para o Servidor FTP, um para o Painel e um para a Frente web, cada um com processador, memória e processos em uso e alocados, o gráfico dos últimos minutos e a parte do tempo em que o limite de processador foi atingido, e o cartão Recursos do servidor, com processador, memória, disco e rede do FTP" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Servidor · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Servidor · captura de 2026-12-06</sub>
 
 **Para que serve:** acompanhar quanto cada container da stack usa do que foi alocado para ele e quanto sobra na máquina em que a stack roda.
 
-**Como chegar:** menu ➜ **Servidor**; na Visão geral, o atalho `ver o servidor` do cartão **Servidor e containers**.
+**Como chegar:** menu ➜ **Servidor**; na Visão geral, o atalho **Ver o servidor** do cartão **Servidor e containers**.
 
 | Item da tela | O que mostra |
 |---|---|
@@ -1569,7 +1569,7 @@ Nada é alterado por esta aba, e só o administrador a vê. Os limites de cada c
 <details>
 <summary>Detalhe técnico — de onde vêm as medidas</summary>
 
-- Rota `GET /servidor`; com `?auto=1`, a resposta leva o cabeçalho `Refresh` de 10 segundos. A página não usa JavaScript.
+- Rota `GET /servidor`; com `?auto=1`, a resposta leva o cabeçalho `Refresh` de 10 segundos. A página não depende de JavaScript.
 - Cada container lê o próprio uso e os limites que recebeu no `compose.yaml`; nenhum deles acessa o Docker do host.
 - O histórico guarda os últimos 10 minutos, com uma leitura a cada 5 segundos, e recomeça quando o painel reinicia.
 - A memória em uso não conta o cache de arquivo que o sistema solta quando precisa.
@@ -1583,9 +1583,9 @@ Nada é alterado por esta aba, e só o administrador a vê. Os limites de cada c
 
 ## 📊 Serviço
 
-<a href="imagens/servico.png"><img src="imagens/servico.png" alt="Aba Serviço com a seção O que o serviço guarda, em quatro medidas (Usuários, Arquivos, Espaço usado e Pastas), a seção Envio aos destinos, com a faixa Destinos, Enviados, Na fila e Não enviados e um cartão para cada destino de exemplo e para a Cópia do sistema, e a seção Tamanho das pastas, com a lista das pastas da maior para a menor"></a>
+<a href="imagens/servico.png"><img src="imagens/servico.png" alt="Aba Serviço com a seção O que o serviço guarda, em quatro medidas (Usuários, 9, com 6 Completo, 1 Envio, 1 Só envio e 1 Leitura; Arquivos, 44; Espaço usado, 8,9 MiB; Pastas, 9, a maior com 4,6 MiB), a seção Envio aos destinos, com a faixa Destinos, 4 de 4, Enviados, 0, Na fila, 29, e Não enviados, 0, e um cartão para o Bot do Telegram, o Remoto do rclone: Servidor de arquivos, com a etiqueta falta testar, o Armazenamento S3, o Armazenamento S3: Clientes e a Cópia do sistema, com rotina ligada e última cópia nenhuma ainda, e a seção Tamanho das pastas, com a lista das nove pastas da maior para a menor"></a>
 
-<sub><b>v1.15.0</b> · menu Serviço · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Serviço · captura de 2026-12-06</sub>
 
 **Para que serve:** ver quanto o serviço guarda (contas, arquivos, espaço e o tamanho de cada pasta) e acompanhar o envio a cada destino gravado: o que já foi, o que não foi, com o motivo, e o que está na fila.
 
@@ -1609,9 +1609,9 @@ Nada é alterado por esta aba, e só o administrador a vê: nenhum arquivo é en
 
 ### Serviço ➜ Listas dos destinos abertas
 
-<a href="imagens/servico-listas.png"><img src="imagens/servico-listas.png" alt="Aba Serviço com as listas Próximos da fila, Últimos enviados e Últimos não enviados abertas nos cartões dos destinos de exemplo, cada arquivo com o tamanho e a data, e o motivo ao lado do arquivo que não foi enviado"></a>
+<a href="imagens/servico-listas.png"><img src="imagens/servico-listas.png" alt="Aba Serviço com a lista Próximos da fila aberta nos cartões do Remoto do rclone, do Armazenamento S3 e do Armazenamento S3: Clientes, cada arquivo com o tamanho e a data, o recolhido Como estas medidas são lidas aberto no fim da tela e a lista das pastas em Tamanho das pastas, sem as listas Últimos enviados e Últimos não enviados"></a>
 
-<sub><b>v1.15.0</b> · menu Serviço, listas dos destinos abertas · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Serviço, listas dos destinos abertas · captura de 2026-12-06</sub>
 
 | Lista | O que traz |
 |---|---|
@@ -1619,14 +1619,14 @@ Nada é alterado por esta aba, e só o administrador a vê: nenhum arquivo é en
 | **Últimos enviados** | Do mais novo para o mais antigo, com o tamanho e a hora do envio |
 | **Últimos não enviados** | O arquivo, o tamanho, a hora e o motivo: recusado pelo destino em três passadas seguidas, acima do limite, vazio, no bot, ou com nome que o destino não guarda |
 
-Cada lista abre com um clique no nome dela. Na foto, o arquivo que não foi enviado é um arquivo vazio de exemplo, que o bot deixa de fora, e os da fila chegaram à pasta logo antes da captura.
+Cada lista abre com um clique no nome dela. Na foto, só a lista **Próximos da fila** está aberta, e os arquivos dela chegaram à pasta logo antes da captura: nenhum destino tem arquivo enviado nem não enviado ainda, e por isso as outras duas listas não aparecem.
 
 </details>
 
 <details>
 <summary>Detalhe técnico — de onde vêm os números</summary>
 
-- Rota `GET /servico`, só do administrador; o usuário do FTP recebe `404`. A tela não tem formulário de ação nem rota `POST`, e a página não usa JavaScript.
+- Rota `GET /servico`, só do administrador; o usuário do FTP recebe `404`. A tela não tem formulário de ação nem rota `POST`, e a página não depende de JavaScript.
 - A tela lê o cadastro do FTP, as pastas dos dados e o andamento gravado de cada destino. Abrir a tela não chama nenhum destino.
 - A fila de cada pasta é medida com prazo e teto: em pasta grande demais a tela escreve `pelo menos` ou `sem medida agora`.
 - O funcionamento completo está em [Painel web](../painel.md#servico).
@@ -1639,9 +1639,9 @@ Cada lista abre com um clique no nome dela. Na foto, o arquivo que não foi envi
 
 ## 🔐 Segurança
 
-<a href="imagens/seguranca.png"><img src="imagens/seguranca.png" alt="Aba Segurança com o resumo da conferência no alto, que diz quantos itens estão em ordem, e uma linha por item: endereço público, painel por proxy ou túnel, endereços do FTP e do painel, modo TLS, os dois certificados, redes permitidas, sessão, segundo fator, entrada dos usuários do FTP, bloqueio por tentativa no FTP, com o nome do usuário bloqueado, bloqueio por endereço, com a quantidade de endereços bloqueados, custo das senhas, contato de segurança, container e firewall" width="100%"></a>
+<a href="imagens/seguranca.png"><img src="imagens/seguranca.png" alt="Aba Segurança com o alerta de que dois usuários, central-pabx e radio-antigo, entram no FTP sem TLS, o resumo da conferência no alto, que diz 19 itens conferidos, 14 em ordem, 1 pede atenção, 0 com problema e 4 que o painel não confere ou não se aplicam, e uma linha por item: endereço público, painel por proxy ou túnel, endereços do FTP e do painel, IP anunciado no modo passivo, TLS do FTP com a marca de atenção, os dois certificados, frente web, redes permitidas, sessão, segundo fator dos administradores, entrada dos usuários do FTP, bloqueio por tentativa no FTP, que diz que nenhum usuário está bloqueado, bloqueio por endereço, que diz que nenhum endereço está bloqueado, custo das senhas, contato de segurança, container do painel e firewall do host" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Segurança · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Segurança · captura de 2026-12-06</sub>
 
 **Para que serve:** conferir, em uma tela, se a instalação está dentro do que a stack exige: rede privada, TLS, certificados válidos, painel isolado e contato de segurança publicado.
 
@@ -1676,7 +1676,7 @@ Nada é alterado por esta aba. As regras de firewall de exemplo estão em [Segur
 
 <a href="imagens/seguranca-tls-por-usuario.png"><img src="imagens/seguranca-tls-por-usuario.png" alt="Aba Segurança com o alerta no topo de que dois usuários, central-pabx e radio-antigo, entram no FTP sem TLS, e a linha TLS do FTP com a marca de atenção e os nomes dos usuários dispensados" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Segurança, alerta de usuário sem TLS · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Segurança, alerta de usuário sem TLS · captura de 2026-12-06</sub>
 
 Com pelo menos um usuário dispensado do TLS, a aba abre com o alerta e a linha **TLS do FTP** troca a marca de conferido pela de atenção, com a quantidade e os nomes de quem entra sem TLS.
 
@@ -1702,9 +1702,9 @@ Com pelo menos um usuário dispensado do TLS, a aba abre com o alerta e a linha 
 
 ## 🚫 Bloqueios
 
-<a href="imagens/bloqueios.png"><img src="imagens/bloqueios.png" alt="Aba Bloqueios com a regra em uso abaixo do título, o botão Bloquear endereço, quatro endereços bloqueados, em IPv4 e em IPv6, por erros no FTP, por erros no painel e por um administrador, cada um com desde quando, até quando e os botões Mudar prazo e Desbloquear, e o cartão Usuários bloqueados no FTP, com o usuário switch-core" width="100%"></a>
+<a href="imagens/bloqueios.png"><img src="imagens/bloqueios.png" alt="Aba Bloqueios com a regra em uso abaixo do título, que diz 4 bloqueios em vigor, o botão Bloquear endereço, quatro endereços bloqueados, em IPv4 e em IPv6, todos por Administrador, cada um com desde quando, até quando, 120 dias, e os botões Mudar prazo e Desbloquear, e o cartão Usuários bloqueados no FTP, com o usuário olt-norte, a origem, 2 senhas erradas, o horário do bloqueio e o botão Abrir o usuário" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Bloqueios · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Bloqueios · captura de 2026-12-06</sub>
 
 **Para que serve:** acompanhar os endereços que erraram usuário e senha vezes demais, liberar um deles, bloquear por mais ou por menos tempo e bloquear um endereço novo, ou uma rede inteira, antes que ele erre.
 
@@ -1734,7 +1734,7 @@ O endereço bloqueado é recusado com qualquer conta, mesmo com a senha certa, n
 
 <a href="imagens/bloqueios-novo.png"><img src="imagens/bloqueios-novo.png" alt="Tela Bloquear endereço ou prefixo, com o campo Endereço ou prefixo preenchido com 2001:db8:12::/64, o campo Manter bloqueado por com 90, a nota do que o painel não bloqueia e os botões Bloquear e Cancelar" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Bloqueios, tela Bloquear endereço ou prefixo · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Bloqueios, tela Bloquear endereço ou prefixo · captura de 2026-12-06</sub>
 
 | Campo | Obrigatório | O que preencher |
 |---|---|---|
@@ -1743,7 +1743,7 @@ O endereço bloqueado é recusado com qualquer conta, mesmo com a senha certa, n
 
 <a href="imagens/bloqueios-bloqueado.png"><img src="imagens/bloqueios-bloqueado.png" alt="Aba Bloqueios com a mensagem Bloqueio gravado, vale no FTP e no painel a partir do próximo pedido, e o prefixo 2001:db8:12::/64 na lista, bloqueado por Administrador, por 90 dias" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Bloqueios, depois do bloqueio · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Bloqueios, depois do bloqueio · captura de 2026-12-06</sub>
 
 **Resultado esperado:** depois de **Bloquear**, a lista volta com a mensagem `Bloqueio gravado: vale no FTP e no painel a partir do próximo pedido.` e a linha nova, com `Administrador` na coluna **Bloqueado por**. O que foi bloqueado não entra mais no FTP nem no painel, com conta nenhuma, até o prazo vencer ou alguém desbloquear. Endereço que já estava na lista só tem o prazo trocado, com a mensagem `Prazo do bloqueio alterado.`
 
@@ -1766,15 +1766,15 @@ O endereço bloqueado é recusado com qualquer conta, mesmo com a senha certa, n
 
 <a href="imagens/bloqueios-endereco.png"><img src="imagens/bloqueios-endereco.png" alt="Tela Bloqueio de 192.0.2.61 com o cartão Prazo, que diz quem bloqueou, desde quando e até quando, o campo Manter bloqueado por preenchido com 365 e o botão Gravar prazo, e o cartão Desbloquear, com o botão Desbloquear" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Bloqueios, tela do endereço · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Bloqueios, tela do endereço · captura de 2026-12-06</sub>
 
 | Campo | Obrigatório | O que preencher |
 |---|---|---|
 | Manter bloqueado por | Sim | Dias contados de agora, de 1 a 3650. O prazo novo substitui o atual: serve para bloquear por mais tempo ou para encurtar o bloqueio |
 
-<a href="imagens/bloqueios-prazo-alterado.png"><img src="imagens/bloqueios-prazo-alterado.png" alt="Aba Bloqueios com a mensagem Prazo do bloqueio alterado e o endereço 192.0.2.61 bloqueado por 365 dias" width="100%"></a>
+<a href="imagens/bloqueios-prazo-alterado.png"><img src="imagens/bloqueios-prazo-alterado.png" alt="Aba Bloqueios com a mensagem Prazo do bloqueio alterado, o endereço 192.0.2.61 bloqueado por 365 dias e o prefixo 2001:db8:12::/64 por 90 dias, entre cinco bloqueios em vigor, e o cartão Usuários bloqueados no FTP com olt-norte" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Bloqueios, depois da troca do prazo · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Bloqueios, depois da troca do prazo · captura de 2026-12-06</sub>
 
 **Resultado esperado:** depois de **Gravar prazo**, a lista volta com a mensagem `Prazo do bloqueio alterado.` e a coluna **Até** mostra a data nova. Número fora da faixa devolve a tela com `Prazo inválido: de 1 a 3650 dias.`
 
@@ -1789,9 +1789,9 @@ O endereço bloqueado é recusado com qualquer conta, mesmo com a senha certa, n
 2. Clique em **Desbloquear** na linha do endereço.
 3. Na tela do endereço, clique em **Desbloquear**.
 
-<a href="imagens/bloqueios-liberado.png"><img src="imagens/bloqueios-liberado.png" alt="Aba Bloqueios com a mensagem Bloqueio desfeito, quem estava nele volta a entrar no FTP e no painel, e três endereços na lista, sem o 198.51.100.24" width="100%"></a>
+<a href="imagens/bloqueios-liberado.png"><img src="imagens/bloqueios-liberado.png" alt="Aba Bloqueios com a mensagem Bloqueio desfeito, quem estava nele volta a entrar no FTP e no painel, e quatro endereços na lista, sem o 198.51.100.24" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Bloqueios, depois do desbloqueio · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Bloqueios, depois do desbloqueio · captura de 2026-12-06</sub>
 
 **Resultado esperado:** a lista volta com a mensagem `Bloqueio desfeito: quem estava nele volta a entrar no FTP e no painel.`, o endereço volta a entrar no próximo pedido e a contagem dos erros dele recomeça. No prefixo, voltam a entrar todos os endereços dele. Se o bloqueio já tinha saído, a mensagem é `Este bloqueio não está mais em vigor.`
 
@@ -1815,9 +1815,9 @@ O administrador que ficou com o próprio endereço bloqueado não abre o painel:
 
 ## 📜 Log
 
-<a href="imagens/atividade.png"><img src="imagens/atividade.png" alt="Aba Log com os registros do painel em quatro colunas: quando, de onde, com o endereço inteiro em uma linha só ou no servidor, o que aconteceu, com um ícone por evento, e o detalhe, como arquivos enviados para o destino, arquivo baixado, pasta criada, administrador criado, endereço desbloqueado e tela fora do papel ou do perfil pedida por usuário do FTP" width="100%"></a>
+<a href="imagens/atividade.png"><img src="imagens/atividade.png" alt="Aba Log, cortada no topo, com os registros do painel em quatro colunas: quando, de onde (endereço ou no servidor), o que aconteceu, com um ícone por evento, e o detalhe. Aparecem entrada e entrada recusada, pasta criada, arquivo enviado pelo painel, destino de envio gravado, cópia do sistema para o S3 gravada, envio para o destino não concluído, arquivo ou pasta apagado, usuário removido e administrador removido" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Log · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Log · captura de 2026-12-06</sub>
 
 **Para que serve:** saber quem entrou no painel, de onde, o que foi alterado e quem baixou cada arquivo.
 
@@ -1863,7 +1863,7 @@ A aba mostra os últimos 300 registros, e o recolhido **O que fica registrado**,
 - Rota `GET /atividade`.
 - Os registros vêm de `DATA_DIR/painel/auditoria.log` (`0600`, do `root`). A lista completa de eventos, com o nome de cada um no arquivo, está em [Painel web](../painel.md#auditoria).
 - O nome digitado em uma entrada recusada não é gravado: é comum a senha cair nesse campo por engano.
-- Na foto, `172.29.5.1` é o endereço do host visto pela rede interna da stack fotografada: o acesso partiu do próprio servidor.
+- Na foto, `172.29.9.1` é o endereço do host visto pela rede interna da stack fotografada: o acesso partiu do próprio servidor.
 
 </details>
 
@@ -1875,11 +1875,11 @@ A aba mostra os últimos 300 registros, e o recolhido **O que fica registrado**,
 
 <a href="imagens/entrar-ingles.png"><img src="imagens/entrar-ingles.png" alt="Tela de entrada em inglês: a chamada Backups and files, kept in one place, o título Sign in to the panel, os campos User e Password, o botão Sign in e, abaixo da nota, os botões PT, EN e ES" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela de entrada, em inglês · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela de entrada, em inglês · captura de 2026-12-06</sub>
 
 **Para que serve:** usar o painel em português, em inglês ou em espanhol. Cada conta escolhe o seu, e a escolha de uma não muda a tela das outras.
 
-**Como chegar:** botões **PT**, **EN** e **ES**, embaixo do menu de todas as telas e abaixo da nota da tela de entrada.
+**Como chegar:** botões **PT**, **EN** e **ES**, no menu **Idioma** da barra de cima e, na tela de entrada, abaixo da nota.
 
 | Item | Como funciona |
 |---|---|
@@ -1893,19 +1893,19 @@ A aba mostra os últimos 300 registros, e o recolhido **O que fica registrado**,
 
 <a href="imagens/visao-geral-ingles.png"><img src="imagens/visao-geral-ingles.png" alt="Aba Visão geral em inglês, com o menu, o alerta de usuários sem TLS, as medidas, os gráficos e a atividade recente traduzidos, as datas em ano-mês-dia e os números com ponto decimal" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Visão geral, em inglês · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Visão geral, em inglês · captura de 2026-12-06</sub>
 
-<a href="imagens/usuarios-ingles.png"><img src="imagens/usuarios-ingles.png" alt="Aba Usuários em inglês: o título Users, os perfis Full, Upload, Upload only e Read only, as etiquetas you, limits, shared e initial, a coluna TLS com required e no TLS e os botões Edit, Exempt from TLS, Require TLS, Change password, Change name e Remove" width="100%"></a>
+<a href="imagens/usuarios-ingles.png"><img src="imagens/usuarios-ingles.png" alt="Aba Usuários em inglês: o título Users, as contagens 9 FTP accounts, 2 without TLS e 2 administrators, os perfis Full, Upload, Upload only e Read only, as etiquetas you, limits, cleanup e initial, a coluna TLS com required e no TLS e a ação Edit, Change password nos administradores e o menu de três pontos em cada linha" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Usuários, em inglês · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Usuários, em inglês · captura de 2026-12-06</sub>
 
 <a href="imagens/entrar-espanhol.png"><img src="imagens/entrar-espanhol.png" alt="Tela de entrada em espanhol: a chamada Copias de seguridad y archivos, guardados en un solo lugar, o título Entrar en el panel, os campos Usuario e Contraseña, o botão Entrar e, abaixo da nota, os botões PT, EN e ES" width="100%"></a>
 
-<sub><b>v1.15.0</b> · tela de entrada, em espanhol · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · tela de entrada, em espanhol · captura de 2026-12-06</sub>
 
 <a href="imagens/visao-geral-espanhol.png"><img src="imagens/visao-geral-espanhol.png" alt="Aba Visión general em espanhol, com o menu, o alerta de usuários sem TLS, as medidas, os gráficos e a atividade recente traduzidos, as datas em dia/mês/ano e os números com vírgula decimal" width="100%"></a>
 
-<sub><b>v1.15.0</b> · menu Visão geral, em espanhol · captura de 2026-10-13</sub>
+<sub><b>v1.18.0</b> · menu Visão geral, em espanhol · captura de 2026-12-06</sub>
 
 <details>
 <summary>Detalhe técnico — onde a escolha fica</summary>
@@ -1924,13 +1924,13 @@ A aba mostra os últimos 300 registros, e o recolhido **O que fica registrado**,
 
 ## 🎞️ Como as fotos foram feitas
 
-Capturas reais do painel no ar, feitas com Playwright no Google Chrome, em 1440×900, tema escuro e português; três telas foram repetidas em inglês e duas em espanhol, para a seção [Idioma](#idioma). Os guias em inglês e em espanhol têm as mesmas telas, fotografadas com o painel em cada idioma. A stack fotografada foi uma instalação de demonstração, separada da instalação em uso: subiu em `127.0.0.4`, com nomes de container, rede, pasta de dados e segredos próprios, e recebeu usuários e arquivos de exemplo por FTPS; os envios pelo painel usaram arquivos de exemplo, criados para a foto. Onde o painel diz a pasta do servidor, como na legenda da aba Usuários e na tela **Editar**, a demonstração mostra a pasta padrão do `.env.example`, no lugar da pasta temporária em que ela de fato subiu.
+Capturas reais do painel no ar, feitas com Playwright no Google Chrome, em 1440×900, tema claro e português; três telas foram repetidas em inglês e duas em espanhol, para a seção [Idioma](#idioma). Os guias em inglês e em espanhol têm as mesmas telas, fotografadas com o painel em cada idioma. A stack fotografada foi uma instalação de demonstração, separada da instalação em uso: subiu em `127.0.0.4`, com nomes de container, rede, pasta de dados e segredos próprios, e recebeu usuários e arquivos de exemplo por FTPS; os envios pelo painel usaram arquivos de exemplo, criados para a foto. Onde o painel diz a pasta do servidor, como na legenda da aba Usuários e na tela **Editar**, a demonstração mostra a pasta padrão do `.env.example`, no lugar da pasta temporária em que ela de fato subiu.
 
-Os destinos das fotos são serviços de exemplo, que subiram junto com a demonstração e só existem na rede interna dela: os nomes terminam em `.example`, a chave de acesso é um identificador de exemplo, e nenhum arquivo saiu da máquina. O bot de exemplo só recebe o que o painel envia, e o servidor SFTP de exemplo do remoto do rclone é um container da própria demonstração.
+Os destinos das fotos são serviços de exemplo, que subiram junto com a demonstração e só existem na rede interna dela: os nomes terminam em `.invalid`, a chave de acesso é um identificador de exemplo, e nenhum arquivo saiu da máquina. O bot de exemplo só recebe o que o painel envia, e o servidor SFTP de exemplo do remoto do rclone é um container da própria demonstração.
 
 Nenhuma senha aparece nas imagens: os campos de senha, de chave secreta e de token são mascarados pelo navegador e a senha gerada foi trocada por `<REDACTED>` antes da captura. A demonstração rodou com o segundo fator obrigatório, e as contas de exemplo cadastraram o delas na entrada; as chaves do segundo fator que aparecem, na tela de cadastro e na de ligar, são de exemplo e não foram gravadas, e a tela de ligar foi fotografada com o segundo fator opcional. As impressões digitais são dos certificados autoassinados da instalação fotografada; cada instalação gera os seus. O e-mail do contato de segurança é um endereço de exemplo.
 
-Os endereços da aba Bloqueios são de documentação (RFC 5737 e `2001:db8::/32`, da RFC 3849) e entraram na lista pelo mesmo comando que o FTP e o painel usam para bloquear. `172.29.5.1` é o host visto pela rede interna da demonstração: o acesso e as senhas erradas partiram do próprio servidor. Na aba Servidor e no cartão **Servidor e containers**, os recursos do servidor são os da máquina em que a demonstração rodou.
+Os endereços da aba Bloqueios são de documentação (RFC 5737 e `2001:db8::/32`, da RFC 3849) e entraram na lista pelo mesmo comando que o FTP e o painel usam para bloquear. `172.29.9.1` é o host visto pela rede interna da demonstração: o acesso e as senhas erradas partiram do próprio servidor. Na aba Servidor e no cartão **Servidor e containers**, os recursos do servidor são os da máquina em que a demonstração rodou.
 
 Para abrir as imagens fora do GitHub, com aproximar e mover: [`imagens/visualizador.html`](imagens/visualizador.html).
 

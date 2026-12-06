@@ -12,7 +12,7 @@
 
 Desarrollado por [allsafe.inf.br](https://allsafe.inf.br) · [github.com/allsafe-inf](https://github.com/allsafe-inf)
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.17.0-blue)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.18.0-blue)
 ![Estado](https://img.shields.io/badge/estado-estable-brightgreen)
 ![Soporte](https://img.shields.io/badge/soporte-LTS-blue)
 [![Licencia](https://img.shields.io/badge/licencia-Apache--2.0-blue)](LICENSE)
@@ -25,9 +25,9 @@ Desarrollado por [allsafe.inf.br](https://allsafe.inf.br) · [github.com/allsafe
 ![Bash](https://img.shields.io/badge/Bash-5.2-4eaa25?logo=gnubash&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.13-3776ab?logo=python&logoColor=white)
 
-<a href="doc/es/imagenes/painel-principal.png"><img src="doc/es/imagenes/painel-principal.png" alt="Pestaña Visión general con el menú a la izquierda, en dos grupos, la franja Servidor FTP, que dice En servicio y TLS obligatorio en el inicio de sesión, las cuatro medidas Usuarios, Espacio usado, Último envío y Certificado del FTP, cada una con el acceso directo al detalle, la tarjeta Servidor y contenedores, con el procesador y la memoria del servidor y de los contenedores, la franja Envío a los destinos, con los destinos activados, los enviados, la cola y los no enviados, los gráficos Archivos recibidos por día, Último envío por usuario y Espacio por carpeta, la tarjeta Actividad reciente, con los seis últimos registros, y la tarjeta Datos para configurar el equipo" width="100%"></a>
+<a href="doc/es/imagenes/painel-principal.png"><img src="doc/es/imagenes/painel-principal.png" alt="Pestaña Visión general con la barra lateral de vidrio a la izquierda, la barra superior con la búsqueda, el estado del FTP, la campana, el tema, el idioma y el perfil, la franja Lo que pide acción, el mapa del servidor y de los equipos, con el escudo en el centro y cada usuario del FTP unido a él por un trazo, los gráficos Archivos recibidos por día y Servidor y contenedores, la franja Envío a los destinos y las tarjetas Datos para configurar el equipo y Actividad reciente" width="100%"></a>
 
-<sub><b>v1.15.0</b> · panel web, pestaña Visión general · captura del 2026-10-13</sub>
+<sub><b>v1.18.0</b> · panel web, pestaña Visión general · captura del 2026-12-06</sub>
 
 <!-- diagrama: doc/es/diagramas/vision-general-diagrama.mmd -->
 ```mermaid
@@ -71,7 +71,7 @@ flowchart LR
 
 Un servidor de archivos para guardar, en un solo lugar, copias de seguridad y archivos: la copia de seguridad de la configuración de routers, switches, OLT y radios, las grabaciones de cámaras y grabadores que guardan por FTP, y los archivos de empresas y de personas. Cada cuenta entra con usuario y contraseña, solo ve su propia carpeta y, por defecto, solo puede entrar por conexión cifrada. Las cuentas se crean desde el navegador, en un **panel web seguro**, o desde la línea de comandos. En el mismo panel, los archivos recibidos se consultan y **se descargan desde el navegador**, por quien administra y por el dueño de los archivos, que entra con el usuario y la contraseña del FTP y ve solo su propia carpeta; con el permiso del administrador, el dueño también **envía archivos desde el navegador**. Cada cuenta puede tener la carpeta elegida por quien administra.
 
-Son **tres contenedores**: el servidor FTP, el panel y el **nginx**, la única puerta de entrada del panel. El FTP usa la base local **PureDB** en lugar de PostgreSQL: menos memoria, menos superficie de ataque y autenticación sin latencia de red. El panel es pequeño a propósito: administradores con usuario y contraseña, sin JavaScript, sin acceso al Docker y sin puerto de red propio; quien habla HTTPS con el navegador es el nginx, que verifica la red de origen y el volumen de solicitudes antes de reenviar. En los tres, el sistema de archivos raíz es de solo lectura, las `capabilities` son mínimas y los secretos quedan fuera de la imagen y del Git.
+Son **tres contenedores**: el servidor FTP, el panel y el **nginx**, la única puerta de entrada del panel. El FTP usa la base local **PureDB** en lugar de PostgreSQL: menos memoria, menos superficie de ataque y autenticación sin latencia de red. El panel es pequeño a propósito: administradores con usuario y contraseña, con un único script opcional, sin acceso al Docker y sin puerto de red propio; quien habla HTTPS con el navegador es el nginx, que verifica la red de origen y el volumen de solicitudes antes de reenviar. En los tres, el sistema de archivos raíz es de solo lectura, las `capabilities` son mínimas y los secretos quedan fuera de la imagen y del Git.
 
 | | |
 |---|---|
@@ -103,6 +103,7 @@ Son **tres contenedores**: el servidor FTP, el panel y el **nginx**, la única p
 | **IPv6, si usted quiere** | Desactivado por defecto. Con `REDE_IPV6=sim`, el FTP y el panel atienden también por IPv6, con la misma regla de red privada del IPv4 |
 | **Solo el panel publicado, si se quiere** | El panel puede abrirse por un proxy o túnel del propio servidor, con el FTP cerrado en la red privada; la dirección del cliente solo se acepta del proxy declarado |
 | **Panel web seguro** | Crea usuarios, les cambia la contraseña y los elimina desde el navegador: solo HTTPS, sesión que termina con 4 horas sin uso, bloqueo después de cinco contraseñas incorrectas y registro de cada acción |
+| **Panel de vidrio** | Barra lateral flotante, que se recoge a solo los íconos y pasa a tab bar en el celular, y barra superior con búsqueda, estado del FTP, campana de alertas, tema claro, oscuro o del sistema, idioma y perfil. La Visión general trae el mapa del servidor y de los equipos: cada usuario del FTP es un equipo, y el trazo dice hace cuánto llegó el último archivo |
 | **Segundo factor en la entrada del panel** | Obligatorio por defecto para toda cuenta del panel, administrador y usuario del FTP: después de la contraseña, el panel pide el código de seis dígitos de una aplicación autenticadora (TOTP). Quien todavía no lo registró lo registra en la propia entrada, por código QR. Solo en el panel: el FTP no cambia |
 | **Archivos desde el navegador** | El administrador navega, envía, descarga, renombra y borra; el dueño de los archivos entra con el usuario y la contraseña del FTP, ve solo su propia carpeta y hace lo que su perfil permite. Enviar por el panel depende del permiso dado a cada usuario |
 | **Otras carpetas por cuenta** | El administrador libera a una cuenta, solo en el panel, carpetas además de la suya, cada una con su propio permiso: lectura, envío o completo. Sirve para la carpeta común a varios usuarios y para la cuenta de consulta. La carpeta del registro sigue privada, y el FTP no cambia |
@@ -138,7 +139,7 @@ El panel web, pestaña por pestaña. La pestaña Visión general es la imagen de
 | <a href="doc/es/imagenes/aba-administradores.png"><img src="doc/es/imagenes/aba-administradores.png" alt="Pestaña Usuarios con tres administradores al comienzo de la lista, admin, con la etiqueta usted, noc-plantao y suporte, cada uno con el perfil Administrador, las sesiones abiertas y las acciones Cambiar contraseña, Cambiar nombre y Eliminar, y, debajo de ellos, los usuarios del FTP" width="100%"></a> | <a href="doc/es/imagenes/aba-meus-arquivos.png"><img src="doc/es/imagenes/aba-meus-arquivos.png" alt="Pantalla Mis archivos del usuario olt-centro, de perfil Completo, con las carpetas 2026-09 y 2026-10 y un archivo de configuración, el aviso de la limpieza automática encima de la lista, los botones Abrir o Descargar, Renombrar y Borrar en cada fila, las tarjetas Nueva carpeta y Enviar archivo y, en el menú, solo la pestaña Mis archivos, los botones PT, EN y ES, el nombre del usuario y el botón Salir" width="100%"></a> |
 | **Administradores** — están en la pestaña Usuarios, cada persona con su propio nombre y su propia contraseña | **Mis archivos** — el usuario del FTP ve su propia carpeta y hace en ella lo que su perfil permite |
 
-<sub><b>v1.15.0</b> · panel web, una foto por pestaña · capturas del 2026-10-13</sub>
+<sub><b>v1.18.0</b> · panel web, una foto por pestaña · capturas del 2026-12-06</sub>
 
 Todas las pantallas, menú por menú, con la explicación de cada una: [fotos de la aplicación](doc/es/aplicacion/README.md).
 
@@ -193,7 +194,7 @@ Para atender la red interna, ajuste en el `.env` (modelo en [`.env.example`](.en
 | Dejar que un usuario envíe archivos desde el navegador | desde el panel, pestaña Usuarios, **Editar**, casilla **Permitir que este usuario envíe archivos por el panel**, o `./manage-user.sh limites backup-olt enviar=1`: vea [Enviar archivo por el panel](doc/es/panel.md#enviar-arquivo) |
 | Dar a un usuario acceso a otra carpeta, solo lectura o más | desde el panel, pestaña Usuarios, **Editar**, tarjeta **Otras carpetas**, o `./manage-user.sh outras backup-olt comum/relatorios leitura`: vea [Otras carpetas](doc/es/panel.md#outras-pastas) |
 | Conservar solo los archivos más nuevos de una cuenta | desde el panel, pestaña Usuarios, **Editar**, tarjeta **Limpieza automática**, o `./manage-user.sh retencao backup-olt ultimos=30`: vea [Limpieza automática](doc/es/panel.md#limpeza) |
-| Mandar los archivos de una carpeta a un S3, a un remoto del rclone o a Telegram | desde el panel, pestaña Destinos, **Configurar** en la tarjeta del destino; para un solo archivo, pestaña Archivos, botón **Telegram**, **rclone** o **S3** en su fila: vea [Destinos](doc/es/panel.md#destinos) |
+| Mandar los archivos de una carpeta a un S3, a un remoto del rclone o a Telegram | desde el panel, pestaña Destinos, **Configurar** en la tarjeta del destino; para un solo archivo, pestaña Archivos, botón **Telegram**, **rclone** o **S3**, en el menú **⋯** (Más acciones) de su fila: vea [Destinos](doc/es/panel.md#destinos) |
 | Mandar la copia del sistema entero a un S3 | desde el panel, pestaña Destinos, abra la tarjeta **Copia del sistema**, **Configurar** y **Copiar y enviar ahora**: vea [Copia del sistema a S3](doc/es/panel.md#copia-do-sistema) |
 | Bloquear una dirección o un prefijo | desde el panel, pestaña Bloqueos, **Bloquear dirección**, o `./manage-user.sh endereco-bloquear 203.0.113.7 30`: vea [bloqueo por dirección](doc/es/seguridad.md#bloqueio-por-endereco) |
 | Crear una carpeta y fijar un usuario a ella | desde el panel, pestaña Archivos, **Nueva carpeta** y **Nuevo usuario en esta carpeta**, o `./manage-user.sh add olt01 clientes/olt-01` |
@@ -589,7 +590,7 @@ El mapa muestra las piezas y los volúmenes. La configuración, los secretos y e
 - **Imágenes:** [`Dockerfile`](Dockerfile) con tres objetivos sobre el mismo `debian:trixie-slim` (Debian 13), fijado por digest: `ftp` (`pure-ftpd` y el usuario `ftpdata`, uid y gid **10000**), `painel` (lo mismo, con `python3`) y `nginx` (solo `nginx` y `openssl`, con el usuario `frente`, uid y gid **10001**). Las tres llevan el `LICENSE` y el `NOTICE` del proyecto en `/usr/share/doc/allsafe-ftp-stack/`.
 - **Entrypoint del FTP:** [`ftp/entrypoint.sh`](ftp/entrypoint.sh) crea el usuario inicial una vez y aplica la contraseña del secreto cuando cambia, genera el certificado autofirmado en el primer arranque y ejecuta el `pure-ftpd`.
 - **Entrypoint del panel:** [`painel/entrypoint.sh`](painel/entrypoint.sh) verifica la red privada, genera el certificado del panel, prepara la carpeta del nginx y ejecuta el [`painel/servidor.py`](painel/servidor.py), el punto de entrada de los módulos del panel.
-- **Entrypoint del nginx:** [`nginx/entrypoint.sh`](nginx/entrypoint.sh) se niega a correr como `root`, verifica la red privada, arma la configuración a partir de [`nginx/nginx.conf.modelo`](nginx/nginx.conf.modelo) y ejecuta el `nginx`, que también entrega los archivos estáticos de [`web/`](web/): la hoja de estilo y la marca.
+- **Entrypoint del nginx:** [`nginx/entrypoint.sh`](nginx/entrypoint.sh) se niega a correr como `root`, verifica la red privada, arma la configuración a partir de [`nginx/nginx.conf.modelo`](nginx/nginx.conf.modelo) y ejecuta el `nginx`, que también entrega los archivos estáticos de [`web/`](web/): la hoja de estilo, el script opcional, el fondo, las fuentes y la marca.
 
 </details>
 
@@ -638,7 +639,7 @@ Medido el 2026-10-05, en la versión `0.32.0`, con los tres contenedores en repo
 - **Total en reposo:** cerca de 19 MiB de memoria y procesador cerca de cero.
 - **Respuesta del panel:** la pantalla de entrada, con una conexión HTTPS nueva en cada solicitud, respondió en 2,8 ms en la mediana de 30 solicitudes (de 2,4 ms a 3,8 ms).
 - **Frente web, medido el 2026-10-07, en la versión `0.42.0`:** la pantalla de entrada entera (página, estilo y tres imágenes) llegó en 8,8 ms por una sola conexión, en HTTP/2; antes eran 11,0 ms en cinco conexiones. El estilo pasó de 6957 a 2175 bytes en la red. El clic hecho después de 20 y de 45 segundos sin actividad tardó 0,8 ms, por la misma conexión; antes, 2,0 ms, con conexión nueva. La memoria del nginx quedó en 3,5 MiB.
-- **Sin dependencia de terceros:** el panel no instala ningún paquete de PyPI y no tiene JavaScript; lo que hay que actualizar es la imagen base y los paquetes de Debian.
+- **Sin dependencia de terceros:** el panel no instala ningún paquete de PyPI y solo tiene un script opcional, el suyo; lo que hay que actualizar es la imagen base y los paquetes de Debian.
 - **Tamaño del código, en la versión `0.51.0`:** 7302 líneas de Python en 30 módulos, de las cuales 1750 son el catálogo de los textos en inglés, 1073 de CSS, 7710 de Bash y 708 de Perl, contando la batería de pruebas.
 - **De dónde viene el peso de las imágenes:** de la base `debian:13-slim`, con 119 MB, común a las tres.
 - **Imagen del FTP, medida el 2026-10-09, en la versión `0.48.0`:** pasó de 208 MB a 218 MB con el `age`, que cifra la copia de seguridad. Las otras dos no cambiaron, y nada nuevo se instala en el host.
@@ -715,7 +716,7 @@ Cada perfil amplía el rango pasivo junto con `FTP_MAX_CLIENTS`: ajuste el firew
 - **Copia de seguridad cifrada:** el `scripts/backup.sh` cifra con la clave pública de `.secrets/` y nada sin cifrar llega al disco; solo la clave privada abre la copia. Vea [la clave de la copia](doc/es/backup.md#chave).
 - nginx delante del panel: es el único puerto publicado, corre sin `root` y sin `capability`, acepta solo las redes de `PAINEL_REDES_PERMITIDAS` y limita solicitudes y conexiones por dirección.
 - **Normas seguidas:** FTP sobre TLS, TLS 1.2 y 1.3, HTTP, cookie, descarga, `security.txt` y `robots.txt` verificados contra las RFC, con la situación de cada una. Vea [conformidad con las RFC](doc/es/seguridad.md#conformidade-rfc).
-- Panel solo por HTTPS y solo desde red privada: contraseña guardada como hash `scrypt`, sesión que termina con 4 horas sin uso y a las 12 horas de cualquier forma, bloqueo después de cinco contraseñas incorrectas, protección contra CSRF, sin JavaScript, sin acceso a Docker y con registro de cada acción. Vea [doc/es/panel.md](doc/es/panel.md#protecoes).
+- Panel solo por HTTPS y solo desde red privada: contraseña guardada como hash `scrypt`, sesión que termina con 4 horas sin uso y a las 12 horas de cualquier forma, bloqueo después de cinco contraseñas incorrectas, protección contra CSRF, un único script opcional, sin acceso a Docker y con registro de cada acción. Vea [doc/es/panel.md](doc/es/panel.md#protecoes).
 - Logs rotados (`max-size: 10m`, `max-file: 3`).
 
 </details>
@@ -742,7 +743,7 @@ La batería levanta una instancia de prueba separada, en `127.0.0.2`, y la elimi
 
 ## 🗂️ Estructura de archivos
 
-En la raíz están el `compose.yaml`, el `Dockerfile` y los comandos del día a día (`deploy.sh`, `manage-user.sh`). Cada servicio tiene su carpeta, con lo que va dentro de la imagen: `ftp/`, `painel/` y `nginx/`; `web/` guarda los archivos estáticos que el nginx entrega, con el logo y el ícono en `web/marca/`; `scripts/` tiene lo que corre fuera de los contenedores; `tests/` tiene la batería de pruebas. El `LICENSE`, el `NOTICE` y el `MARCA.es.md` dicen la licencia del código, la autoría y la regla de la marca.
+En la raíz están el `compose.yaml`, el `Dockerfile` y los comandos del día a día (`deploy.sh`, `manage-user.sh`). Cada servicio tiene su carpeta, con lo que va dentro de la imagen: `ftp/`, `painel/` y `nginx/`; `web/` guarda los archivos estáticos que el nginx entrega, con el script opcional en `web/vidro.js`, el fondo en `web/fundo/`, las fuentes en `web/fontes/` y el logo y el ícono en `web/marca/`; `scripts/` tiene lo que corre fuera de los contenedores; `tests/` tiene la batería de pruebas. El `LICENSE`, el `NOTICE` y el `MARCA.es.md` dicen la licencia del código, la autoría y la regla de la marca.
 
 <details>
 <summary>Archivo por archivo — haga clic para expandir</summary>
@@ -770,6 +771,9 @@ En la raíz están el `compose.yaml`, el `Dockerfile` y los comandos del día a 
 | [`nginx/entrypoint.sh`](nginx/entrypoint.sh) | Verifica la red privada, arma la configuración y ejecuta el nginx |
 | [`nginx/saude.sh`](nginx/saude.sh) | Healthcheck del nginx: pide `/saude` por HTTPS, de extremo a extremo |
 | [`web/estilo.css`](web/estilo.css) | Apariencia del panel, entregada directamente por el nginx |
+| [`web/vidro.js`](web/vidro.js) | Script opcional del panel: cambia el tema al instante, recuerda la barra recogida, filtra la búsqueda mientras se escribe y marca la fila seleccionada; sin él, todo funciona. Entregado directamente por el nginx |
+| [`web/fundo/`](web/fundo/) | El fondo de seda, un papel para cada tema, y el trazo de circuito, entregados directamente por el nginx |
+| [`web/fontes/`](web/fontes/) | Fuentes Inter e Inter Display en subconjunto latino, con la licencia SIL Open Font License 1.1 en `OFL.txt`, entregadas directamente por el nginx |
 | [`web/robots.txt`](web/robots.txt) | Aviso a los robots de búsqueda de que nada del panel es para indexar, entregado directamente por el nginx |
 | [`web/marca/`](web/marca/) | Logo e ícono del panel, entregados directamente por el nginx: seis archivos listos y, en `fonte/`, las dos artes de origen |
 | [`scripts/painel-senha.sh`](scripts/painel-senha.sh) | Recupera el acceso al panel desde el host: define la contraseña de un administrador o crea el administrador, guardando solo el hash |
@@ -834,7 +838,7 @@ El plan de creación y cambio de la stack (fases, pruebas, evidencias y avance) 
 
 ## 🏷️ Versión
 
-**1.17.0**, registrada en [`VERSION`](VERSION). Cambios por versión en [`CHANGELOG.md`](CHANGELOG.md). Cada versión publicada tiene una etiqueta `vX.Y.Z` y una Release en el [repositorio oficial](https://github.com/allsafe-inf/allsafe-ftp-stack/releases), el de la empresa; el espejo en la cuenta personal recibe la misma versión enseguida.
+**1.18.0**, registrada en [`VERSION`](VERSION). Cambios por versión en [`CHANGELOG.md`](CHANGELOG.md). Cada versión publicada tiene una etiqueta `vX.Y.Z` y una Release en el [repositorio oficial](https://github.com/allsafe-inf/allsafe-ftp-stack/releases), el de la empresa; el espejo en la cuenta personal recibe la misma versión enseguida.
 
 La versión avanza en cada publicación, siempre en el número del medio (`1.1.0`, `1.2.0`) o en el primero: el número de corrección queda en cero. `0.x` fue la fase de construcción; **la `1.0.0` es la primera versión lista para producción** y abre la línea de largo plazo (LTS) `1.x`. Las versiones se renumeraron el 2026-10-11: el [`CHANGELOG.md`](CHANGELOG.md) trae lo que cambió en cada una y la tabla con los números de antes.
 

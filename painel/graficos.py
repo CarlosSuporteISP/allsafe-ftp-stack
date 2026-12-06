@@ -35,7 +35,12 @@ def colunas(valores, rotulos, unidade):
         itens += (f'<li{f" class={chr(34)}{classes}{chr(34)}" if classes else ""}><span class="valor">{numero(valor)}'
                   f'<span class="so-leitor"> {unidade}, </span></span><svg viewBox="0 0 10 100" {DESENHO}>'
                   f'<rect x="0" y="{100 - altura:g}" width="10" height="{altura:g}"/></svg><span class="dia">{rotulo}</span></li>')
-    return f'<ol class="colunas">{itens}</ol>'
+    # O degradê das colunas (do tom do estado embaixo para o mais forte em cima), definido uma vez: o gráfico aparece
+    # uma vez por tela. As cores ficam no estilo, nas classes das paradas.
+    degrade = ('<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><linearGradient id="g-col" '
+               'x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="g-alto"/><stop offset="1" class="g-baixo"/>'
+               '</linearGradient></svg>')
+    return f'{degrade}<ol class="colunas">{itens}</ol>'
 
 
 def faixa(partes):

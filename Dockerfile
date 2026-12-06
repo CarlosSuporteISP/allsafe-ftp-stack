@@ -20,7 +20,7 @@ RUN apt-get update \
     && groupadd --gid 10001 frente \
     && useradd --uid 10001 --gid frente --home-dir /nonexistent \
        --shell /usr/sbin/nologin --no-create-home frente \
-    && mkdir -p /usr/local/lib/allsafe /etc/allsafe-nginx /usr/share/allsafe-nginx/_erro /usr/share/allsafe-nginx/web/marca \
+    && mkdir -p /usr/local/lib/allsafe /etc/allsafe-nginx /usr/share/allsafe-nginx/_erro /usr/share/allsafe-nginx/web/marca /usr/share/allsafe-nginx/web/fundo /usr/share/allsafe-nginx/web/fontes \
        /usr/share/doc/allsafe-ftp-stack \
     && rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled /etc/nginx/sites-available /var/www/html
 
@@ -30,7 +30,12 @@ COPY --chmod=0644 scripts/rede-privada.sh /usr/local/lib/allsafe/rede-privada.sh
 COPY --chmod=0644 nginx/nginx.conf.modelo nginx/cabecalhos.conf /etc/allsafe-nginx/
 COPY --chmod=0644 nginx/erro/pedido.txt nginx/erro/rede.txt nginx/erro/taxa.txt nginx/erro/painel.txt nginx/erro/envio.txt /usr/share/allsafe-nginx/_erro/
 # Arquivos estáticos do painel (pasta web/): quem serve é o nginx, sem passar pelo painel.
-COPY --chmod=0644 web/estilo.css web/robots.txt /usr/share/allsafe-nginx/web/
+COPY --chmod=0644 web/estilo.css web/vidro.js web/robots.txt /usr/share/allsafe-nginx/web/
+# Fundo de seda (um papel por tema, mais o traço de circuito) e as fontes Inter com subconjunto latino. A licença das
+# fontes (OFL 1.1) vai junto, na pasta de documentos, fora do que o nginx entrega.
+COPY --chmod=0644 web/fundo/claro.jpg web/fundo/escuro.jpg web/fundo/circuito.svg /usr/share/allsafe-nginx/web/fundo/
+COPY --chmod=0644 web/fontes/*.woff2 /usr/share/allsafe-nginx/web/fontes/
+COPY --chmod=0644 web/fontes/OFL.txt /usr/share/doc/allsafe-ftp-stack/fontes-inter-OFL.txt
 # Cópia comprimida do estilo, feita uma vez aqui: o nginx a entrega a quem aceita gzip, sem comprimir a cada pedido.
 RUN gzip -9 -k -n /usr/share/allsafe-nginx/web/estilo.css
 # Marca: só os arquivos gerados por scripts/gerar-marca.sh; as fontes (web/marca/fonte/) não entram na imagem.
@@ -137,6 +142,10 @@ COPY --chmod=0644 painel/*.py VERSION /opt/painel/
 RUN --mount=type=bind,source=web/estilo.css,target=/tmp/estilo.css \
     sha256sum /tmp/estilo.css | cut -c1-12 > /opt/painel/ESTILO \
     && chmod 0644 /opt/painel/ESTILO
+# Marca do script: o mesmo cálculo, sobre o web/vidro.js (o `?v=` do endereço dele).
+RUN --mount=type=bind,source=web/vidro.js,target=/tmp/vidro.js \
+    sha256sum /tmp/vidro.js | cut -c1-12 > /opt/painel/VIDRO \
+    && chmod 0644 /opt/painel/VIDRO
 COPY --chmod=0755 painel/entrypoint.sh /usr/local/sbin/allsafe-painel-entrypoint
 
 # Sem EXPOSE: o painel não escuta em porta de rede, só no soquete Unix que o nginx abre.

@@ -17,13 +17,13 @@ import os
 
 import retencao
 from aba_arquivos import (MENSAGENS, Recusado, Vista, abrir, aviso_de_corte, conteudo, entregar, formulario_envio,
-                          formulario_nova_pasta, linhas_da_lista, parametro, pareados, partes, recusa, trilha)
+                          formulario_nova_pasta, linhas_da_lista, parametro, pareados, partes, recusa, trilha, visivel)
 from config import CFG
 from estado import usuarios
 from icones import icone
 from idioma import N, t
 from limites import envio_pelo_painel
-from pagina import cabeca, como, e, pagina
+from pagina import cabeca, como, e, pagina, vazio
 
 # perfil ➜ (linha de cima da tela, o que a tela diz que esta conta faz)
 PODE = {
@@ -79,6 +79,13 @@ def lista_arquivos(pedido, sessao, consulta, formulario, token):
             pass
         finally:
             os.close(descritor)
+    busca = consulta.get('q', '').strip()[:64]   # a busca da barra de cima; sem script, o formulário recarrega a lista filtrada
+    if busca:
+        pastas = [item for item in pastas if busca.lower() in visivel(item[0]).lower()]
+        arquivos = [item for item in arquivos if busca.lower() in visivel(item[0]).lower()]
+    corpo = linhas_da_lista(v.rota, caminho, pastas, arquivos, gerir=perfil == 'completo')
+    if busca and not (pastas or arquivos):
+        corpo = vazio(4, 'lupa', t('Nada encontrado'), t('Nenhum item desta pasta combina com a busca.'))
     resumo, texto = (PODE_AREA if v.area else PODE)[perfil]
     feito = MENSAGENS.get(consulta.get('m', ''), '')
     nova_pasta = formulario_nova_pasta(sessao, caminho) if existe and perfil != 'leitura' else ''
@@ -95,11 +102,11 @@ def lista_arquivos(pedido, sessao, consulta, formulario, token):
     pedido.enviar(200, pagina(t(v.tela), f'''{cabeca(v.tela, t(resumo))}
 {f'<p class="ok" role="status">{e(t(feito))}</p>' if feito else ''}
 <p class="trilha">{trilha(v, lista)}</p>
-{limpeza}{aviso_de_corte(cortado)}<section class="cartao lista"><div class="rolagem"><table class="blocos itens">
+{limpeza}{aviso_de_corte(cortado)}<section class="cartao lista lista-f" data-resultados data-selecionavel><div class="rolagem"><table class="blocos itens">
 <thead><tr><th>{t('Nome')}</th><th>{t('Tamanho')}</th><th>{t('Modificado')}</th><th>{t('Ações')}</th></tr></thead>
-<tbody>{linhas_da_lista(v.rota, caminho, pastas, arquivos, gerir=perfil == 'completo')}</tbody></table></div>
+<tbody>{corpo}</tbody></table></div>
 {como(t('O que esta conta pode fazer'), f'<p class="suave">{da_pasta} {t(texto)}{do_envio}</p>')}</section>
-{pareados(formulario_envio(sessao, caminho) if existe and envia else '', nova_pasta)}''', sessao, v.rota))
+{pareados(formulario_envio(sessao, caminho) if existe and envia else '', nova_pasta)}''', sessao, v.rota, busca=busca, pasta=caminho))
 
 
 def so_envio(pedido, sessao, consulta, formulario, token):

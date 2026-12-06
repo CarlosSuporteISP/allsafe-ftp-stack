@@ -18,6 +18,7 @@ import entrada
 import envio
 import idioma
 import pastas
+import tema
 from auditoria import auditar, limpo
 from config import (BLOCO_ARQUIVO, CFG, CONEXOES_MAX, CORPO_MAX, CORPO_REMOTO_MAX, ENVIO_FOLGA, ESCOAR_MAX, ESCOAR_PRAZO, GID_NGINX, TEMPO_CONEXAO,
                     VALIDADE_CONTATO, privado)
@@ -31,8 +32,8 @@ from sessao import buscar_sessao, encerrar_sessao, trocar_idioma
 # Outra pasta liberada a um usuário do FTP: /pastas/<identificador>, com a mesma ação que viria depois de /meus-arquivos.
 AREA = re.compile(r'/pastas/([0-9a-f]{16})(/[a-z]+)?')
 CABECALHOS = (
-    ('Content-Security-Policy', "default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; "
-                                "frame-ancestors 'none'; base-uri 'none'"),
+    ('Content-Security-Policy', "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; "
+                                "script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"),
     ('X-Frame-Options', 'DENY'),
     ('X-Content-Type-Options', 'nosniff'),
     ('Referrer-Policy', 'same-origin'),
@@ -339,11 +340,20 @@ class Painel(http.server.BaseHTTPRequestHandler):
         trocar_idioma(sessao, novo)
         return self.redirecionar(self.tela_de_origem(sessao), (('Set-Cookie', idioma.cookie(novo)),))
 
+    def escolher_tema(self, sessao, formulario):
+        """Troca o tema das telas: só o navegador guarda a escolha, e ele volta para a tela em que estava."""
+        novo = formulario.get('tema', '')
+        if novo not in tema.TEMAS:
+            return self.recusar(400, t('Tema não aceito.'))
+        return self.redirecionar(self.tela_de_origem(sessao), (('Set-Cookie', tema.cookie(novo)),))
+
     # ------------------------------------------------------------ roteamento
 
     def tratar(self, metodo):
         # Antes da entrada o idioma é o que o navegador guardou; com sessão, passa a ser o da conta.
         idioma.usar(idioma.do_cookie(self.headers.get('Cookie', '')))
+        # O tema é sempre o que o navegador guardou, antes e depois da entrada.
+        tema.usar(tema.do_cookie(self.headers.get('Cookie', '')))
         url = urllib.parse.urlsplit(self.path)
         self.caminho = url.path
         try:
@@ -415,6 +425,8 @@ class Painel(http.server.BaseHTTPRequestHandler):
         if sessao is None:
             if metodo == 'POST' and self.caminho == '/idioma':
                 return entrada.idioma_da_entrada(self, formulario)
+            if metodo == 'POST' and self.caminho == '/tema':
+                return entrada.tema_da_entrada(self, formulario)
             return self.redirecionar('/entrar')
         idioma.usar(sessao['idioma'])
         if sessao['usuario']:
@@ -429,6 +441,8 @@ class Painel(http.server.BaseHTTPRequestHandler):
 
         if metodo == 'POST' and self.caminho == '/idioma':
             return self.escolher_idioma(sessao, formulario)
+        if metodo == 'POST' and self.caminho == '/tema':
+            return self.escolher_tema(sessao, formulario)
 
         rota, vista = self.rota_do_pedido(sessao, metodo, self.caminho)
         if rota is None:

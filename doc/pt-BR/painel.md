@@ -35,7 +35,7 @@ flowchart LR
 <details>
 <summary>Sumário — clique para expandir</summary>
 
-[Abrir o painel](#abrir) · [O que há em cada aba](#abas) · [Idioma das telas](#idioma) · [Usuários pelo painel](#usuarios) · [Perfis](#perfis) · [Arquivos e download](#arquivos) · [Usuário do FTP no painel](#usuario-ftp) · [Destinos: S3, rclone e bot do Telegram](#destinos) · [Servidor: containers e recursos](#servidor) · [Serviço: o que guarda e o que envia](#servico) · [Administradores do painel](#administradores) · [Segundo fator na entrada](#segundo-fator) · [Recuperar o acesso](#senha) · [Certificado do painel](#certificado) · [Abrir para a rede interna](#rede-interna) · [Marca do painel](#marca) · [Como o painel decide](#como-decide) · [Auditoria](#auditoria) · [O que protege o painel](#protecoes)
+[Abrir o painel](#abrir) · [O que há em cada aba](#abas) · [Barra de cima e tema](#barra-de-cima) · [Idioma das telas](#idioma) · [Usuários pelo painel](#usuarios) · [Perfis](#perfis) · [Arquivos e download](#arquivos) · [Usuário do FTP no painel](#usuario-ftp) · [Destinos: S3, rclone e bot do Telegram](#destinos) · [Servidor: containers e recursos](#servidor) · [Serviço: o que guarda e o que envia](#servico) · [Administradores do painel](#administradores) · [Segundo fator na entrada](#segundo-fator) · [Recuperar o acesso](#senha) · [Certificado do painel](#certificado) · [Abrir para a rede interna](#rede-interna) · [Marca do painel](#marca) · [Como o painel decide](#como-decide) · [Auditoria](#auditoria) · [O que protege o painel](#protecoes)
 
 </details>
 
@@ -77,19 +77,19 @@ docker compose exec painel openssl x509 -in /painel/tls/painel-cert.pem -noout -
 
 | Aba | O que mostra | O que dá para fazer |
 |---|---|---|
-| Visão geral | FTP no ar ou fora, quantidade de usuários, espaço usado e livre, último envio, validade do certificado do FTP, o modo de TLS do FTP, a faixa **Servidor e containers** (processador e memória do servidor e dos containers da stack, cada um com o uso contra o que há ou o que foi alocado), a faixa **Envio aos destinos** (destinos ligados, enviados, na fila e não enviados, quando há destino gravado), os arquivos recebidos por dia nos últimos 14 dias, o último envio de cada usuário, o espaço de cada pasta, os dados para configurar o equipamento (servidor, porta de controle, portas passivas, protocolo) e os últimos registros da atividade | Só consultar; cada cartão termina no atalho para a aba do detalhe |
-| Usuários | Todas as contas em uma lista, cada uma com o **perfil** embaixo do nome. Primeiro os administradores do painel, com a marca **você** na conta de quem está usando o painel e quantas sessões cada um tem abertas; depois os usuários do FTP, um por linha: pasta, com a marca **dividida** quando outro usuário também a alcança, e o nome, com a marca **bloqueado** quando o FTP o está recusando por senhas erradas demais, espaço usado, quantidade de arquivos e último envio; a coluna **TLS** diz se o usuário é obrigado a usar TLS | Criar, escolhendo o perfil (Administrador, Completo, Envio, Só envio ou Leitura), a pasta e, para equipamento sem suporte a TLS, já dispensado do TLS; editar, para trocar o perfil, a pasta e os limites e tirar um bloqueio; trocar a senha; remover, com a pasta dele ou sem ela; abrir a pasta do usuário na aba Arquivos; dispensar um usuário do TLS e voltar a exigir; trocar a senha e o nome de um administrador e removê-lo |
-| Arquivos | As pastas dos usuários do FTP e o que há em cada uma: nome, tamanho e data de cada arquivo | Entrar nas pastas, pelo nome ou pelo botão **Abrir**, baixar um arquivo pelo navegador, enviar um arquivo para a pasta aberta, criar uma pasta, trocar o nome e apagar arquivo e pasta, mandar um arquivo na hora a um [destino](#destinos) gravado, e abrir o cadastro de usuário já com a pasta aberta |
-| Destinos | Os lugares de fora para onde o painel envia sozinho os arquivos das pastas, armazenamentos S3, remotos do rclone e bots do Telegram: se cada um está ligado, a pasta, o intervalo, a última passada e o total enviado, sem mostrar os segredos | **Configurar**, **Testar**, **Enviar agora**, **Alterar** e **Remover** cada destino; com o destino gravado, a aba Arquivos ganha o botão de enviar um arquivo na hora: veja [Destinos](#destinos) |
+| Visão geral | O aviso de TLS, quando há; a faixa **O que pede ação** (FTP fora do ar, disco a partir de 85%, usuário sem enviar há mais de 7 dias e certificado); o **mapa do servidor e dos equipamentos**, com o escudo no centro (estado do FTP, modo de TLS e validade do certificado) e cada usuário do FTP como um equipamento, ligado por um traço que diz há quanto tempo chegou o último arquivo; os arquivos recebidos por dia nos últimos 14 dias; **Servidor e containers** (processador, memória e disco do servidor e processador e memória dos containers); a faixa **Envio aos destinos** (destinos ligados, enviados, na fila e não enviados, quando há destino gravado); os dados para configurar o equipamento (servidor, porta de controle, portas passivas, protocolo) e os últimos registros da atividade | Só consultar; cada equipamento do mapa abre a aba Usuários já buscando o nome dele, e **Ver o servidor** leva à aba Servidor |
+| Usuários | Todas as contas em uma lista, cada uma com o **perfil** embaixo do nome. Primeiro os administradores do painel, com a marca **você** na conta de quem está usando o painel e quantas sessões cada um tem abertas; depois os usuários do FTP, um por linha: pasta, com a marca **dividida** quando outro usuário também a alcança, e o nome, com a marca **bloqueado** quando o FTP o está recusando por senhas erradas demais, espaço usado, quantidade de arquivos e último envio; a coluna **TLS** diz se o usuário é obrigado a usar TLS | Criar, escolhendo o perfil (Administrador, Completo, Envio, Só envio ou Leitura), a pasta e, para equipamento sem suporte a TLS, já dispensado do TLS; editar, para trocar o perfil, a pasta e os limites e tirar um bloqueio; trocar a senha; remover, com a pasta dele ou sem ela; abrir a pasta do usuário na aba Arquivos; dispensar um usuário do TLS e voltar a exigir; trocar a senha e o nome de um administrador e removê-lo. Em cada linha, uma ação fica à vista (**Editar**, no usuário do FTP; **Trocar senha**, no administrador) e as demais ficam no menu **⋯** (Mais ações) da linha |
+| Arquivos | As pastas dos usuários do FTP e o que há em cada uma: nome, tamanho e data de cada arquivo | Entrar nas pastas, pelo nome ou pelo botão **Abrir**, baixar um arquivo pelo navegador, enviar um arquivo para a pasta aberta, criar uma pasta, trocar o nome e apagar arquivo e pasta, mandar um arquivo na hora a um [destino](#destinos) gravado, e abrir o cadastro de usuário já com a pasta aberta. Em cada linha, **Abrir** ou **Baixar** fica à vista e as demais ações ficam no menu **⋯** (Mais ações) da linha |
 | Servidor | Os três containers da stack (servidor FTP, painel e frente web), cada um com o que usa de processador, memória e processos contra o que foi alocado a ele, e, separados, os recursos do servidor em que a stack roda: processador, memória, disco e rede do FTP, com o estado, a medida de agora e o histórico dos últimos minutos | Só consultar; **Atualizar sozinha** refaz a leitura a cada 10 s, sem contar como uso da sessão: veja [Servidor](#servidor) |
+| Destinos | Os lugares de fora para onde o painel envia sozinho os arquivos das pastas, armazenamentos S3, remotos do rclone e bots do Telegram: se cada um está ligado, a pasta, o intervalo, a última passada e o total enviado, sem mostrar os segredos | **Configurar**, **Testar**, **Enviar agora**, **Alterar** e **Remover** cada destino; com o destino gravado, a aba Arquivos ganha o botão de enviar um arquivo na hora: veja [Destinos](#destinos) |
 | Serviço | O que o serviço guarda (usuários por perfil, arquivos, espaço usado e o tamanho de cada pasta) e o envio aos destinos: para cada destino gravado, o que já foi enviado, o que não foi, com o motivo, e o que está na fila, com o nome dos arquivos | Só consultar; nada é enviado, repetido nem apagado por ela: veja [Serviço](#servico) |
 | Segurança | Conferência da instalação, com o resumo de quantos itens estão em ordem, pedem atenção ou são conferidos no servidor: se endereço público é aceito, se o painel está publicado por proxy ou túnel, endereços do FTP e do painel, modo TLS, com a exceção por usuário e quem está dispensado, a entrada dos usuários do FTP, a frente web (nginx), validade e impressão digital dos dois certificados, redes que podem abrir o painel, regras da sessão, o custo das senhas do FTP, com os usuários que ainda estão com o custo anterior, o contato de segurança publicado em `/.well-known/security.txt`, isolamento do container e o lembrete do firewall | Só consultar |
 | Bloqueios | Os endereços e os prefixos, IPv4 e IPv6, com [bloqueio por endereço](seguranca.md#bloqueio-por-endereco): a regra em vigor, o total e, por bloqueio, quem bloqueou (o FTP, o painel ou o administrador), com quantos erros, desde quando e até quando. Embaixo, quando há, os usuários com bloqueio por tentativa no FTP | **Bloquear endereço**, para bloquear à mão um endereço ou um prefixo, procurar um endereço, **Mudar prazo**, para bloquear por mais tempo ou encurtar, e **Desbloquear**; abrir o usuário que está com bloqueio por tentativa |
 | Log | Os últimos 300 registros do painel: entradas, recusas, downloads, envios, pastas criadas, bloqueios e alterações de usuário e de administrador, com data, endereço de origem e quem fez, administrador ou usuário do FTP | Só consultar |
 
-O menu fica à esquerda em tela de 1280 px de largura ou mais: o símbolo e o nome, as abas em dois grupos (**Operação**, com Visão geral, Usuários, Arquivos e Destinos, e **Sistema**, com Servidor, Serviço, Segurança, Bloqueios e Log), a aba em uso marcada e, embaixo, o botão de [idioma](#idioma) (**PT**, **EN** e **ES**), o nome e o papel de quem entrou e o botão **Sair**, que encerra a sessão na hora. Em tela mais estreita, o menu vira uma faixa em cima, com as abas numa linha que rola para o lado. Com a instalação publicada (endereço público aceito ou painel por proxy ou túnel), o administrador vê um sinal de alerta ao lado de **Segurança**, em qualquer aba em que estiver. Os gráficos são desenhados pelo próprio painel, sem script, e todo número do desenho está também escrito ao lado dele. No rodapé de todas as telas ficam a versão e a autoria: veja [Marca do painel](#marca).
+O menu é uma barra de vidro que flutua à esquerda, em tela de 721 px de largura ou mais: a marca **ALL SAFE FTP**, as abas em dois grupos (**Operação**, com Visão geral, Usuários e Arquivos, e **Sistema**, com Servidor, Destinos, Serviço, Segurança, Bloqueios e Log) e a aba em uso marcada. O botão no pé da barra a recolhe para só os ícones; com o `vidro.js`, o navegador lembra a escolha. Em tela de 721 a 1023 px a barra já fica só com os ícones, e o nome da aba aparece ao passar o mouse. Até 720 px, a barra vira uma tab bar flutuante embaixo, com Visão, Usuários, Arquivos, Servidor e **Mais**, que abre as outras abas. Com a instalação publicada (endereço público aceito ou painel por proxy ou túnel), o administrador vê um sinal de alerta ao lado de **Segurança**, em qualquer aba em que estiver. Os gráficos são desenhados pelo próprio painel, no servidor, e todo número do desenho está também escrito ao lado dele. No rodapé de todas as telas ficam a versão e a autoria: veja [Marca do painel](#marca).
 
-Cada aba abre com uma faixa no azul da marca, o mesmo do menu e da tela de entrada, nos temas claro e escuro: o ícone da aba, o título, uma linha que diz o que a tela mostra e, à direita, a ação principal. Em tela com mais de 900 px de largura, a faixa leva também a cena do caminho do backup, a da tela de entrada, em miniatura: os pacotes atravessam uma vez, na chegada à tela, e param. Com **Atualizar sozinha** ligada na aba Servidor, ou com o sistema pedindo menos movimento, nada se mexe. Tela de formulário (novo usuário, editar, trocar senha, renomear, apagar) leva a faixa fina, só com o título.
+Cada aba abre com o título e uma linha que diz o que a tela mostra; à direita fica a ação principal. O fundo é um papel de seda, um para o tema claro e outro para o escuro, e os painéis de conteúdo são transparentes. O perfil, o idioma, o tema e a saída ficam na [barra de cima](#barra-de-cima).
 
 As listas se ajustam à largura da tela, sem rolagem lateral da página:
 
@@ -115,11 +115,30 @@ A foto de cada tela, com a explicação item por item, está em [Fotos da aplica
 
 ---
 
+<a name="barra-de-cima"></a>
+
+## 🔝 Barra de cima e tema
+
+Depois da entrada, toda tela leva no alto uma barra de vidro:
+
+| Item | O que faz |
+|---|---|
+| **Buscar nesta tela** | Filtra a lista da tela: Usuários, Arquivos (na pasta aberta), Meus arquivos e as pastas liberadas, e Log. Sem script, é um `GET` com `q` e o servidor devolve a lista filtrada; com o `vidro.js`, a lista filtra enquanto você digita. A tela que não lista nada não tem a busca |
+| **FTP no ar** · **FTP fora do ar** | Só para o administrador. Diz o estado do FTP e leva à aba Servidor |
+| **Sino** | Só para o administrador. Os alertas que o painel leu agora: usuários sem TLS, disco a partir de 85% (atenção) e de 95%, usuários sem enviar há mais de 7 dias e o certificado do FTP (vencido, a menos de 30 dias de vencer ou em ordem). O número no sino conta os que pedem atenção, e cada alerta leva à aba que resolve |
+| **Tema** | Claro, escuro ou do sistema |
+| **Idioma** | **PT**, **EN** e **ES**: veja [Idioma das telas](#idioma) |
+| **Perfil** | O nome, o papel, **Administradores** (só para o administrador) e **Sair** |
+
+O tema tem três escolhas: **claro**, **escuro** e **do sistema**, que é a padrão e segue o que o navegador informa. A troca é um `POST /tema`, com o token `csrf` da sessão; na tela de entrada, com o token do formulário de entrada, onde o botão de tema também está. O painel grava o cookie `__Host-tema` (`Secure`, `HttpOnly`, `SameSite=Lax`, um ano) e volta para a tela de origem. A escolha fica só no navegador e vale para qualquer conta aberta nele; o servidor não guarda nada. Valor fora das três escolhas recebe `400`. Com o `vidro.js`, o tema muda na hora do clique e o mesmo `POST` segue. O código está em [`painel/tema.py`](../../painel/tema.py), e os alertas, em [`painel/alertas.py`](../../painel/alertas.py).
+
+---
+
 <a name="idioma"></a>
 
 ## 🌍 Idioma das telas
 
-O painel fala **português**, que é o padrão, **inglês** e **espanhol**. A troca é pelo botão **PT**, **EN** e **ES**, cada parte com a bandeira do idioma (a do Brasil, a dos Estados Unidos e a da Espanha), que fica no menu, junto do nome de quem entrou, e também na tela de entrada. O idioma em uso aparece marcado.
+O painel fala **português**, que é o padrão, **inglês** e **espanhol**. A troca é pelo botão **PT**, **EN** e **ES**, cada parte com a bandeira do idioma (a do Brasil, a dos Estados Unidos e a da Espanha), que fica na barra de cima e também na tela de entrada. O idioma em uso aparece marcado.
 
 | Onde o botão é usado | O que muda | Onde a escolha fica |
 |---|---|---|
@@ -153,14 +172,14 @@ Em inglês e em espanhol mudam todas as telas, os avisos, os erros dos formulár
 | Criar um usuário | Usuários ➜ **Novo usuário** | Cria a conta, com o perfil marcado, e a pasta dela: `DATA_DIR/dados/<usuario>` com o campo **Pasta** em branco, ou a pasta escolhida. Com a senha em branco, o painel gera uma senha forte e a mostra **uma única vez** |
 | Escolher o que o usuário pode fazer | Usuários ➜ **Novo usuário**, campo **Perfil**; depois, **Editar**, cartão **Perfil** | O usuário passa a ter o perfil escolhido na entrada seguinte dele no FTP: veja [Perfis](#perfis) |
 | Criar um usuário para equipamento sem suporte a TLS | Usuários ➜ **Novo usuário**, com a caixa **Equipamento sem suporte a TLS** | O usuário já nasce dispensado do TLS e o equipamento entra em seguida. Sem marcar a caixa, o usuário só entra com TLS |
-| Trocar a senha | Usuários ➜ **Trocar senha** | A senha antiga deixa de valer no próximo login |
+| Trocar a senha | Usuários ➜ **Trocar senha**, no menu **⋯** (Mais ações) da linha | A senha antiga deixa de valer no próximo login |
 | Trocar a pasta | Usuários ➜ **Editar** | O usuário passa a entrar na pasta nova na entrada seguinte. **Os arquivos da pasta anterior continuam nela**, sem serem movidos nem apagados |
 | Limitar um usuário | Usuários ➜ **Editar**, cartão **Limites** | Sessões ao mesmo tempo, taxa de download e de envio, horário de entrada e downloads ao mesmo tempo pelo painel, só para aquele usuário. Campo em branco: vale o limite da stack. Vale na entrada seguinte dele no FTP |
 | Liberar outra pasta a um usuário | Usuários ➜ **Editar**, cartão **Outras pastas** | O usuário passa a abrir aquela pasta no painel, com a permissão escolhida só para ela: Leitura, Envio ou Completo. A pasta do cadastro continua só dele, e por FTP nada muda: veja [Outras pastas](#outras-pastas) |
-| Remover um usuário | Usuários ➜ **Remover** | Pede confirmação. A conta some; **os arquivos da pasta são preservados** |
-| Remover um usuário e a pasta dele | Usuários ➜ **Remover**, com a caixa **Apagar também a pasta e tudo o que há nela** | Pede também a sua senha atual. A conta some e a pasta é apagada com tudo o que tem dentro, **sem lixeira**. A caixa só aparece quando a pasta é só dele |
-| Deixar um usuário entrar sem TLS | Usuários ➜ **Dispensar TLS**, ou a caixa **Equipamento sem suporte a TLS** em **Novo usuário** | Pede confirmação e vale em instantes, sem derrubar quem está conectado; os demais continuam obrigados a usar TLS |
-| Voltar a exigir o TLS de um usuário | Usuários ➜ **Exigir TLS**, ou **Editar**, cartão **TLS** | Pede confirmação e vale em instantes, para as entradas seguintes dele. Troque a senha dele, que passou em texto puro |
+| Remover um usuário | Usuários ➜ **Remover**, no menu **⋯** (Mais ações) da linha | Pede confirmação. A conta some; **os arquivos da pasta são preservados** |
+| Remover um usuário e a pasta dele | Usuários ➜ **Remover**, no menu **⋯** (Mais ações) da linha, com a caixa **Apagar também a pasta e tudo o que há nela** | Pede também a sua senha atual. A conta some e a pasta é apagada com tudo o que tem dentro, **sem lixeira**. A caixa só aparece quando a pasta é só dele |
+| Deixar um usuário entrar sem TLS | Usuários ➜ **Dispensar TLS**, no menu **⋯** (Mais ações) da linha, ou a caixa **Equipamento sem suporte a TLS** em **Novo usuário** | Pede confirmação e vale em instantes, sem derrubar quem está conectado; os demais continuam obrigados a usar TLS |
+| Voltar a exigir o TLS de um usuário | Usuários ➜ **Exigir TLS**, no menu **⋯** (Mais ações) da linha, ou **Editar**, cartão **TLS** | Pede confirmação e vale em instantes, para as entradas seguintes dele. Troque a senha dele, que passou em texto puro |
 
 **Resultado esperado:** o usuário criado entra por FTPS logo em seguida, sem reiniciar o FTP.
 
@@ -396,14 +415,14 @@ A linha de comando continua valendo: painel e `manage-user.sh` alteram as mesmas
 A aba Arquivos mostra as pastas de `DATA_DIR/dados`, entrega pelo navegador qualquer arquivo que um equipamento enviou, recebe arquivo para a pasta aberta, cria pasta, troca o nome e apaga arquivo e pasta. O envio de todo dia, o do equipamento, continua sendo por FTP; o do painel serve para o arquivo avulso, mandado do navegador: veja [Enviar arquivo pelo painel](#enviar-arquivo).
 
 1. Abra a aba **Arquivos**. O primeiro nível tem as pastas dos usuários e as criadas pelo painel. Na aba Usuários, o endereço da coluna **Pasta** abre direto a pasta daquele usuário.
-2. Clique no nome de uma pasta para entrar. O caminho no alto da lista mostra onde você está e volta a qualquer nível.
+2. Clique no nome de uma pasta para entrar. O caminho no alto da lista começa em **Pasta de dados**, sem o caminho do servidor, mostra onde você está e volta a qualquer nível. Ao lado da lista, as pastas da raiz ficam em uma coluna, como no Finder; com o `vidro.js`, um clique em uma linha a marca como selecionada. Os formulários **Enviar arquivo** e **Nova pasta** dizem `Pasta de dados/<pasta>`. A busca da barra de cima filtra a pasta aberta.
 3. Clique em **Baixar** na linha do arquivo. O navegador salva o arquivo com o nome original.
 4. Para criar uma pasta, entre na pasta onde ela vai ficar, escreva o nome em **Nova pasta** e clique em **Criar pasta**.
 5. Para enviar um arquivo, entre na pasta onde ele vai ficar, escolha o arquivo no cartão **Enviar arquivo** e clique em **Enviar arquivo**. Para gravar com outro nome, preencha **Gravar com o nome**.
 6. Para prender um usuário a uma pasta, entre nela e clique em **Novo usuário nesta pasta**: o cadastro abre com o campo **Pasta** preenchido.
-7. Para trocar o nome de um arquivo ou de uma pasta, clique em **Renomear** na linha dele, escreva o nome novo, digite a sua senha atual e clique em **Trocar nome**. O item continua na mesma pasta.
-8. Para apagar um arquivo ou uma pasta, clique em **Apagar** na linha dele, marque a caixa de confirmação, digite a sua senha atual e clique em **Apagar de vez**.
-9. Para mandar um arquivo ao bot do Telegram, ao remoto do rclone ou ao S3 na hora, clique em **Telegram**, em **rclone** ou em **S3** na linha dele. Os botões aparecem depois que o destino é gravado: veja [Destinos](#destinos).
+7. Para trocar o nome de um arquivo ou de uma pasta, abra o menu **⋯** (Mais ações) da linha dele, clique em **Renomear**, escreva o nome novo, digite a sua senha atual e clique em **Trocar nome**. O item continua na mesma pasta.
+8. Para apagar um arquivo ou uma pasta, abra o menu **⋯** (Mais ações) da linha dele, clique em **Apagar**, marque a caixa de confirmação, digite a sua senha atual e clique em **Apagar de vez**.
+9. Para mandar um arquivo ao bot do Telegram, ao remoto do rclone ou ao S3 na hora, abra o menu **⋯** (Mais ações) da linha dele e clique em **Telegram**, em **rclone** ou em **S3**. Os botões aparecem depois que o destino é gravado: veja [Destinos](#destinos).
 
 **Resultado esperado:** o arquivo salvo é idêntico ao que o equipamento enviou, e a aba Log ganha a linha `Arquivo baixado`, com o administrador, o caminho e o tamanho. A pasta criada aparece na lista com o aviso `Pasta criada.`, vazia, já com o dono e a permissão que o FTP usa, e fica na aba Log como `Pasta criada`. O arquivo enviado aparece na lista com o aviso `Arquivo enviado.`, com o dono e a permissão dos arquivos que chegam por FTP, e fica na aba Log como `Arquivo enviado pelo painel`. O item renomeado aparece com o nome novo e o aviso `Nome trocado.`, com o mesmo conteúdo, dono e permissão; o apagado some da lista com o aviso `Apagado.`. Os dois ficam na aba Log, como `Arquivo ou pasta renomeado` e `Arquivo ou pasta apagado`.
 
@@ -411,9 +430,9 @@ A aba Arquivos mostra as pastas de `DATA_DIR/dados`, entrega pelo navegador qual
 
 | Na lista | O que aparece | O que dá para fazer |
 |---|---|---|
-| Pasta | Nome e data da última alteração; dentro dela, a linha `Pasta do usuário do FTP` diz de quem é | Entrar, pelo nome ou pelo botão **Abrir**, renomear e apagar |
-| Arquivo | Nome, tamanho e data da última alteração | Baixar, renomear e apagar; com um destino gravado, enviar ao bot do Telegram, ao remoto do rclone ou ao S3 |
-| Item marcado `link simbólico` ou `arquivo especial` | Nome e data | Renomear e apagar; o painel não abre nem baixa, e mostra **não abre aqui** no lugar do botão. Apagar um link simbólico apaga só o link, nunca aquilo para onde ele aponta |
+| Pasta | Nome e data da última alteração; dentro dela, a linha `Pasta do usuário do FTP` diz de quem é | Entrar, pelo nome ou pelo botão **Abrir**; renomear e apagar, no menu **⋯** (Mais ações) da linha |
+| Arquivo | Nome, tamanho e data da última alteração | Baixar; renomear e apagar e, com um destino gravado, enviar ao bot do Telegram, ao remoto do rclone ou ao S3, no menu **⋯** (Mais ações) da linha |
+| Item marcado `link simbólico` ou `arquivo especial` | Nome e data | Renomear e apagar, no menu **⋯** (Mais ações) da linha; o painel não abre nem baixa, e mostra **não abre aqui** no lugar do botão. Apagar um link simbólico apaga só o link, nunca aquilo para onde ele aponta |
 
 Limites:
 
@@ -493,7 +512,7 @@ O dono dos arquivos pega os próprios backups pelo navegador, sem depender de qu
 4. Clique em **Baixar** na linha do arquivo. O navegador salva o arquivo com o nome original.
 5. Com o perfil Envio ou Completo, o cartão **Nova pasta**, abaixo da lista, cria uma pasta vazia dentro da que está aberta.
 6. Com a permissão de envio pelo painel, dada pelo administrador, o cartão **Enviar arquivo** grava um arquivo na pasta que está aberta: veja [Enviar arquivo pelo painel](#enviar-arquivo).
-7. Com o perfil Completo, cada linha tem **Renomear** e **Apagar**. Os dois pedem a senha do FTP da própria conta; apagar pede também a caixa de confirmação, e não tem lixeira.
+7. Com o perfil Completo, o menu **⋯** (Mais ações) de cada linha tem **Renomear** e **Apagar**. Os dois pedem a senha do FTP da própria conta; apagar pede também a caixa de confirmação, e não tem lixeira.
 8. Clique em **Sair** ao terminar.
 
 **Resultado esperado:** o arquivo salvo é idêntico ao que o equipamento enviou, e a aba Log, que só o administrador vê, ganha as linhas `Entrada` e `Arquivo baixado`, com o nome do usuário do FTP, o caminho e o tamanho. Pasta criada, arquivo enviado, nome trocado e item apagado ganham a linha deles, com o mesmo usuário.
@@ -769,10 +788,10 @@ O maior arquivo que o bot envia de uma vez é o de [`PAINEL_TELEGRAM_MAX_MB`](co
 | Novo com o mesmo acesso | Abre o formulário de um destino novo do mesmo tipo. Campo de segredo em branco copia o deste destino, no servidor | Sim, para gravar |
 | Remover | Apaga a configuração, o andamento e os segredos deste destino, e só dele. O que já foi enviado continua lá, e nenhum arquivo do servidor é apagado | Sim |
 
-**Enviar um arquivo na hora.** Depois que um destino é gravado, cada arquivo da aba [Arquivos](#arquivos) ganha um botão com o nome dele, **Telegram**, **rclone** ou **S3**, ao lado do **Baixar**. O botão envia aquele arquivo ao destino naquele momento, com o que está gravado.
+**Enviar um arquivo na hora.** Depois que um destino é gravado, cada arquivo da aba [Arquivos](#arquivos) ganha um botão com o nome dele, **Telegram**, **rclone** ou **S3**, no menu **⋯** (Mais ações) da linha, ao lado do **Baixar**. O botão envia aquele arquivo ao destino naquele momento, com o que está gravado.
 
 1. Abra a aba **Arquivos** e entre na pasta do arquivo.
-2. Na linha do arquivo, clique em **Telegram**, em **rclone** ou em **S3**.
+2. No menu **⋯** (Mais ações) da linha do arquivo, clique em **Telegram**, em **rclone** ou em **S3**.
 3. Com mais de um destino pronto daquele tipo, escolha na tela seguinte o **Destino que recebe** e clique em **Enviar**.
 
 **Resultado esperado:** a tela volta para a mesma pasta com o aviso **Bot do Telegram: arquivo enviado**, **Remoto do rclone: arquivo enviado** ou **Armazenamento S3: arquivo enviado**, com o nome do destino quando ele tem um. Quando o envio passa de 20 segundos, o aviso diz que ele continua em segundo plano, e o resultado aparece na aba Log. Quando não dá certo, o aviso traz o motivo em uma frase.
@@ -872,7 +891,7 @@ docker compose exec -T painel sh -c 'cat > /painel/destinos/ca.pem' < autoridade
 
 ## 📈 Servidor: containers e recursos
 
-A aba **Servidor** tem duas partes separadas: os containers desta stack, cada um com o que usa contra o que foi alocado a ele, e o servidor em que ela roda. Só administrador a abre. Os cartões se arrumam sozinhos pela largura da tela: cada um tem pelo menos 236 px e cabem tantos por linha quantos a tela comporta, de um no celular a seis numa tela de 1920 px; os das duas partes ficam da mesma largura. A partir de 2080 px de largura, que é também o que se vê ao diminuir o zoom do navegador, as duas partes ficam lado a lado, numa linha só de sete cartões.
+A aba **Servidor** tem duas partes separadas: os containers desta stack, cada um com o que usa contra o que foi alocado a ele, e o servidor em que ela roda. Só administrador a abre. Os cartões se arrumam sozinhos pela largura da tela: cada um tem pelo menos 236 px e cabem tantos por linha quantos a tela comporta, de um no celular a seis numa tela de 1920 px; os das duas partes ficam da mesma largura. A partir de 2080 px de largura, que é também o que se vê ao diminuir o zoom do navegador, as duas partes ficam lado a lado, numa linha só de sete cartões. Em tela de 721 a 1279 px, os três containers ficam um por linha, com as medidas lado a lado.
 
 **Containers da stack.** Uma linha no alto soma o que foi alocado aos três containers e o que eles usam agora, ao lado do que o servidor tem. Abaixo, um cartão por container:
 
@@ -1003,8 +1022,8 @@ Cada pessoa que administra o painel tem o **próprio usuário e a própria senha
 |---|---|---|
 | Criar um administrador | Usuários ➜ **Novo usuário**, com o perfil **Administrador** | Cria a conta. Os campos de pasta e de TLS saem da tela, e entra o da sua senha atual. Com a senha em branco, o painel gera uma senha forte e a mostra **uma única vez** |
 | Trocar a senha, a minha ou a de outro | Usuários ➜ **Trocar senha**, na linha do administrador | A senha antiga deixa de valer na hora e as outras sessões desse administrador são encerradas |
-| Trocar o nome, o meu ou o de outro | Usuários ➜ **Trocar nome**, na linha do administrador | A entrada passa a ser pelo nome novo; a senha continua a mesma |
-| Remover um administrador | Usuários ➜ **Remover**, na linha do administrador | A conta some e as sessões dela são encerradas |
+| Trocar o nome, o meu ou o de outro | Usuários ➜ **Trocar nome**, no menu **⋯** (Mais ações) da linha do administrador | A entrada passa a ser pelo nome novo; a senha continua a mesma |
+| Remover um administrador | Usuários ➜ **Remover**, no menu **⋯** (Mais ações) da linha do administrador | A conta some e as sessões dela são encerradas |
 
 **Resultado esperado:** a lista volta com o aviso da alteração (`Administrador criado.`, `Senha trocada.`, `Nome trocado.` ou `Administrador removido.`, com o aviso das sessões encerradas) e o administrador novo entra logo em seguida, sem reiniciar nada.
 
@@ -1046,7 +1065,7 @@ Toda conta que entra no painel passa pela senha **e** pelo código de seis dígi
 |---|---|---|
 | Cadastrar o meu | Tela de entrada, depois de usuário e senha | A tela **Cadastre o segundo fator** mostra o código QR e a chave. Leia com o aplicativo e digite o código que ele mostrar |
 | Entrar depois de cadastrado | Tela de entrada | Depois de usuário e senha, a tela **Código de verificação** pede o código do aplicativo |
-| Trocar de aparelho ou de aplicativo | Usuários ➜ **Segundo fator**, na linha da conta | Pede a senha de quem está no painel. A chave é apagada e, na próxima entrada, a conta cadastra de novo, com uma chave nova |
+| Trocar de aparelho ou de aplicativo | Usuários ➜ **Segundo fator**, no menu **⋯** (Mais ações) da linha da conta | Pede a senha de quem está no painel. A chave é apagada e, na próxima entrada, a conta cadastra de novo, com uma chave nova |
 | Ver quem já cadastrou | Usuários: na linha do administrador, `segundo fator ligado` ou `cadastra o segundo fator na próxima entrada`; na do usuário do FTP, o botão **Segundo fator** aparece para quem cadastrou | A aba Segurança, item **Segundo fator**, lista os administradores que ainda não cadastraram |
 
 **Cadastrar, passo a passo:**
@@ -1062,7 +1081,7 @@ Toda conta que entra no painel passa pela senha **e** pelo código de seis dígi
 
 **Entrar:** digite usuário e senha como sempre. A tela seguinte pede o código; digite o que o aplicativo mostra naquele momento e clique em **Confirmar**. O painel só abre depois do código certo.
 
-**Perdi ou troquei o aparelho:** peça a um administrador para desligar o segundo fator da sua conta, em Usuários ➜ **Segundo fator**. Na entrada seguinte, o painel pede o cadastro de novo. Sem outro administrador, quem tem acesso ao servidor desliga pelo terminal:
+**Perdi ou troquei o aparelho:** peça a um administrador para desligar o segundo fator da sua conta, em Usuários ➜ **Segundo fator**, no menu **⋯** (Mais ações) da linha dela. Na entrada seguinte, o painel pede o cadastro de novo. Sem outro administrador, quem tem acesso ao servidor desliga pelo terminal:
 
 ```bash
 docker compose exec painel python3 /opt/painel/servidor.py --segundo-fator desligar NOME
@@ -1080,8 +1099,8 @@ Para o usuário do FTP, o nome leva `ftp.` na frente: `--segundo-fator desligar 
 
 | Quero | Onde | O que acontece |
 |---|---|---|
-| Ligar o meu | Usuários ➜ **Segundo fator**, na minha linha | O painel mostra o código QR e a chave. Leia com o aplicativo e confirme com o código que ele mostrar e a sua senha |
-| Desligar o meu ou o de outro | Usuários ➜ **Segundo fator**, na linha da conta | Pede a sua senha. A chave é apagada e a conta volta a entrar só com usuário e senha |
+| Ligar o meu | Usuários ➜ **Segundo fator**, no menu **⋯** (Mais ações) da minha linha | O painel mostra o código QR e a chave. Leia com o aplicativo e confirme com o código que ele mostrar e a sua senha |
+| Desligar o meu ou o de outro | Usuários ➜ **Segundo fator**, no menu **⋯** (Mais ações) da linha da conta | Pede a sua senha. A chave é apagada e a conta volta a entrar só com usuário e senha |
 | Ver quem está sem ele | Usuários, na linha de cada administrador, ou aba Segurança, item **Segundo fator dos administradores** | `segundo fator ligado` ou `sem segundo fator` |
 
 Quem já tinha o segundo fator continua com ele ao trocar o valor da variável, nos dois sentidos: a chave gravada não muda.
@@ -1479,16 +1498,16 @@ Senha, token e cookie **nunca** são gravados. O nome digitado em uma entrada re
 | Formulários | Token CSRF por sessão e conferência de `Origin`: o envio tem de partir do próprio painel; corpo limitado a 8 KiB, menos no envio de arquivo, que tem as rotas dele e o teto de `PAINEL_ENVIO_MAX_MB` |
 | Idioma | A troca é um formulário como os outros, com token e `Origin`; o cookie do idioma só leva `pt`, `en` ou `es` e não vale como sessão; a volta depois da troca só leva a tela do próprio painel |
 | Destinos de fora | Só o administrador configura, com a senha atual, e só ele manda um arquivo pelo botão da aba Arquivos; o painel sai só por HTTPS, com o certificado conferido, ou, pelo remoto do rclone, por FTP com TLS, também com o certificado conferido, por SSH com a chave do servidor conferida, no SFTP, e pelo protocolo cifrado do próprio serviço, no Storj, e não vai para o próprio container nem para endereço reservado; o rclone só grava: listar, baixar, mover, sincronizar e apagar são recusados antes de existir um processo; as chaves do S3, o acesso do remoto do rclone, o token do bot e a conversa ficam em arquivos `0600` e nunca voltam para a tela nem para a auditoria; o bot só envia: o painel não lê a conversa nem aceita comando; a cópia do sistema para o S3 sai cifrada com a chave pública, e a chave que a abre não chega ao painel; `PAINEL_DESTINOS=nao` desliga tudo |
-| Navegador | `Content-Security-Policy` sem script, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: same-origin`, HSTS e `no-store`; a página não carrega nada de fora |
+| Navegador | `Content-Security-Policy` com `default-src 'none'` e só `style`, `img`, `font` e `script` do próprio painel (nenhum script inline, sem `style` inline, sem `data:` e sem nada de fora), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: same-origin`, HSTS e `no-store`; a página não carrega nada de fora |
 | Containers | Raiz somente leitura, `cap_drop: ALL`, `no-new-privileges`, sem socket do Docker, limites de CPU, memória e processos; o nginx roda sem root e sem nenhuma capability |
 
 <details>
 <summary>Detalhe técnico — implementação</summary>
 
-- **Código:** os módulos de [`painel/`](../../painel/), só com a biblioteca padrão do Python 3.13 do Debian 13, listados [logo abaixo](#modulos); a aparência está em [`web/estilo.css`](../../web/estilo.css) e a logo e o ícone em [`web/marca/`](../../web/marca/), que o nginx entrega direto, sem passar pelo painel, como o [`web/robots.txt`](../../web/robots.txt). Cada página aponta para o estilo com a marca do conteúdo dele (`/estilo.css?v=` e os 12 primeiros dígitos do SHA-256 do arquivo, gravados na construção da imagem do painel): estilo novo é endereço novo, e nem o navegador nem um proxy no caminho entregam o antigo depois de uma atualização. O `/.well-known/security.txt` é o painel que monta, a cada pedido, com o e-mail de `SEGURANCA_CONTATO_EMAIL`: [Configuração](configuracao.md#contato-de-seguranca). Não há JavaScript, fonte nem imagem externa.
+- **Código:** os módulos de [`painel/`](../../painel/), só com a biblioteca padrão do Python 3.13 do Debian 13, listados [logo abaixo](#modulos); a aparência está em [`web/estilo.css`](../../web/estilo.css), o script opcional em [`web/vidro.js`](../../web/vidro.js), o fundo em [`web/fundo/`](../../web/fundo/), as fontes em [`web/fontes/`](../../web/fontes/) e a logo e o ícone em [`web/marca/`](../../web/marca/), que o nginx entrega direto, sem passar pelo painel, como o [`web/robots.txt`](../../web/robots.txt). Cada página aponta para o estilo com a marca do conteúdo dele (`/estilo.css?v=` e os 12 primeiros dígitos do SHA-256 do arquivo, gravados na construção da imagem do painel): estilo novo é endereço novo, e nem o navegador nem um proxy no caminho entregam o antigo depois de uma atualização. O `/.well-known/security.txt` é o painel que monta, a cada pedido, com o e-mail de `SEGURANCA_CONTATO_EMAIL`: [Configuração](configuracao.md#contato-de-seguranca). O `/vidro.js` leva a marca dele do mesmo jeito (`?v=`, gravada em `/opt/painel/VIDRO`). O `vidro.js` é opcional: troca o tema na hora do clique, lembra a barra recolhida, filtra a busca enquanto se digita e marca a linha selecionada na lista de Arquivos; sem ele, tudo funciona. A barra recolhida fica no `localStorage` do navegador, na chave `allsafe-nav`, e nada mais é guardado. O movimento do traço de circuito do fundo só liga em Chromium de máquina com 4 núcleos e 4 GB ou mais e sem pedido de menos movimento, menos transparência ou mais contraste. Ele é o único script, é do próprio painel, não é inline e não fala com outro endereço. As fontes são a Inter e a Inter Display, em subconjunto latino, sob a SIL Open Font License 1.1, com a licença em [`web/fontes/OFL.txt`](../../web/fontes/OFL.txt) e, na imagem do nginx, em `/usr/share/doc/allsafe-ftp-stack/fontes-inter-OFL.txt`. Não há fonte nem imagem de fora.
 - **Imagem:** alvo `painel` do [`Dockerfile`](../../Dockerfile), sobre a mesma base do FTP (traz o `pure-pw` e o `allsafe-ftp-user`). Imagem `PAINEL_IMAGE`, container `PAINEL_CONTAINER_NAME`.
 - **Entrada do container:** [`painel/entrypoint.sh`](../../painel/entrypoint.sh) recusa senha em variável, confere o `PAINEL_ADMIN_USER`, o IP e as redes privados, ajusta dono e modo de `/painel` e do arquivo de administradores, gera o certificado, copia-o para a pasta do nginx e executa o servidor.
-- **Frente web:** alvo `nginx` do [`Dockerfile`](../../Dockerfile), nginx 1.26 do Debian 13, configurado por [`nginx/nginx.conf.modelo`](../../nginx/nginx.conf.modelo). Com o navegador, o nginx fala HTTP/2, ou HTTP/1.1 se o navegador não pedir, e mantém a conexão parada por 60 segundos; com o painel, HTTP/1.1, uma conexão por pedido. O `estilo.css` vai comprimido para quem aceita gzip, a partir da cópia feita na construção da imagem; página do painel nunca é comprimida. Em HTTP/2, o download de arquivo grande usa mais processador por byte: 300 MiB levaram 0,69 s, contra 0,45 s em HTTP/1.1, medidos com o nginx no limite de meio processador, os dois acima do que uma rede de 1 Gbit/s entrega. O painel escuta no soquete `/nginx/painel.sock` (`0660`, grupo `10001`) e só aceita pedido com exatamente um `X-Real-IP` válido; sem ele, responde `400`. Detalhe em [Segurança](seguranca.md#painel).
+- **Frente web:** alvo `nginx` do [`Dockerfile`](../../Dockerfile), nginx 1.26 do Debian 13, configurado por [`nginx/nginx.conf.modelo`](../../nginx/nginx.conf.modelo). Com o navegador, o nginx fala HTTP/2, ou HTTP/1.1 se o navegador não pedir, e mantém a conexão parada por 60 segundos; com o painel, HTTP/1.1, uma conexão por pedido. Os estáticos `/vidro.js`, `/fundo/claro.jpg`, `/fundo/escuro.jpg`, `/fundo/circuito.svg` e `/fontes/inter-400`, `-500`, `-600` e `-700.woff2` e `inter-display-600` e `-700.woff2` saem por uma lista fechada de nomes, sem passar pelo painel. O `estilo.css` vai comprimido para quem aceita gzip, a partir da cópia feita na construção da imagem; página do painel nunca é comprimida. Em HTTP/2, o download de arquivo grande usa mais processador por byte: 300 MiB levaram 0,69 s, contra 0,45 s em HTTP/1.1, medidos com o nginx no limite de meio processador, os dois acima do que uma rede de 1 Gbit/s entrega. O painel escuta no soquete `/nginx/painel.sock` (`0660`, grupo `10001`) e só aceita pedido com exatamente um `X-Real-IP` válido; sem ele, responde `400`. Detalhe em [Segurança](seguranca.md#painel).
 - **Hash da senha:** `scrypt` com `N=2^15`, `r=8`, `p=1` e sal de 16 bytes, no formato `scrypt$15$8$1$<sal>$<resumo>`. Cada administrador tem o seu, em `/painel/administradores`; o arquivo é lido a cada entrada e a comparação é em tempo constante. Usuário que não existe passa pela mesma conta e recebe a mesma resposta. O segredo `/run/secrets/painel_admin_inicial_senha_hash` só é usado na subida em que ainda não existe nenhum administrador.
 - **Sessão:** o token do cookie tem 256 bits aleatórios e o servidor guarda só o resumo SHA-256 dele, em memória, com o nome do administrador ou do usuário do FTP que entrou. Reiniciar o painel encerra todas as sessões e zera a contagem de erros de entrada.
 - **Tela de entrada:** o formulário leva um token assinado (HMAC) com validade curta, para a entrada também não aceitar pedido forjado por outro site.
@@ -1524,13 +1543,15 @@ O código fica em [`painel/`](../../painel/), um assunto por arquivo, e vai inte
 | [`auditoria.py`](../../painel/auditoria.py) | Gravação e leitura do `auditoria.log` |
 | [`estado.py`](../../painel/estado.py) | Leitura do estado da stack (usuários, uso das pastas, FTP no ar, certificados, quem entra sem TLS) e a chamada do `allsafe-ftp-user` |
 | [`confirmacao.py`](../../painel/confirmacao.py) | Confirmação pela senha atual de quem está na sessão, pedida nas alterações de administrador, na troca de nome de arquivo ou pasta e em tudo o que apaga arquivo ou pasta |
-| [`pagina.py`](../../painel/pagina.py) | Moldura das telas, com o menu, o símbolo e a autoria no rodapé, e os textos que mais de uma aba usa |
+| [`pagina.py`](../../painel/pagina.py) | Moldura das telas, com a barra lateral, a barra de cima, o fundo e a autoria no rodapé, e os textos que mais de uma aba usa |
 | [`idioma.py`](../../painel/idioma.py) | Idioma das telas: o texto de cada pedido em português, em inglês ou em espanhol, o formato da data e dos números, o cookie da tela de entrada e a escolha gravada de cada conta |
 | [`idioma_en.py`](../../painel/idioma_en.py) | Catálogo do inglês: cada texto das telas em português e a tradução dele, e as mensagens de erro do `allsafe-ftp-user` que o painel mostra |
 | [`idioma_es.py`](../../painel/idioma_es.py) | Catálogo do espanhol: as mesmas chaves do catálogo do inglês, cada uma com a tradução dela, e as mesmas mensagens de erro do `allsafe-ftp-user` |
 | [`icones.py`](../../painel/icones.py) | Os ícones do painel, desenhados em linha: saem dentro do HTML de cada tela, sem arquivo de imagem |
-| [`graficos.py`](../../painel/graficos.py) | Os gráficos (colunas por dia, faixa dividida, barras e linha do tempo), em SVG montado no servidor, sem script e sem estilo dentro do HTML; os números ficam também em texto |
-| [`cena.py`](../../painel/cena.py) | A cena em três dimensões da tela de entrada e a miniatura dela na faixa que abre cada aba, só com HTML e CSS |
+| [`graficos.py`](../../painel/graficos.py) | Os gráficos (colunas por dia, faixa dividida, barras e linha do tempo), em SVG montado no servidor, sem estilo dentro do HTML; os números ficam também em texto |
+| [`mapa.py`](../../painel/mapa.py) | O mapa da Visão geral: o escudo no centro e até 10 equipamentos ligados por traços que dizem o frescor do último arquivo, em SVG montado no servidor, com a lista equivalente para tela estreita |
+| [`alertas.py`](../../painel/alertas.py) | O que pede ação do administrador, lido do estado real (FTP, TLS, disco, certificado e o último arquivo de cada pasta): o sino da barra de cima e a faixa da Visão geral |
+| [`tema.py`](../../painel/tema.py) | O tema das telas (claro, escuro ou do sistema) e o cookie `__Host-tema` |
 | [`atendimento.py`](../../painel/atendimento.py) | Soquete Unix, cabeçalhos de segurança, conferências de todo pedido (endereço do cliente, rede, `Host`, origem, sessão e CSRF), roteamento por papel (administrador ou usuário do FTP) e a entrega de arquivo em blocos |
 | [`rotas.py`](../../painel/rotas.py) | Tabelas de método e caminho para a função que responde: uma para o administrador e uma para cada perfil de usuário do FTP |
 | [`entrada.py`](../../painel/entrada.py) | Tela de entrada, entrada com usuário e senha, do administrador e do usuário do FTP, e saída |

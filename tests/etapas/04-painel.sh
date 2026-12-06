@@ -28,8 +28,23 @@ marca="$(sha256sum web/estilo.css | cut -c1-12)"; na_pagina="$(c "$B/entrar" | g
 r_marca="$(c -o "$W/estatico.marca" -w '%{http_code}' "$B/estilo.css?v=$marca")"
 no_painel="$(docker exec "$PAINEL" find /opt /usr/share -name 'estilo.css' 2>/dev/null | wc -l)"
 r_post="$(c -o /dev/null -w '%{http_code}' -X POST "$B/estilo.css")"; r_fora="$(c -o /dev/null -w '%{http_code}' "$B/estilo.css/../nginx.conf")"
-[[ "$r" == 200 && -z "$faltam" && "$no_painel" == 0 && "$na_pagina" -ge 1 && "$r_marca" == 200 && "$r_post" != 200 && "$r_fora" != 200 ]] && cmp -s web/estilo.css "$W/estatico.corpo" && cmp -s web/estilo.css "$W/estatico.marca"
-caso $? testes 20 "Arquivos estáticos pelo nginx" "GET /estilo.css sem sessão: $r, $(grep -i '^content-type:' "$W/estatico.cab" | tr -d '\r') · igual a web/estilo.css: $(cmp -s web/estilo.css "$W/estatico.corpo" && echo sim || echo NÃO) · cabeçalhos faltando:${faltam:- nenhum} · tela de entrada aponta para ele com a marca do conteúdo (?v=$marca): $na_pagina · pedido com a marca: $r_marca · cópias dentro do container do painel: $no_painel · POST: $r_post · caminho com ../: $r_fora"
+# Os outros estáticos do vidro (o script opcional, o fundo e as fontes): o mesmo nginx, só os nomes da lista fechada.
+outros=""; ok_outros=0
+for par in 'vidro.js text/javascript' 'fundo/claro.jpg image/jpeg' 'fundo/escuro.jpg image/jpeg' 'fundo/circuito.svg image/svg+xml' \
+           'fontes/inter-400.woff2 font/woff2' 'fontes/inter-display-700.woff2 font/woff2'; do
+  read -r arquivo tipo_certo <<< "$par"
+  r_o="$(c -D "$W/outro.cab" -o "$W/outro.corpo" -w '%{http_code}' "$B/$arquivo")"
+  tipo_o="$(grep -i '^content-type:' "$W/outro.cab" | tr -d '\r' | cut -d ' ' -f 2- | cut -d ';' -f 1)"
+  { [[ "$r_o" == 200 && "$tipo_o" == "$tipo_certo" ]] && cmp -s "web/$arquivo" "$W/outro.corpo" \
+    && grep -q -i '^x-content-type-options: nosniff' "$W/outro.cab"; } || ok_outros=1
+  outros+="$arquivo: $r_o $tipo_o; "
+done
+script="$(sha256sum web/vidro.js | cut -c1-12)"; [[ "$(c "$B/entrar" | grep -c "src=\"/vidro.js?v=$script\"")" -ge 1 ]] || ok_outros=1
+for fora in fontes/OFL.txt fontes/inter-300.woff2 fundo/outro.jpg fundo/claro.jpg/ 'fontes/../../../etc/passwd' VIDRO.JS; do
+  r_o="$(c --path-as-is -o /dev/null -w '%{http_code}' "$B/$fora")"; [[ "$r_o" != 200 ]] || ok_outros=1; outros+="$fora: $r_o; "
+done
+[[ "$r" == 200 && -z "$faltam" && "$no_painel" == 0 && "$na_pagina" -ge 1 && "$r_marca" == 200 && "$r_post" != 200 && "$r_fora" != 200 && "$ok_outros" == 0 ]] && cmp -s web/estilo.css "$W/estatico.corpo" && cmp -s web/estilo.css "$W/estatico.marca"
+caso $? testes 20 "Arquivos estáticos pelo nginx" "GET /estilo.css sem sessão: $r, $(grep -i '^content-type:' "$W/estatico.cab" | tr -d '\r') · igual a web/estilo.css: $(cmp -s web/estilo.css "$W/estatico.corpo" && echo sim || echo NÃO) · cabeçalhos faltando:${faltam:- nenhum} · tela de entrada aponta para ele com a marca do conteúdo (?v=$marca): $na_pagina · pedido com a marca: $r_marca · cópias dentro do container do painel: $no_painel · POST: $r_post · caminho com ../: $r_fora · script, fundo e fontes: $outros"
 
 http="$(curl -s --max-time 6 -o "$W/puro" -w '%{http_code}' "http://$IP:$PAINEL_PORTA/entrar")"; form_http="$(grep -c 'name="senha"' "$W/puro" 2>/dev/null)"
 https="$(c -o "$W/corpo" -w '%{http_code}' "$B/entrar")"; form_https="$(grep -c 'name="senha"' "$W/corpo")"
@@ -53,8 +68,8 @@ caso $? testes 12 "Entrada" "POST /entrar com o usuário '$ADMIN' (PAINEL_ADMIN_
 ok=0; for atributo in '__Host-sessao=' 'Path=/' 'Secure' 'HttpOnly' 'SameSite=Strict'; do [[ "$biscoito" == *"$atributo"* ]] || ok=1; done
 caso $ok seguranca 28 "Atributos do cookie" "$(sed -E 's/(__Host-sessao=)[^;]+/\1<REDACTED>/' <<< "$biscoito")"
 
-no_ar="$(grep -c 'No ar' "$W/corpo")"; contagem="$(sed -n 's/.*Usuários<\/h2><p class="numero">\([0-9]*\)<.*/\1/p' "$W/corpo" | head -1)"
-certificado="$(sed -n 's/.*Certificado do FTP<\/h2><p class="numero menor"><svg[^>]*><use[^>]*><\/svg>\([^<]*\)<.*/\1/p' "$W/corpo" | head -1)"
+no_ar="$(grep -c 'No ar' "$W/corpo")"; contagem="$(sed -n 's/.*<section class="modulo mapa"[^>]*data-usuarios="\([0-9]*\)".*/\1/p' "$W/corpo" | head -1)"
+certificado="$(sed -n 's/.*<text class="c-dt"[^>]*>\([^<]*\)<.*/\1/p' "$W/corpo" | head -1)"
 reais="$(usuarios_ftp | wc -w)"
 [[ "$no_ar" -ge 1 && -n "$contagem" && "$contagem" == "$reais" && -n "$certificado" ]]
 caso $? testes 13 "Visão geral" "servidor FTP: $([[ "$no_ar" -ge 1 ]] && echo 'No ar' || echo 'FORA DO AR') · usuários na aba: ${contagem:-?}, no PureDB: $reais · certificado do FTP: ${certificado:-ausente}"

@@ -35,6 +35,15 @@ EN = {
         'This administrator no longer exists.',
     'Senha trocada':
         'Password changed',
+    'Tema claro': 'Light theme',
+    'Tema escuro': 'Dark theme',
+    'Tema do sistema': 'System theme',
+    'Tema das telas': 'Screen theme',
+    'Tema não aceito.': 'Theme not accepted.',
+    'Mais ações':
+        'More actions',
+    'Mais ações de {nome}':
+        'More actions for {nome}',
     'Trocar nome':
         'Change name',
     'Remover administrador':
@@ -1074,10 +1083,6 @@ EN = {
         'reading',
     'topo em {velocidade}':
         'top at {velocidade}',
-    'Processador do servidor':
-        'Server CPU',
-    'Memória do servidor':
-        'Server memory',
     'sem leitura':
         'no reading',
     'Processador dos containers':
@@ -1086,8 +1091,6 @@ EN = {
         'Container memory',
     'Servidor e containers':
         'Server and containers',
-    'ver o servidor':
-        'see the server',
     'núcleos':
         'cores',
     'núcleo':
@@ -1371,8 +1374,6 @@ EN = {
         'Edit',
     'Remover':
         'Remove',
-    'Nenhum usuário ainda.':
-        'No users yet.',
     'Dispensado do TLS pelo administrador, em Editar ou ao criar: a senha e os arquivos desse usuário '
     'trafegam em texto puro.':
         'Exempted from TLS by the administrator, under Edit or on creation: the password and the files '
@@ -1688,16 +1689,10 @@ EN = {
     'não entra.':
         'It counts what is in the folders now, by the date of each file: what was deleted or replaced '
         'is not included.',
-    'Último envio por usuário':
-        'Last upload per user',
     'ver os usuários':
         'see the users',
-    'Espaço por pasta':
-        'Space per folder',
     'ver as pastas':
         'see the folders',
-    'não lido':
-        'not read',
     'não foi possível ler o certificado':
         'could not read the certificate',
     'vencido há {dias} dias':
@@ -1708,40 +1703,20 @@ EN = {
         'Overview',
     'arquivos':
         'files',
-    'Nenhum usuário cadastrado. O primeiro é criado em <a href="/usuarios">Usuários</a>.':
-        'No user registered. The first one is created under <a href="/usuarios">Users</a>.',
-    'Nenhum usuário está há mais de 7 dias sem enviar.':
-        'No user has gone more than 7 days without uploading.',
     'Nenhuma pasta de usuário ainda.':
         'No user folder yet.',
     'Sem enviar há mais de 7 dias':
         'No upload for more than 7 days',
-    'As {maiores} maiores de {todas} pastas.':
-        'The {maiores} largest of {todas} folders.',
-    'Situação do servidor':
-        'Server status',
-    'conferir a segurança':
-        'check the security',
-    'contas cadastradas no FTP':
-        'accounts registered on FTP',
     'Espaço usado':
         'Space used',
-    'arquivo mais novo nas pastas':
-        'newest file in the folders',
     'ver os arquivos':
         'see the files',
-    'conferir a impressão digital':
-        'check the fingerprint',
     'Atividade recente':
         'Recent activity',
-    'ver o log inteiro':
-        'see the whole log',
     'Dados para configurar o equipamento':
         'Details to set up the device',
     'um usuário por equipamento ou por grupo, criado em <a href="/usuarios">Usuários</a>':
         'one user per device or per group, created under <a href="/usuarios">Users</a>',
-    'e mais {resto}, na aba Usuários.':
-        'and {resto} more, on the Users tab.',
     'nas últimas 24 horas':
         'in the last 24 hours',
     'entre 1 e 7 dias':
@@ -1792,26 +1767,6 @@ EN = {
         'security contact not configured',
     'Página não encontrada':
         'Page not found',
-    'OLT / rádio':
-        'OLT / radio',
-    'roteador / switch':
-        'router / switch',
-    'empresa / pessoa':
-        'company / person',
-    'câmera':
-        'camera',
-    '/olt /radio':
-        '/olt /radio',
-    '/roteador /switch':
-        '/router /switch',
-    '/empresa /pessoal':
-        '/company /personal',
-    '/cameras':
-        '/cameras',
-    'Pausar movimento':
-        'Pause motion',
-    'Retomar movimento':
-        'Resume motion',
     'a opção está desligada (<code>FTP_TLS_EXCECOES=nao</code>)':
         'the option is off (<code>FTP_TLS_EXCECOES=nao</code>)',
     'ela só vale com <code>FTP_TLS_MODE=2</code>, e o FTP está em outro modo':
@@ -3278,6 +3233,146 @@ EN = {
         'latest {guardados} of each destination, and the numbers count since the destination was turned on. A '
         'file sent one at a time, with the destination buttons of the Files tab, does not go into them. This '
         'screen only reads: nothing is sent, repeated or deleted by it.',
+    'Administradores':
+        'Administrators',
+    'Alertas':
+        'Alerts',
+    'Alertas, nenhum':
+        'Alerts, none',
+    'Alertas, {n} pede atenção':
+        'Alerts, {n} needs attention',
+    'Alertas, {n} pedem atenção':
+        'Alerts, {n} need attention',
+    'Buscar nesta tela':
+        'Search this screen',
+    'Certificado em ordem':
+        'Certificate in order',
+    'Certificado não lido':
+        'Certificate not read',
+    'Certificado perto de vencer':
+        'Certificate about to expire',
+    'Certificado válido até':
+        'Certificate valid until',
+    'Certificado válido até <strong>{data}</strong>, faltam {dias} dias.':
+        'Certificate valid until <strong>{data}</strong>, {dias} days left.',
+    'Certificado vencido':
+        'Certificate expired',
+    'Certificado vencido em':
+        'Certificate expired on',
+    'Certificado vencido em <strong>{data}</strong>, há {dias} dias.':
+        'Certificate expired on <strong>{data}</strong>, {dias} days ago.',
+    'Criar o primeiro usuário':
+        'Create the first user',
+    'Crie o primeiro: cada equipamento envia com o próprio usuário e a própria pasta.':
+        'Create the first one: each device uploads with its own user and its own folder.',
+    'Crie o primeiro usuário do FTP: cada equipamento envia com o próprio usuário e a própria pasta.':
+        'Create the first FTP user: each device uploads with its own user and its own folder.',
+    'Disco a {parte}%':
+        'Disk at {parte}%',
+    'e mais {n}':
+        'and {n} more',
+    'e mais {n} equipamento fora do mapa':
+        'and {n} more device off the map',
+    'e mais {n} equipamentos fora do mapa':
+        'and {n} more devices off the map',
+    'Enviaram nos últimos 7 dias':
+        'Uploaded in the last 7 days',
+    'Equipamento e atividade':
+        'Device and activity',
+    'faltam {dias} dias':
+        '{dias} days left',
+    'FTP fora do ar':
+        'FTP down',
+    'FTP no ar':
+        'FTP up',
+    'FTP sem TLS':
+        'FTP without TLS',
+    'Legenda do mapa':
+        'Map legend',
+    '{livre} livres de {total}':
+        '{livre} free of {total}',
+    'Mais':
+        'More',
+    'Mais telas':
+        'More screens',
+    'Mapa do servidor e dos equipamentos':
+        'Map of the server and the devices',
+    'Nada encontrado':
+        'Nothing found',
+    'Nada na lista combina com a busca.':
+        'Nothing in the list matches the search.',
+    '{n} administrador':
+        '{n} administrator',
+    '{n} administradores':
+        '{n} administrators',
+    '{n} conta do FTP':
+        '{n} FTP account',
+    '{n} contas do FTP':
+        '{n} FTP accounts',
+    'Nenhum alerta agora.':
+        'No alerts right now.',
+    'Nenhum equipamento ainda.':
+        'No devices yet.',
+    'Nenhum item desta pasta combina com a busca.':
+        'No item in this folder matches the search.',
+    'Nenhum registro combina com a busca.':
+        'No log entry matches the search.',
+    'Nenhum usuário ainda':
+        'No users yet',
+    'Nenhum usuário encontrado':
+        'No users found',
+    '{n} item':
+        '{n} item',
+    '{n} itens':
+        '{n} items',
+    '{nomes} entram em texto puro':
+        '{nomes} connect in plain text',
+    '{n} sem TLS':
+        '{n} without TLS',
+    'nunca enviou':
+        'never uploaded',
+    '{n} usuário sem enviar há mais de 7 dias':
+        '{n} user without uploading for over 7 days',
+    '{n} usuários sem enviar há mais de 7 dias':
+        '{n} users without uploading for over 7 days',
+    '{n} usuário sem TLS':
+        '{n} user without TLS',
+    '{n} usuários sem TLS':
+        '{n} users without TLS',
+    'O painel não consegue falar com o FTP.':
+        'The panel cannot reach the FTP.',
+    'O que pede ação':
+        'What needs action',
+    'Pasta de dados':
+        'Data folder',
+    'Quem entra sem TLS manda senha e arquivos em texto puro.':
+        'Anyone connecting without TLS sends the password and files in plain text.',
+    'Recolher a barra lateral':
+        'Collapse the sidebar',
+    'Recolher ou expandir a barra lateral':
+        'Collapse or expand the sidebar',
+    'Senhas e arquivos trafegam em texto puro.':
+        'Passwords and files travel in plain text.',
+    'Servidor e equipamentos':
+        'Server and devices',
+    'Servidor FTP fora do ar':
+        'FTP server down',
+    'TLS do FTP opcional':
+        'FTP TLS optional',
+    'Válido até {data}, faltam {dias} dias':
+        'Valid until {data}, {dias} days left',
+    'Ver':
+        'View',
+    'Ver o log':
+        'View the log',
+    'Ver o servidor':
+        'View the server',
+    'Ver os usuários':
+        'View the users',
+    'Ver todos em Usuários':
+        'View all in Users',
+    'Visão':
+        'Overview',
 }
 
 # Mensagem de erro do allsafe-ftp-user (ftp/usuario.sh), que fala português sem acento: a expressão que a

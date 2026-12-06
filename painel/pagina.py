@@ -6,9 +6,10 @@ import time
 
 import idioma
 import pastas
-from cena import miniatura
+import alertas
+import tema
 from config import CFG, SESSAO_ABSOLUTA
-from estado import dias_restantes, sem_tls
+from estado import dias_restantes, ftp_no_ar, sem_tls
 from icones import bandeira, desenhos, icone
 from idioma import N, t, tn
 
@@ -18,7 +19,9 @@ ABAS = (('/', 'painel', N('Visão geral')), ('/usuarios', 'usuarios', N('Usuári
 ABAS_USUARIO = (('/meus-arquivos', 'pasta', N('Meus arquivos')),)
 ABAS_SOENVIO = (('/meus-arquivos', 'envio', N('Envio de arquivos')),)   # perfil só envio: sem lista de arquivos
 # Menu lateral do administrador: o dia a dia em cima, o que cuida do próprio painel embaixo.
-GRUPOS = ((N('Operação'), ABAS[:4]), (N('Sistema'), ABAS[4:]))
+# Destinos fica em Sistema, logo depois de Servidor: assim a ordem do HTML (as abas da barra do celular primeiro, o
+# resto no "Mais") é a mesma do menu largo, e o Tab segue a ordem que se vê.
+GRUPOS = ((N('Operação'), ABAS[:3]), (N('Sistema'), (ABAS[4], ABAS[3], *ABAS[5:])))
 # Título da aba, em português ➜ ícone dela no menu: é o mesmo que abre a faixa de cabeçalho da tela.
 DESENHO_DA_ABA = {rotulo: desenho for _, desenho, rotulo in ABAS + ABAS_USUARIO + ABAS_SOENVIO}
 DESENHO_DA_ABA['Pasta liberada'] = 'pasta'   # cada pasta que o administrador liberou ao usuário do FTP (/pastas/<identificador>)
@@ -135,17 +138,31 @@ def aviso_rede():
 
 
 def cabeca(titulo, resumo, acao='', quieta=False):
-    """Começo de toda aba do menu, em faixa com as cores da tela de entrada: o ícone da aba, o título, uma linha que
-    diz o que a tela mostra, a cena da entrada em miniatura e, à direita, a ação principal da tela. `titulo` é o nome
-    da aba em português, como está em ABAS: sai aqui no idioma do pedido."""
-    return (f'<div class="cabeca"><span class="selo-aba">{icone(DESENHO_DA_ABA.get(titulo, "painel"))}</span>'
-            f'<div><h1 class="titulo-aba">{t(titulo)}</h1><p class="suave">{resumo}</p></div>{miniatura(quieta)}{acao}</div>')
+    """Começo de toda aba do menu: o título, uma linha que diz o que a tela mostra e, à direita, a ação principal da
+    tela. `titulo` é o nome da aba em português, como está em ABAS: sai aqui no idioma do pedido. `quieta` é a tela
+    que se recarrega sozinha (Servidor com Atualizar sozinha): nela a transição entre páginas não pisca."""
+    return (f'<div class="titulo{" quieta" if quieta else ""}"><div><h1 class="titulo-aba">{t(titulo)}</h1>'
+            f'<p class="sub">{resumo}</p></div>{acao}</div>')
 
 
 def vazio(colunas, desenho, titulo, texto):
     """Linha de uma tabela sem nada para mostrar: o que falta e quando passa a aparecer."""
     return (f'<tr class="vazio"><td colspan="{colunas}"><div>{icone(desenho)}<strong>{titulo}</strong>'
             f'<span class="suave">{texto}</span></div></td></tr>')
+
+
+def menu_acoes(chave, nome, principal, outras):
+    """Ações de uma linha de tabela: a principal à vista e as demais num menu que abre por cima da tela.
+
+    O menu é um `popover` do próprio navegador: abre e fecha sem script (a CSP do painel não aceita script), fecha
+    com Esc e com clique fora, e fica na camada de cima, sem ser cortado pela rolagem da tabela. Navegador sem
+    `popover` mostra as ações em lista, logo abaixo do botão. `chave` deixa o identificador único na página."""
+    if not outras:
+        return principal
+    alvo = f'acoes-{chave}'
+    return (f'{principal} <button type="button" class="botao mais" popovertarget="{alvo}" '
+            f'aria-label="{t("Mais ações de {nome}", nome=e(nome))}" title="{t("Mais ações")}">{icone("reticencias")}</button>'
+            f'<div class="menu-acoes" id="{alvo}" popover>{outras}</div>')
 
 
 def como(titulo, miolo):
@@ -165,49 +182,169 @@ def troca_de_idioma(campo, valor):
             f'<div role="group" aria-label="{t("Idioma das telas")}">{botoes}</div></form>')
 
 
+# Tema ➜ (desenho do botão, nome). A ordem é a dos botões.
+TEMAS = (('claro', 'sol', N('Tema claro')), ('escuro', 'lua', N('Tema escuro')), ('auto', 'sistema', N('Tema do sistema')))
+# Abas que ficam na barra do celular; as outras entram no "Mais". Em tela larga todas ficam no menu lateral.
+PRINCIPAIS = ('/', '/usuarios', '/arquivos', '/servidor')
+CURTO = {'/': N('Visão')}   # o nome curto da aba na barra do celular, quando o inteiro não cabe
+
+
+def troca_de_tema(campo, valor):
+    """Os botões de tema (sol, lua e o do sistema): um formulário pequeno, como o do idioma, que volta para a tela
+    de onde saiu. Sem script, é ele que troca; com o vidro.js o tema muda na hora do clique e o mesmo POST segue."""
+    botoes = ''.join(f'<button type="submit" name="tema" value="{codigo}" title="{t(nome)}" '
+                     f'aria-pressed="{"true" if codigo == tema.atual() else "false"}">{icone(desenho)}'
+                     f'<span class="so-leitor">{t(nome)}</span></button>'
+                     for codigo, desenho, nome in TEMAS)
+    return (f'<form class="tema" method="post" action="/tema"><input type="hidden" name="{campo}" value="{e(valor)}">'
+            f'<div role="group" aria-label="{t("Tema das telas")}">{botoes}</div></form>')
+
+
+def preferencias(campo, valor):
+    """Idioma e tema, lado a lado: na tela de entrada. Dentro do painel cada um abre num menu da barra de cima."""
+    return f'<div class="preferencias">{troca_de_idioma(campo, valor)}{troca_de_tema(campo, valor)}</div>'
+
+
+def item_do_menu(caminho, desenho, rotulo, ativa, ordem, principal, sinal='', titulo='', rotulo_html='', curto=''):
+    """Uma aba do menu lateral: o ícone, o nome e, quando o menu encolhe, a dica ao lado. `ordem` é o lugar dela no
+    menu largo (o HTML põe as da barra do celular primeiro) e `principal`, se ela fica na barra do celular."""
+    dica = rotulo
+    nome = rotulo_html or e(rotulo)
+    corto = f'<span class="curto" aria-hidden="true">{e(curto)}</span>' if curto else ''
+    return (f'<a href="{caminho}"{f" title={chr(34)}{e(titulo)}{chr(34)}" if titulo else ""} '
+            f'class="nav-item o{ordem}{" t" if principal else ""}"' + (' aria-current="page"' if caminho == ativa else '')
+            + f'>{icone(desenho)}<span class="rotulo"><span class="cheio">{nome}</span>{corto}</span>{sinal}'
+            f'<span class="dica" aria-hidden="true">{e(dica)}</span></a>')
+
+
 def menu_lateral(sessao, ativa):
-    """Menu, o idioma, quem está na sessão e a saída. Em tela larga fica na lateral; na estreita, vira a faixa de cima."""
+    """O menu lateral: a marca, as abas em grupos e o botão que recolhe. Em tela estreita é uma tab bar flutuante
+    com as abas principais e o "Mais". Na lista do HTML vêm primeiro as da barra, depois as outras dentro do menu
+    "Mais"; a classe `oN` devolve a ordem do menu largo."""
     admin = not sessao['usuario']
     grupos = GRUPOS if admin else (('', ABAS_SOENVIO if sessao['perfil'] == 'soenvio' else ABAS_USUARIO),)
-    links = ''
+    entradas = []     # (ordem, é grupo, html, principal)
+    ordem = 0
     for grupo, abas in grupos:
-        links += f'<span class="grupo">{t(grupo)}</span>' if grupo else ''
+        if grupo:
+            entradas.append((ordem, True, f'<span class="nav-grupo o{ordem}">{t(grupo)}</span>', True))
+            ordem += 1
         for caminho, desenho, rotulo in abas:
             if caminho == '/destinos' and not CFG.get('destinos'):
                 continue   # PAINEL_DESTINOS=nao: a aba não existe
             # Instalação publicada: o administrador vê a marca na aba que explica, em qualquer tela em que estiver.
-            # É um desenho, e não uma etiqueta escrita: cabe no menu estreito e na faixa de cima sem cortar.
+            # É um desenho, e não uma etiqueta escrita: cabe no menu estreito sem cortar.
             sinal = (f'<span class="sinal" title="{t("Esta instalação está publicada fora da rede privada: veja como nesta aba")}">'
                      f'{icone("alerta")}<span class="so-leitor"> {t("(instalação publicada)")}</span></span>'
                      ) if caminho == '/seguranca' and publicado() else ''
-            links += (f'<a href="{caminho}"' + (' class="ativa" aria-current="page"' if caminho == ativa else '')
-                      + f'>{icone(desenho)}{t(rotulo)}{sinal}</a>')
+            principal = caminho in PRINCIPAIS if admin else True
+            entradas.append((ordem, False, item_do_menu(caminho, desenho, t(rotulo), ativa, ordem, principal, sinal,
+                                                        curto=t(CURTO[caminho]) if caminho in CURTO else ''), principal))
+            ordem += 1
     # As pastas que o administrador liberou ao usuário do FTP, lidas da lista a cada tela: a retirada some daqui na hora.
     liberadas = {} if admin else pastas.do_usuario(sessao['usuario'])
-    links += f'<span class="grupo">{t("Pastas liberadas")}</span>' if liberadas else ''
+    if liberadas:
+        entradas.append((ordem, True, f'<span class="nav-grupo o{ordem}">{t("Pastas liberadas")}</span>', False))
+        ordem += 1
     for pasta in sorted(liberadas):
         caminho = '/pastas/' + pastas.identificador(pasta)
-        links += (f'<a href="{caminho}" title="{e(pasta)}"' + (' class="ativa" aria-current="page"' if caminho == ativa else '')
-                  + f'>{icone("pasta")}<span class="nome-pasta">{e(pasta.rsplit("/", 1)[-1])}</span></a>')
+        folha = pasta.rsplit('/', 1)[-1]
+        entradas.append((ordem, False, item_do_menu(caminho, 'pasta', folha, ativa, ordem, False, titulo=pasta,
+                                                    rotulo_html=f'<span class="nome-pasta">{e(folha)}</span>'), False))
+        ordem += 1
+    # Na lista do HTML vêm primeiro as da barra do celular (com o grupo "Sistema" entre Arquivos e Servidor, como no
+    # menu largo) e, por último, o "Mais" com o resto.
+    na_barra = [html for _, grupo, html, principal in entradas if principal]
+    no_mais = [html for _, grupo, html, principal in entradas if not principal and not grupo]
+    marcas = [html for _, grupo, html, principal in entradas if not principal and grupo]
+    mais = (f'<div class="nav-extra" id="m-mais" popover aria-label="{t("Mais telas")}">{"".join(no_mais)}</div>'
+            f'<button class="nav-item nav-mais" id="t-mais" type="button" popovertarget="m-mais" aria-label="{t("Mais telas")}">'
+            f'{icone("reticencias")}<span class="rotulo"><span class="curto">{t("Mais")}</span></span></button>') if no_mais else ''
+    return (f'<nav class="nav vidro" aria-label="{t("Abas do painel")}"><div class="nav-topo"><span class="marca-lado">'
+            f'<img src="/marca/simbolo-64.png" alt="" width="36" height="36"><span class="rotulo"><span class="marca-nome">ALL SAFE<b>FTP</b></span></span></span></div>'
+            f'<div class="nav-lista">{"".join(na_barra)}{"".join(marcas)}{mais}</div>'
+            f'<div class="nav-rodape"><label class="recolher" for="recolher" title="{t("Recolher ou expandir a barra lateral")}">'
+            f'{icone("recolher")}<span class="so-leitor">{t("Recolher ou expandir a barra lateral")}</span></label></div></nav>')
+
+
+def alertas_do_sino():
+    """O sino da barra de cima e o menu dele: só o que o painel leu agora. (botão, menu)"""
+    itens = alertas.pedem_acao()
+    pedem = sum(1 for item in itens if item['tom'] != 'bom')
+    rotulo = tn(pedem, 'Alertas, {n} pede atenção', 'Alertas, {n} pedem atenção') if pedem else t('Alertas, nenhum')
+    corpo = ''
+    sinal = False
+    for item in itens:
+        if item['tom'] == 'bom' and not sinal and pedem:
+            corpo += '<div class="menu-sep"></div>'
+        sinal = sinal or item['tom'] == 'bom'
+        corpo += (f'<a class="alerta-i" href="{item["link"]}">{icone(item["desenho"], classe="b" if item["tom"] == "bom" else "a")}'
+                  f'<div><b>{e(item["titulo"])}</b><span class="d">{e(item["detalhe"])}</span></div></a>')
+    if not itens:
+        corpo = f'<p class="menu-t">{t("Nenhum alerta agora.")}</p>'
+    botao = (f'<button class="btn-c" id="b-sino" type="button" popovertarget="m-sino" aria-label="{rotulo}">{icone("sino")}'
+             + (f'<span class="sino-n" aria-hidden="true">{pedem}</span>' if pedem else '') + '</button>')
+    menu = f'<div class="menu largo vidro" id="m-sino" popover aria-label="{t("Alertas")}"><p class="menu-t">{t("Alertas")}</p>{corpo}</div>'
+    return botao, menu
+
+
+def barra_de_cima(sessao, busca, pasta=''):
+    """A barra de vidro no alto da tela: a busca (que filtra o que a tela lista), o estado do FTP, o sino, o tema, o
+    idioma e o perfil com a saída. `busca` é o texto buscado, ou None na tela que não lista nada; `pasta`, a pasta
+    aberta, para a busca continuar nela."""
+    admin = not sessao['usuario']
+    campo = ''
+    if busca is not None:
+        campo = ('<div class="busca-pop" id="m-busca" popover><form class="busca capsula vidro" role="search" '
+                 f'action="" method="get">{icone("lupa")}'
+                 + (f'<input type="hidden" name="pasta" value="{e(pasta)}">' if pasta else '')
+                 + f'<input type="search" name="q" value="{e(busca)}" '
+                 f'placeholder="{t("Buscar nesta tela")}" aria-label="{t("Buscar nesta tela")}" autocomplete="off" '
+                 'spellcheck="false" maxlength="64"></form></div>')
+    estado = sino = menu_sino = ''
+    if admin:
+        no_ar = ftp_no_ar()
+        estado = (f'<a class="estado capsula vidro" href="/servidor" title="{t("Ver o servidor")}">'
+                  f'<span class="ponto{"" if no_ar else " ruim"}" aria-hidden="true"></span>'
+                  f'{t("FTP no ar") if no_ar else t("FTP fora do ar")}</a>')
+        sino, menu_sino = alertas_do_sino()
+    desenho_tema = {'claro': 'sol', 'escuro': 'lua'}.get(tema.atual(), 'sistema')
     nome, papel = (sessao['admin'], t('Administrador')) if admin else (sessao['usuario'], t('Usuário do FTP'))
-    return (f'<nav aria-label="{t("Abas do painel")}">{links}</nav>{troca_de_idioma("csrf", sessao["csrf"])}'
-            '<form class="sair" method="post" action="/sair">'
-            f'<input type="hidden" name="csrf" value="{e(sessao["csrf"])}">'
-            f'<span class="avatar">{icone("escudo" if admin else "usuario")}</span><span class="quem">{e(nome)}<span>{papel}</span>'
-            f'</span><button type="submit">{icone("sair")}{t("Sair")}</button></form>')
+    idiomas = idioma.NOMES[idioma.atual()][1]
+    administradores = (f'<a class="menu-i" href="/administradores">{icone("usuarios")}{t("Administradores")}</a>'
+                       '<div class="menu-sep"></div>') if admin else ''
+    botoes = (f'<div class="capsula vidro">{sino}<button class="btn-c" id="b-tema" type="button" popovertarget="m-tema" '
+              f'aria-label="{t("Tema das telas")}">{icone(desenho_tema)}</button>'
+              f'<button class="btn-c" id="b-idioma" type="button" popovertarget="m-idioma" '
+              f'aria-label="{t("Idioma das telas")}: {idiomas}">{icone("globo")}</button>'
+              f'<button class="btn-c avatar" id="b-perfil" type="button" popovertarget="m-perfil" '
+              f'aria-label="{e(nome)}, {papel}">{e(nome[:1].upper())}</button></div>')
+    menus = (menu_sino
+             + f'<div class="menu vidro" id="m-tema" popover aria-label="{t("Tema das telas")}">{troca_de_tema("csrf", sessao["csrf"])}</div>'
+             + f'<div class="menu vidro" id="m-idioma" popover aria-label="{t("Idioma das telas")}">{troca_de_idioma("csrf", sessao["csrf"])}</div>'
+             + f'<div class="menu vidro" id="m-perfil" popover aria-label="{e(nome)}"><p class="menu-quem"><span class="quem">{e(nome)}<span>{papel}</span></span></p>'
+               f'{administradores}<form class="sair" method="post" action="/sair">'
+               f'<input type="hidden" name="csrf" value="{e(sessao["csrf"])}">'
+               f'<button class="menu-i" type="submit">{icone("sair")}{t("Sair")}</button></form></div>')
+    abrir = (f'<button class="busca-abrir vidro" id="b-busca" type="button" popovertarget="m-busca" '
+             f'aria-label="{t("Buscar nesta tela")}">{icone("lupa")}</button>') if busca is not None else ''
+    return (f'<div class="borda" aria-hidden="true"></div><div class="borda-baixo" aria-hidden="true"></div>'
+            f'<header class="barra">{campo}{estado}{botoes}</header>{menus}{abrir}\n')
 
 
-def pagina(titulo, miolo, sessao=None, ativa='', porta=False):
+def pagina(titulo, miolo, sessao=None, ativa='', porta=False, busca=None, pasta=''):
     """Moldura de toda tela. `porta` é a tela de entrada: sem o menu, com a marca dentro dela. `titulo` já vem no
-    idioma do pedido.
+    idioma do pedido. `busca` é o texto da busca da barra de cima, para a tela que lista algo (None: sem busca).
 
-    Com sessão, o corpo leva `com-menu`: é o que deixa o menu na lateral em tela larga. Tela de recusa sem sessão
-    fica só com a marca em cima.
+    Com sessão, o corpo leva `com-menu`: o menu lateral flutuante (tab bar no celular) e a barra de vidro no alto.
+    Tela de recusa sem sessão fica só com a marca em cima.
     """
     topo = ''
-    if not porta:
-        topo = ('<header><span class="marca-topo"><img src="/marca/simbolo-64.png" alt="" width="28" height="28">AllSafe FTP</span>'
-                f'{menu_lateral(sessao, ativa) if sessao else ""}</header>\n')
+    if sessao and not porta:
+        topo = menu_lateral(sessao, ativa) + '\n' + barra_de_cima(sessao, busca, pasta)
+    elif not porta:
+        topo = ('<header class="solta"><span class="marca-topo"><img src="/marca/simbolo-64.png" alt="" width="28" '
+                'height="28">ALL SAFE FTP</span></header>\n')
     # Como a instalação está publicada só vai ao rodapé do administrador: quem não entrou e o usuário do FTP não leem.
     rede = ''
     if not (CFG.get('ip_publico') or CFG.get('proxies')):
@@ -218,28 +355,40 @@ def pagina(titulo, miolo, sessao=None, ativa='', porta=False):
     corpo = f"""<a class="pular" href="#conteudo">{t('Pular para o conteúdo')}</a>
 {topo}<main id="conteudo">
 {miolo}
-</main>
 <footer>
 <p>allsafe-ftp-stack v{e(CFG.get('versao', '?'))}{rede}</p>
 <p class="autoria">{t('Desenvolvido pela')} {AUTORIA}</p>
 </footer>
+</main>
 """
+    # Tema escolhido no navegador: o claro e o escuro valem por cima do sistema; o automático segue o sistema.
+    escolhido = tema.atual()
+    marca_tema = f' data-tema="{escolhido}"' if escolhido != 'auto' else ''
+    cores = {'claro': '<meta name="color-scheme" content="light">\n<meta name="theme-color" content="#cdccca">',
+             'escuro': '<meta name="color-scheme" content="dark">\n<meta name="theme-color" content="#222224">'}.get(
+        escolhido, '<meta name="color-scheme" content="light dark">\n'
+                   '<meta name="theme-color" content="#cdccca" media="(prefers-color-scheme: light)">\n'
+                   '<meta name="theme-color" content="#222224" media="(prefers-color-scheme: dark)">')
+    versao_do_script = '?v=' + CFG['vidro'] if CFG.get('vidro') else ''
+    seletor = '<input class="recolher-estado" type="checkbox" id="recolher" aria-label="' + t('Recolher a barra lateral') + '">\n' \
+        if sessao and not porta else ''
     return f"""<!doctype html>
-<html lang="{idioma.da_pagina()}">
+<html lang="{idioma.da_pagina()}"{marca_tema}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0e2648">
-<title>{e(titulo)} · AllSafe FTP</title>
+{cores}
+<title>{e(titulo)} · ALL SAFE FTP</title>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/marca/icone-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/marca/icone-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <link rel="stylesheet" href="/estilo.css{'?v=' + CFG['estilo'] if CFG.get('estilo') else ''}">
+<script src="/vidro.js{versao_do_script}" defer></script>
 </head>
-<body{' class="porta"' if porta else ' class="com-menu"' if sessao else ''}>
+<body{' class="app porta"' if porta else ' class="app com-menu"' if sessao else ' class="app"'}>
+{seletor}<div class="papel" aria-hidden="true"><div class="circuito"><i></i></div></div>
 {corpo}{desenhos(corpo)}
 </body>
 </html>
