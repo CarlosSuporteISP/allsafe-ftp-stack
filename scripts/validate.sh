@@ -184,7 +184,7 @@ done
 echo "política de segurança OK: SECURITY.md aponta para SEGURANCA_CONTATO_EMAIL, sem endereço fixo"
 com_licenca=0; sem_licenca=0
 for arquivo in Dockerfile compose.yaml compose.ipv6.yaml deploy.sh manage-user.sh scripts/*.sh ftp/*.sh ftp/*.pl painel/*.sh painel/*.py nginx/*.sh nginx/*.conf \
-  nginx/*.modelo web/*.css tests/*.sh tests/etapas/*.sh; do
+  nginx/*.modelo web/*.css web/*.js tests/*.sh tests/etapas/*.sh; do
   if head -n 2 "$arquivo" | grep -q -F 'SPDX-License-Identifier: Apache-2.0'; then
     com_licenca=$((com_licenca + 1))
   else

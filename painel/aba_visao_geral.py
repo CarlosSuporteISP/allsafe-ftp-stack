@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Aba Visão geral: o mapa do escudo (o servidor e os equipamentos, cada traço com o frescor do último envio), o que
-pede ação, o que chegou nos últimos dias, o servidor e os containers em quatro medidas, o envio aos destinos, os
+pede ação, o que chegou nos últimos dias, o servidor e os containers, o envio aos destinos, os
 dados do equipamento e a atividade recente."""
 import datetime
 

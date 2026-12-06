@@ -127,6 +127,35 @@ def no_do_mapa(envio, lado, indice, quantos, geo, altura, passo, ancora):
             f'<text class="m-data" x="{x_texto}" y="{numero(y + 13)}" text-anchor="{ancora_do_texto}">{data}</text>{estados}</a>')
 
 
+def em_duas(texto, cabe):
+    """O texto numa linha, se cabe, ou em duas, quebrado na palavra que deixa as duas mais parecidas no tamanho."""
+    palavras = texto.split(' ')
+    if len(texto) <= cabe or len(palavras) < 2:
+        return [texto]
+    corte = min(range(1, len(palavras)), key=lambda i: max(len(' '.join(palavras[:i])), len(' '.join(palavras[i:]))))
+    return [' '.join(palavras[:corte]), ' '.join(palavras[corte:])]
+
+
+def dentro_do_escudo(linhas):
+    """As linhas do escudo ajustadas à largura dele (uns 165 de 190 pontos), pela conta de caracteres: o estado
+    diminui a letra quando é longo e o modo de TLS, quando passa de 26 caracteres, vai para duas linhas, com o estado
+    um pouco acima e a letra um ponto menor. A conta é aproximada, pela largura média da Inter, e deixa folga."""
+    tls = next((conteudo for classe, _, conteudo in linhas if classe == 'c-txt'), '')
+    duas = len(em_duas(tls, 26)) > 1
+    saida = []
+    for classe, dy, conteudo in linhas:
+        if classe == 'c-estado':
+            tamanho = len(conteudo)
+            classe += '' if tamanho <= 8 else ' c-m' if tamanho <= 10 else ' c-p' if tamanho <= 12 else ' c-pp'
+            saida.append((classe, dy - 8 if duas else dy, conteudo))
+        elif classe == 'c-txt':
+            saida += [(classe + ' c-dois', dy - 10 + 16 * n, parte) if duas else (classe, dy, parte)
+                      for n, parte in enumerate(em_duas(conteudo, 26))]
+        else:   # a linha da exceção, logo abaixo do modo de TLS, desce junto com a segunda linha dele
+            saida.append((classe, dy + 6 if duas and dy < 40 else dy, conteudo))
+    return saida
+
+
 def escudo(geo, altura, no_ar, linhas):
     """O escudo central: o contorno, o sinal de certo, o estado e o que `linhas` pede para escrever."""
     cx, cy = geo['cx'], altura / 2
@@ -136,7 +165,7 @@ def escudo(geo, altura, no_ar, linhas):
     sinal = (f'<path class="escudo-v" d="M{cx - 17} {numero(cy - 89)}l12 12 23-25"/>' if no_ar else
              f'<path class="escudo-v" d="M{cx - 14} {numero(cy - 112)}l28 28M{cx + 14} {numero(cy - 112)}l-28 28"/>')
     texto = ''.join(f'<text class="{classe}" x="{cx}" y="{numero(cy + dy)}" text-anchor="middle">{e(conteudo)}</text>'
-                    for classe, dy, conteudo in linhas)
+                    for classe, dy, conteudo in dentro_do_escudo(linhas))
     texto += f'<path class="c-fio" d="M{cx - 52} {numero(cy + 40)}H{cx + 52}"/>' if len(linhas) > 3 else ''
     return f'<path class="escudo-c{"" if no_ar else " ruim"}" d="{contorno}"/>{sinal}{texto}'
 

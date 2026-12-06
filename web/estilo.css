@@ -330,14 +330,22 @@ form .nota { margin: 8px 0 14px; }
 .qr { display: block; width: 216px; max-width: 100%; height: auto; margin: 12px 0; padding: 8px; border-radius: 16px; background: #fff; }
 
 /* ---------- painéis de conteúdo: transparentes, sem desfoque; a forma vem da borda óptica, do especular e da sombra curta ---------- */
-.modulo, .cartao { position: relative; isolation: isolate; border-radius: var(--r-mod); background: var(--cl-fill);
+.modulo, .cartao, .situacao > div { position: relative; isolation: isolate; border-radius: var(--r-mod); background: var(--cl-fill);
   box-shadow: inset 0 1px 0 var(--cl-fio), inset 0 0 0 1px var(--cl-aro), 0 1px 2px var(--cl-contato), 0 14px 30px -18px var(--cl-ambiente); }
-.cartao::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.25px; pointer-events: none;
+.cartao::before, .situacao > div::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; padding: 1.25px; pointer-events: none;
   background: linear-gradient(150deg, var(--rim-1) 0%, rgb(255 255 255 / 0.12) 26%, rgb(255 255 255 / 0) 52%, rgb(255 255 255 / 0.18) 78%, var(--rim-2) 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .modulo { display: flex; flex-direction: column; gap: 12px; padding: var(--pad); min-width: 0; margin: 0 0 14px; }
 .cartao { margin: 0 0 14px; padding: var(--pad); min-width: 0; }
+/* Faixa de medidas da aba Serviço: uma placa de vidro por medida, o número em destaque e o link no pé. */
+.situacao { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0 0 14px; }
+@media (min-width: 1280px) { .situacao { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .situacao { grid-template-columns: minmax(0, 1fr); } }
+.situacao > div { display: flex; flex-direction: column; min-width: 0; padding: 16px 18px 14px; border-radius: 24px; }
+.situacao h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--tinta-2); font: 600 14px/1.3 var(--fonte); }
+.situacao h2 > .i { width: 17px; height: 17px; color: var(--tinta-3); }
+.situacao .suave { margin: 0; }
 .cartao > :last-child { margin-bottom: 0; }
 .cartao.estreito { max-width: 560px; }
 .cartao h2 > .i { color: var(--tinta-3); }
@@ -556,7 +564,9 @@ a.no:focus-visible { outline: 2px solid var(--foco); outline-offset: 4px; border
 .escudo-c.ruim { fill: color-mix(in srgb, var(--ruim-fill) 13%, transparent); stroke: var(--ruim-fill); }
 .escudo-v { fill: none; stroke: var(--bom-fill); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
 .c-estado { font: 700 40px var(--fonte-d); fill: var(--tinta); letter-spacing: -0.03em; }
+.c-estado.c-m { font-size: 34px; } .c-estado.c-p { font-size: 29px; } .c-estado.c-pp { font-size: 22px; }
 .c-txt { font: 500 14px var(--fonte); fill: var(--tinta-2); }
+.c-txt.c-dois { font-size: 13px; }
 .c-ca { font: 500 14px var(--fonte); fill: var(--tinta-3); }
 .c-dt { font: 700 18px var(--fonte-d); fill: var(--tinta); font-variant-numeric: tabular-nums; }
 .c-fio { stroke: var(--linha-forte); stroke-width: 1; }
@@ -923,8 +933,8 @@ p.trilha a:hover { background: light-dark(rgb(24 26 32 / 0.1), rgb(255 255 255 /
 @media (prefers-contrast: more) {
   :root { --linha: light-dark(rgb(0 0 0 / 0.55), rgb(255 255 255 / 0.7)); --tinta-3: light-dark(#3e4047, #c9cbd1); --tinta-2: light-dark(#2a2c31, #dedfe3); --v-fill-denso: light-dark(#fff, #000); --cl-fill: light-dark(#fff, #000); }
   .vidro, .menu-acoes, .nav-extra, .busca-pop { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--v-fill-denso); box-shadow: inset 0 0 0 1.5px var(--linha-forte); }
-  .vidro::before, .vidro::after, .modulo::before, .cartao::before { display: none; }
-  .modulo, .cartao { box-shadow: inset 0 0 0 1.5px var(--linha-forte); }
+  .vidro::before, .vidro::after, .modulo::before, .cartao::before, .situacao > div::before { display: none; }
+  .modulo, .cartao, .situacao > div { box-shadow: inset 0 0 0 1.5px var(--linha-forte); }
   .circuito { display: none; }
   .nav-item[aria-current="page"] { box-shadow: inset 0 0 0 2px var(--tinta); }
 }
