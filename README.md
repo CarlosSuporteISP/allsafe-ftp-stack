@@ -12,7 +12,7 @@
 
 Developed by [allsafe.inf.br](https://allsafe.inf.br) · [github.com/allsafe-inf](https://github.com/allsafe-inf)
 
-![Version](https://img.shields.io/badge/version-1.17.0-blue)
+![Version](https://img.shields.io/badge/version-1.18.0-blue)
 ![Status](https://img.shields.io/badge/status-stable-brightgreen)
 ![Support](https://img.shields.io/badge/support-LTS-blue)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
@@ -25,9 +25,9 @@ Developed by [allsafe.inf.br](https://allsafe.inf.br) · [github.com/allsafe-inf
 ![Bash](https://img.shields.io/badge/Bash-5.2-4eaa25?logo=gnubash&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.13-3776ab?logo=python&logoColor=white)
 
-<a href="doc/en/images/painel-principal.png"><img src="doc/en/images/painel-principal.png" alt="Overview tab with the menu on the left, in two groups, the FTP server band, which says Up and TLS required on sign-in, the four measurements Users, Space used, Last upload and FTP certificate, each with the shortcut to the detail, the Server and containers card, with the CPU and the memory of the server and of the containers, the Sending to destinations band, with the destinations on, the files sent, the queue and the files not sent, the charts Files received per day, Last upload per user and Space per folder, the Recent activity card, with the last six records, and the Details to set up the device card" width="100%"></a>
+<a href="doc/en/images/painel-principal.png"><img src="doc/en/images/painel-principal.png" alt="Overview tab with the glass side bar on the left, the top bar with the search, the FTP status, the bell, the theme, the language and the profile, the What needs action strip, the map of the server and the devices, with the shield in the center and each FTP user linked to it by a line, the charts Files received per day and Server and containers, the Delivery to destinations strip and the cards Data to set up the device and Recent activity" width="100%"></a>
 
-<sub><b>v1.15.0</b> · web panel, Overview tab · captured on 2026-10-13</sub>
+<sub><b>v1.18.0</b> · web panel, Overview tab · captured on 2026-12-06</sub>
 
 <!-- diagrama: doc/en/diagrams/overview-diagram.mmd -->
 ```mermaid
@@ -71,7 +71,7 @@ flowchart LR
 
 A file server to keep backups and files in one place: the configuration backups of routers, switches, OLTs and radios, the recordings of cameras and recorders that save over FTP, and the files of companies and people. Each account signs in with a user and a password, sees only its own folder and, by default, can only sign in over an encrypted connection. Accounts are created in the browser, in a **secure web panel**, or on the command line. In the same panel, the files received are browsed and **downloaded in the browser**, by whoever administers and by the owner of the files, who signs in with the FTP user and password and sees only their own folder; with the administrator's permission, the owner also **uploads files in the browser**. Each account can have its folder chosen by whoever administers.
 
-There are **three containers**: the FTP server, the panel and **nginx**, the only way into the panel. The FTP uses the local **PureDB** database instead of PostgreSQL: less memory, less attack surface and authentication with no network latency. The panel is small on purpose: administrators with user and password, no JavaScript, no access to Docker and no network port of its own; nginx is the one that speaks HTTPS with the browser, and it checks the source network and the volume of requests before forwarding. In all three, the root file system is read-only, the `capabilities` are minimal and the secrets stay outside the image and outside Git.
+There are **three containers**: the FTP server, the panel and **nginx**, the only way into the panel. The FTP uses the local **PureDB** database instead of PostgreSQL: less memory, less attack surface and authentication with no network latency. The panel is small on purpose: administrators with user and password, with a single optional script, no access to Docker and no network port of its own; nginx is the one that speaks HTTPS with the browser, and it checks the source network and the volume of requests before forwarding. In all three, the root file system is read-only, the `capabilities` are minimal and the secrets stay outside the image and outside Git.
 
 | | |
 |---|---|
@@ -103,6 +103,7 @@ There are **three containers**: the FTP server, the panel and **nginx**, the onl
 | **IPv6, if you want** | Off by default. With `REDE_IPV6=sim`, the FTP and the panel also answer over IPv6, under the same private network rule as IPv4 |
 | **Only the panel published, if you want** | The panel can be opened through a proxy or tunnel on the server itself, with the FTP closed on the private network; the client address is only accepted from the declared proxy |
 | **Secure web panel** | Creates users, changes passwords and removes users in the browser: HTTPS only, a session that ends after 4 hours without use, blocking after five wrong passwords and a record of every action |
+| **Glass panel** | Floating side bar that collapses to icons only and becomes a tab bar on the phone, and a top bar with search, FTP status, alerts bell, light, dark or system theme, language and profile. The Overview brings the map of the server and the devices: each FTP user is a device, and the line says how long ago the last file arrived |
 | **Second factor at the panel sign-in** | Required by default for every account of the panel, administrator and FTP user: after the password, the panel asks for the six-digit code of an authenticator app (TOTP). Whoever has not set it up yet does it at the sign-in itself, from a QR code. Panel only: the FTP does not change |
 | **Files in the browser** | The administrator browses, uploads, downloads, renames and deletes; the owner of the files signs in with the FTP user and password, sees only their own folder and does what their profile allows. Uploading through the panel depends on a permission given to each user |
 | **Other folders per account** | The administrator grants an account, in the panel only, folders beyond its own, each one with its own permission: read only, upload or full. It serves the folder shared by several users and the account that only consults. The folder of the record stays private, and FTP does not change |
@@ -138,7 +139,7 @@ The web panel, tab by tab. The Overview tab is the image at the top of this page
 | <a href="doc/en/images/aba-administradores.png"><img src="doc/en/images/aba-administradores.png" alt="Users tab with three administrators at the top of the list, admin, with the tag you, noc-plantao and suporte, each with the Administrator profile, the open sessions and the actions Change password, Change name and Remove, and, below them, the FTP users" width="100%"></a> | <a href="doc/en/images/aba-meus-arquivos.png"><img src="doc/en/images/aba-meus-arquivos.png" alt="My files screen of the user olt-centro, with the Full profile, with the folders 2026-09 and 2026-10 and a configuration file, the automatic cleanup warning above the list, the Open or Download, Rename and Delete buttons on each row, the New folder and Upload file cards and, in the menu, only the My files tab, the PT, EN and ES buttons, the name of the user and the Sign out button" width="100%"></a> |
 | **Administrators** — they are in the Users tab, each person with their own name and their own password | **My files** — the FTP user sees their own folder and does in it what their profile allows |
 
-<sub><b>v1.15.0</b> · web panel, one screenshot per tab · captured on 2026-10-13</sub>
+<sub><b>v1.18.0</b> · web panel, one screenshot per tab · captured on 2026-12-06</sub>
 
 Every screen, menu by menu, with the explanation of each one: [application screenshots](doc/en/application/README.md).
 
@@ -589,7 +590,7 @@ The map shows the parts and the volumes. The configuration, the secrets and the 
 - **Images:** [`Dockerfile`](Dockerfile) with three targets on the same `debian:trixie-slim` (Debian 13), pinned by digest: `ftp` (`pure-ftpd` and the user `ftpdata`, uid and gid **10000**), `painel` (the same, with `python3`) and `nginx` (only `nginx` and `openssl`, with the user `frente`, uid and gid **10001**). All three carry the project `LICENSE` and `NOTICE` in `/usr/share/doc/allsafe-ftp-stack/`.
 - **FTP entrypoint:** [`ftp/entrypoint.sh`](ftp/entrypoint.sh) creates the initial user once and applies the password from the secret when it changes, generates the self-signed certificate at the first start and runs `pure-ftpd`.
 - **Panel entrypoint:** [`painel/entrypoint.sh`](painel/entrypoint.sh) checks the private network, generates the panel certificate, prepares the nginx folder and runs [`painel/servidor.py`](painel/servidor.py), the entry point of the panel modules.
-- **nginx entrypoint:** [`nginx/entrypoint.sh`](nginx/entrypoint.sh) refuses to run as `root`, checks the private network, builds the configuration from [`nginx/nginx.conf.modelo`](nginx/nginx.conf.modelo) and runs `nginx`, which also delivers the static files in [`web/`](web/): the style sheet and the brand.
+- **nginx entrypoint:** [`nginx/entrypoint.sh`](nginx/entrypoint.sh) refuses to run as `root`, checks the private network, builds the configuration from [`nginx/nginx.conf.modelo`](nginx/nginx.conf.modelo) and runs `nginx`, which also delivers the static files in [`web/`](web/): the style sheet, the optional script, the background, the fonts and the brand.
 
 </details>
 
@@ -638,7 +639,7 @@ Measured on 2026-10-05, on version `0.32.0`, with the three containers idle, on 
 - **Total when idle:** about 19 MiB of memory and processor close to zero.
 - **Panel response:** the sign-in screen, with a new HTTPS connection at every request, answered in 2.8 ms at the median of 30 requests (from 2.4 ms to 3.8 ms).
 - **Web front end, measured on 2026-10-07, on version `0.42.0`:** the whole sign-in screen (page, style and three images) arrived in 8.8 ms over a single connection, on HTTP/2; before, it was 11.0 ms over five connections. The style went from 6957 to 2175 bytes on the network. The click made after 20 and after 45 seconds idle took 0.8 ms, over the same connection; before, 2.0 ms, with a new connection. The nginx memory stayed at 3.5 MiB.
-- **No third-party dependency:** the panel installs no PyPI package and has no JavaScript; what there is to update is the base image and the Debian packages.
+- **No third-party dependency:** the panel installs no PyPI package and has only one optional script, its own; what there is to update is the base image and the Debian packages.
 - **Size of the code, on version `0.51.0`:** 7302 lines of Python in 30 modules, of which 1750 are the catalog of the English texts, 1073 of CSS, 7710 of Bash and 708 of Perl, counting the test suite.
 - **Where the weight of the images comes from:** from the `debian:13-slim` base, with 119 MB, common to the three.
 - **FTP image, measured on 2026-10-09, on version `0.48.0`:** it went from 208 MB to 218 MB with `age`, which encrypts the backup copy. The other two did not change, and nothing new is installed on the host.
@@ -715,7 +716,7 @@ Each profile widens the passive range together with `FTP_MAX_CLIENTS`: adjust th
 - **Encrypted backup copy:** `scripts/backup.sh` encrypts with the public key in `.secrets/` and nothing unencrypted reaches the disk; only the private key opens the copy. See [the key of the copy](doc/en/backup.md#chave).
 - nginx in front of the panel: it is the only published port, runs without `root` and without `capability`, accepts only the networks in `PAINEL_REDES_PERMITIDAS` and limits requests and connections per address.
 - **Standards followed:** FTP over TLS, TLS 1.2 and 1.3, HTTP, cookie, download, `security.txt` and `robots.txt` checked against the RFCs, with the status of each one. See [RFC conformance](doc/en/security.md#conformidade-rfc).
-- Panel only over HTTPS and only from a private network: password stored as a `scrypt` hash, a session that ends after 4 hours without use and after 12 hours in any case, blocking after five wrong passwords, CSRF protection, no JavaScript, no access to Docker and a record of every action. See [doc/en/panel.md](doc/en/panel.md#protecoes).
+- Panel only over HTTPS and only from a private network: password stored as a `scrypt` hash, a session that ends after 4 hours without use and after 12 hours in any case, blocking after five wrong passwords, CSRF protection, a single optional script, no access to Docker and a record of every action. See [doc/en/panel.md](doc/en/panel.md#protecoes).
 - Rotated logs (`max-size: 10m`, `max-file: 3`).
 
 </details>
@@ -742,7 +743,7 @@ The suite starts a separate test instance, on `127.0.0.2`, and removes it when i
 
 ## 🗂️ File structure
 
-At the root are `compose.yaml`, the `Dockerfile` and the day-to-day commands (`deploy.sh`, `manage-user.sh`). Each service has its folder, with what goes inside the image: `ftp/`, `painel/` and `nginx/`; `web/` holds the static files that nginx delivers, with the logo and the icon in `web/marca/`; `scripts/` has what runs outside the containers; `tests/` has the test suite. `LICENSE`, `NOTICE` and `TRADEMARK.md` state the license of the code, the authorship and the rule of the brand.
+At the root are `compose.yaml`, the `Dockerfile` and the day-to-day commands (`deploy.sh`, `manage-user.sh`). Each service has its folder, with what goes inside the image: `ftp/`, `painel/` and `nginx/`; `web/` holds the static files that nginx delivers, with the optional script in `web/vidro.js`, the background in `web/fundo/`, the fonts in `web/fontes/` and the logo and the icon in `web/marca/`; `scripts/` has what runs outside the containers; `tests/` has the test suite. `LICENSE`, `NOTICE` and `TRADEMARK.md` state the license of the code, the authorship and the rule of the brand.
 
 <details>
 <summary>File by file — click to expand</summary>
@@ -770,6 +771,9 @@ At the root are `compose.yaml`, the `Dockerfile` and the day-to-day commands (`d
 | [`nginx/entrypoint.sh`](nginx/entrypoint.sh) | Checks the private network, builds the configuration and runs nginx |
 | [`nginx/saude.sh`](nginx/saude.sh) | nginx healthcheck: requests `/saude` over HTTPS, end to end |
 | [`web/estilo.css`](web/estilo.css) | Look of the panel, delivered directly by nginx |
+| [`web/vidro.js`](web/vidro.js) | Optional script of the panel: changes the theme at once, remembers the collapsed bar, filters the search as you type and marks the selected row; without it, everything works. Delivered directly by nginx |
+| [`web/fundo/`](web/fundo/) | The silk background, one paper for each theme, and the circuit trace, delivered directly by nginx |
+| [`web/fontes/`](web/fontes/) | Inter and Inter Display fonts in a Latin subset, with the SIL Open Font License 1.1 in `OFL.txt`, delivered directly by nginx |
 | [`web/robots.txt`](web/robots.txt) | Notice to search robots that nothing in the panel is to be indexed, delivered directly by nginx |
 | [`web/marca/`](web/marca/) | Logo and icon of the panel, delivered directly by nginx: six ready files and, in `fonte/`, the two source artworks |
 | [`scripts/painel-senha.sh`](scripts/painel-senha.sh) | Recovers access to the panel from the host: sets the password of an administrator or creates the administrator, writing only the hash |
@@ -834,7 +838,7 @@ The plan for creating and changing the stack (phases, tests, evidence and progre
 
 ## 🏷️ Version
 
-**1.17.0**, recorded in [`VERSION`](VERSION). Changes per version in [`CHANGELOG.md`](CHANGELOG.md). Each published version has a `vX.Y.Z` tag and a Release in the [official repository](https://github.com/allsafe-inf/allsafe-ftp-stack/releases), the company one; the mirror in the personal account receives the same version next.
+**1.18.0**, recorded in [`VERSION`](VERSION). Changes per version in [`CHANGELOG.md`](CHANGELOG.md). Each published version has a `vX.Y.Z` tag and a Release in the [official repository](https://github.com/allsafe-inf/allsafe-ftp-stack/releases), the company one; the mirror in the personal account receives the same version next.
 
 The version advances at every publication, always in the middle number (`1.1.0`, `1.2.0`) or in the first one: the correction number stays at zero. `0.x` was the construction phase; **`1.0.0` is the first version ready for production** and opens the long-term support (LTS) line `1.x`. The versions were renumbered on 2026-10-11: [`CHANGELOG.md`](CHANGELOG.md) has what changed in each one and the table with the numbers from before.
 

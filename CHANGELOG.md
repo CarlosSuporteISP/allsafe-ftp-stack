@@ -6,18 +6,36 @@ Neste projeto a versão sobe sempre no número do meio (`1.1.0`, `1.2.0`) ou no 
 
 ↩ [README do projeto](README.pt-BR.md)
 
-## [1.18.0] - 2026-12-05
+## [1.18.0] - 2026-12-06
 
-As listas do painel ficam mais limpas: cada linha mostra uma ação à vista e guarda as demais num menu **⋯** (Mais ações). A tela de entrada leva o formulário num cartão, e o visual do menu lateral e da faixa de cabeçalho fica sem a textura de pontos.
+O painel ganha um visual novo, de vidro, com o mapa do servidor e dos equipamentos na Visão geral, uma barra de cima com busca, estado do FTP, sino de alertas, tema e perfil, e um script opcional. As listas ficam mais limpas: cada linha mostra uma ação à vista e guarda as demais num menu **⋯** (Mais ações).
 
 ### Alterado
 
 - **Lista de Usuários**: cada linha mostra só uma ação à vista e o botão **Mais ações** (ícone ⋯, com o rótulo `Mais ações de <nome>` para leitor de tela), que abre um menu com as demais. Usuário do FTP: **Editar** à vista; no menu, **Dispensar TLS** ou **Exigir TLS** (com `FTP_TLS_EXCECOES=sim`), **Segundo fator** (quando ligado), **Trocar senha** e **Remover**. Administrador: **Trocar senha** à vista; no menu, **Trocar nome**, **Segundo fator** (quando aplicável) e **Remover**, que não aparece na própria conta.
 - **Lista de Arquivos**: na aba Arquivos, em **Meus arquivos** e nas pastas liberadas do usuário do FTP de perfil completo, **Abrir** (pasta) ou **Baixar** (arquivo) ficam à vista. No menu **⋯** da linha ficam os botões de envio a destino (Telegram, rclone e S3, quando há destino pronto), **Renomear** e **Apagar**. O item que não abre no painel (link simbólico ou arquivo especial) mantém o texto à vista e leva **Renomear** e **Apagar** no menu.
 - **Menu da linha**: fecha com Esc ou com um clique fora, sem script, porque usa o popover nativo do navegador.
-- **Tela de entrada**: o formulário fica num cartão.
-- **Visual**: o menu lateral e a faixa de cabeçalho ficam sem a textura de pontos, as superfícies do tema escuro passam a ter camadas e os avisos se alinham à largura dos cartões.
-- **Documentação, nos três idiomas**: o painel, o guia de operação, a instalação, a configuração, a solução de problemas, a aplicação e os READMEs passam a dizer que as ações de linha estão no menu **⋯** (Mais ações).
+- **Tela de entrada**: sem a cena em três dimensões e sem o botão **Pausar movimento**; o formulário fica num cartão de vidro, com os botões de idioma e de tema.
+- **Visual**: barra lateral de vidro flutuante, com a marca ALL SAFE FTP e as abas em dois grupos, **Operação** (Visão geral, Usuários, Arquivos) e **Sistema** (Servidor, Destinos, Serviço, Segurança, Bloqueios, Log). Destinos mudou de grupo e vem logo depois de Servidor. A barra recolhe para só os ícones e, no celular, vira uma tab bar flutuante com Visão, Usuários, Arquivos, Servidor e **Mais**. A faixa azul que abria cada aba saiu, o fundo é de seda (claro e escuro) e os painéis de conteúdo são transparentes.
+- **Visão geral**: traz o aviso de TLS, a faixa **O que pede ação** (disco, usuários sem enviar há mais de 7 dias e certificado), o mapa do servidor e dos equipamentos, os arquivos recebidos por dia, **Servidor e containers** (processador, memória e disco do servidor e processador e memória dos containers), os dados para configurar o equipamento e a atividade recente. Saíram as caixas de quantidade de usuários, espaço usado e último envio e o gráfico **Último envio por usuário**.
+- **Arquivos**: a trilha começa em **Pasta de dados**, sem o caminho do servidor, e os formulários **Enviar arquivo** e **Nova pasta** dizem `Pasta de dados/<pasta>`. A lista ao lado leva as pastas da raiz, como no Finder, e, com o script, um clique seleciona a linha.
+- **Servidor**: em tela de 721 a 1279 px, os três containers ficam um por linha.
+- **Documentação, nos três idiomas**: o painel, o guia de operação, a instalação, a configuração, a solução de problemas, a aplicação e os READMEs passam a dizer que as ações de linha estão no menu **⋯** (Mais ações). O painel, a segurança, a arquitetura, a aplicação e os READMEs descrevem o visual novo, a barra de cima, o tema, o mapa, o `vidro.js`, a CSP com `script-src 'self'` e os estáticos novos.
+
+### Adicionado
+
+- **Barra de cima**: **Buscar nesta tela** (filtra Usuários, Arquivos na pasta aberta, Meus arquivos e pastas liberadas e Log; sem script é um `GET` com `q`, com o script filtra enquanto se digita), a pílula **FTP no ar** ou **FTP fora do ar**, o sino com os alertas reais (`painel/alertas.py`), o tema e o idioma, e o perfil com **Administradores** e **Sair**. A pílula e o sino são só do administrador.
+- **Tema**: claro, escuro ou do sistema, por `POST /tema` com o `csrf`, que grava o cookie `__Host-tema` por um ano (`painel/tema.py`). Também está na tela de entrada.
+- **Mapa do servidor e dos equipamentos** (`painel/mapa.py`): o escudo no centro, com o estado do FTP, o modo de TLS e a validade do certificado, e cada usuário do FTP como um equipamento, ligado por um traço que diz o frescor do último arquivo; o traço cortado marca o equipamento sem TLS. Até 10 equipamentos, o resto em `e mais N`, com a legenda de todos; em tela estreita vira uma lista equivalente.
+- **`web/vidro.js`**: script opcional que troca o tema na hora do clique, lembra a barra recolhida (no `localStorage` do navegador, chave `allsafe-nav`), filtra a busca enquanto se digita e marca a linha selecionada. Liga o movimento do traço de circuito do fundo só em Chromium de máquina com 4 núcleos e 4 GB ou mais e sem pedido de menos movimento, menos transparência ou mais contraste. Sem ele, tudo funciona.
+- **Estáticos servidos pelo nginx**, em lista fechada de nomes: `/vidro.js` (com `?v=<hash>`), `/fundo/claro.jpg`, `/fundo/escuro.jpg`, `/fundo/circuito.svg` e as fontes Inter e Inter Display em `/fontes/`, em subconjunto latino, sob a SIL Open Font License 1.1, com a licença em `web/fontes/OFL.txt`, na imagem e no `NOTICE`.
+- **Removido**: `painel/cena.py` e o botão **Pausar movimento**.
+
+### Segurança
+
+- **CSP do painel**: passa a ter `script-src 'self'`; antes era sem script. Continua sem script inline, sem `style` inline, sem `data:` e sem nada de fora: `default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`.
+- **Casos de teste**: o caso 20 confere também o script, o fundo e as fontes (`200`, o tipo, conteúdo igual ao do projeto e nomes fora da lista recusados), e o caso 39, a linha SPDX também em `web/*.js`. A contagem não muda: 113 funcionais, 162 de segurança e 20 de rede.
+- **Segundo fator**: o emissor continua `AllSafe FTP`, para não quebrar o cadastro nos aplicativos.
 
 ## [1.17.0] - 2026-10-23
 
