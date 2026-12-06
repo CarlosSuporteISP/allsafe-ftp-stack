@@ -30,11 +30,11 @@ c "$B/entrar" > "$W/entrada.html"
 na_entrada=0
 for trecho in '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">' '<link rel="icon" href="/marca/icone-32.png" type="image/png" sizes="32x32">' \
   '<link rel="icon" href="/marca/icone-192.png" type="image/png" sizes="192x192">' '<link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">' \
-  '<img src="/marca/logo-320.png" alt="ALL-SAFE" width="56" height="56">AllSafe FTP' '<h1>Entrar no painel</h1>'; do
+  '<img src="/marca/logo-320.png" alt="ALL-SAFE" width="56" height="56">ALL SAFE FTP' '<h1>Entrar no painel</h1>'; do
   grep -q -F "$trecho" "$W/entrada.html" && na_entrada=$((na_entrada + 1))
 done
 topo_na_entrada="$(grep -c -E '<header>|simbolo-64' "$W/entrada.html")"
-visao="$(aba -b "$J" "$B/")"; no_topo="$(grep -c -F '<img src="/marca/simbolo-64.png" alt="" width="28" height="28">AllSafe FTP' "$W/corpo")"; sem_logo_grande="$(grep -c 'logo-320' "$W/corpo")"
+visao="$(aba -b "$J" "$B/")"; no_topo="$(grep -c -F '<img src="/marca/simbolo-64.png" alt="" width="36" height="36"><span class="rotulo"><span class="marca-nome">ALL SAFE<b>FTP</b>' "$W/corpo")"; sem_logo_grande="$(grep -c 'logo-320' "$W/corpo")"
 # Toda imagem e todo ícone que as duas telas pedem existe.
 pedidos="$(cat "$W/entrada.html" "$W/corpo" | grep -o -E '(src|href)="/(marca/[^"]*|favicon[^"]*)"' | cut -d '"' -f 2 | sort -u)"; quebrados=0
 for caminho in $pedidos; do [[ "$(pede "$B$caminho")" == 200 && "$(imagem "$W/marca.corpo")" == 1 ]] || quebrados=$((quebrados + 1)); done

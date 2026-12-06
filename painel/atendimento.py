@@ -32,8 +32,8 @@ from sessao import buscar_sessao, encerrar_sessao, trocar_idioma
 # Outra pasta liberada a um usuário do FTP: /pastas/<identificador>, com a mesma ação que viria depois de /meus-arquivos.
 AREA = re.compile(r'/pastas/([0-9a-f]{16})(/[a-z]+)?')
 CABECALHOS = (
-    ('Content-Security-Policy', "default-src 'none'; style-src 'self'; img-src 'self'; form-action 'self'; "
-                                "frame-ancestors 'none'; base-uri 'none'"),
+    ('Content-Security-Policy', "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; "
+                                "script-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"),
     ('X-Frame-Options', 'DENY'),
     ('X-Content-Type-Options', 'nosniff'),
     ('Referrer-Policy', 'same-origin'),

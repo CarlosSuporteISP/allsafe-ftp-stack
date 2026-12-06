@@ -141,16 +141,22 @@ def recentes():
 
 def atividade(pedido, sessao, consulta, formulario, token):
     linhas = []
+    busca = consulta.get('q', '').strip()[:64]   # a busca da barra de cima; sem script, o formulário recarrega o log filtrado
     for (dia, _), hora, ip, evento, campos in filter(None, map(registro, ler_auditoria())):
-        linhas.append(f'<tr><td class="quando">{dia}\u00a0{hora}</td><td class="origem" data-rotulo="{t("De onde")}">{origem(ip)}</td>'
+        if busca and busca.lower() not in re.sub(r'<[^>]+>', ' ', f'{dia} {hora} {origem(ip)} {acontecido(evento)} '
+                                                                  f'{detalhe(campos)}').lower():
+            continue
+        linhas.append(f'<tr data-busca><td class="quando">{dia}\u00a0{hora}</td><td class="origem" data-rotulo="{t("De onde")}">{origem(ip)}</td>'
                       f'<td class="fato">{acontecido(evento)}</td><td class="detalhe">{detalhe(campos)}</td></tr>')
+    if busca and not linhas:
+        linhas = [vazio(4, 'lupa', t('Nada encontrado'), t('Nenhum registro combina com a busca.'))]
     corpo = ''.join(linhas) or vazio(4, 'atividade', t('Nada registrado ainda'),
                                      t('Cada entrada no painel e cada alteração feita por ele passa a aparecer aqui.'))
     resumo = t('Quem entrou e o que foi feito no painel: os últimos 300 registros, do mais novo para o mais antigo.')
     pedido.enviar(200, pagina(t('Log'), f'''{cabeca('Log', resumo)}
-<section class="cartao lista"><div class="rolagem"><table class="blocos registros">
+<section class="cartao lista" data-resultados><div class="rolagem"><table class="blocos registros">
 <thead><tr><th>{t('Quando')}</th><th>{t('De onde')}</th><th>{t('O que aconteceu')}</th><th>{t('Detalhe')}</th></tr></thead>
 <tbody>{corpo}</tbody></table></div>
 {como(t('O que fica registrado'), '<p class="suave">'
       + t('Senha e token nunca são gravados. As transferências dos equipamentos ficam no log do serviço FTP.') + '</p>')}</section>''',
-                              sessao, '/atividade'))
+                              sessao, '/atividade', busca=busca))

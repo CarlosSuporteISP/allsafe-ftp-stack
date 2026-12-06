@@ -988,7 +988,7 @@ sg_s="$(aba -b "$W/vazio34.jar" "$B/servico")"; sg_p="$(envio /servico --data-ur
 sg_k0="$(docker exec "$PAINEL" sh -c 'cat /painel/destinos/*.conf | sha256sum' | cut -c1-64)"; sg_c0=$(marca34)
 sg_a="$(aba -b "$J" "$B/servico")"; sg_c=$(( $(marca34) - sg_c0 )); sg_k1="$(docker exec "$PAINEL" sh -c 'cat /painel/destinos/*.conf | sha256sum' | cut -c1-64)"
 sg_v="$(vaza34 "$W/corpo")"; sg_d="$(tem34 'balde34') $(tem34 'copias/teste') $(tem34 "$FIM34")"; sg_m="$(tem34 'href="/servico"')"; sg_t="$(faltam34 'Armazenamento S3 <span class="etiqueta' 'Bot do Telegram <span class="etiqueta' 'Últimos enviados')"
-sg_f="$(grep -o '<form[^>]*>' "$W/corpo" | grep -c -v -e 'action="/idioma"' -e 'action="/sair"' || true)"
+sg_f="$(grep -o '<form[^>]*>' "$W/corpo" | grep -c -v -e 'action="/idioma"' -e 'action="/sair"' -e 'action="/tema"' || true)"
 cs_z="$(gcopia34 "$J" "" "$W/painel.senha" prefixo=copia34/invasor)$(gcopia34 "$J" token-errado "$W/painel.senha" prefixo=copia34/invasor)$(ORIGEM34=https://fora.example gcopia34 "$J" "$K" "$W/painel.senha" prefixo=copia34/invasor)$(gcopia34 "$W/vazio34.jar" "$K" "$W/painel.senha" prefixo=copia34/invasor)"
 cs_zb="$(botao34 '')$(botao34 token-errado)$(c -o /dev/null -w '%{http_code} %{redirect_url}' -b "$J" -H 'Origin: https://fora.example' --data-urlencode "csrf=$K" "$B/destinos/copia/agora" | sed "s|$B||")$(POTE="$W/vazio34.jar" botao34)"
 # A chave privada da cópia não existe no painel: ele só tem a pública, e enxerga os certificados sem poder escrever.

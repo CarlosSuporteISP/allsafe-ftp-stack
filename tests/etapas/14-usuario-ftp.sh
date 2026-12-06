@@ -17,7 +17,7 @@ soma14() { sha256sum < "$1" 2>/dev/null | cut -c1-64; }
 arvore14() { docker exec "$FTP" sh -c 'find /data /auth -xdev ! -path "/auth/chegadas/*" | sort | sha256sum | cut -c1-16'; }
 tempo() { date +%s.%N; }
 duracao() { awk -v a="$1" -v b="$(tempo)" 'BEGIN { printf "%.1f", b - a }'; }  # <início>: segundos até agora
-sem_token() { sed 's/name="token" value="[^"]*"/name="token"/' "$1" | sha256sum | cut -c1-16; }  # tela de entrada sem o token, que muda a cada pedido
+sem_token() { sed 's/name="token" value="[^"]*"/name="token"/g' "$1" | sha256sum | cut -c1-16; }  # tela de entrada sem o token, que muda a cada pedido
 
 for n in a b c d t; do nova_senha "$W/u14$n.senha"; done
 printf 'marcador-do-vizinho-%s\n' "$(openssl rand -hex 8)" > "$W/vizinho.cfg"; MARCA="$(cat "$W/vizinho.cfg")"

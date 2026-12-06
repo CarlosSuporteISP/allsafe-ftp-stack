@@ -85,7 +85,7 @@ r_erro="$(c -o "$W/corpo" -w '%{http_code}' -b "$I31" -H "Origin: $B" --data-url
 erro_lang="$(lingua31)"; erro_texto="$(tem31 'Could not sign in.')"; erro_resto="$(resto31)"
 r_pt="$(fora31 "$I31" pt)"; c_pt="$(biscoito31)"
 c -b "$I31" -o "$W/corpo" "$B/entrar"; volta_lang="$(lingua31)"; volta_botao="$(apertado31)"
-[[ "$e_adm" == 303 && "$pt_lang" == pt-BR && "$pt_titulo" == 1 && "$pt_botao" == "pt " && -z "$pt_cookie" && "$campos" == 2 && "$fichas" == 1 \
+[[ "$e_adm" == 303 && "$pt_lang" == pt-BR && "$pt_titulo" == 1 && "$pt_botao" == "pt " && -z "$pt_cookie" && "$campos" == 3 && "$fichas" == 1 \
   && "$r_en" == "303 /entrar" && "$c_en" == "$(printf "$COOKIE31" en)|" && "$en_lang" == en && "$en_titulo" == 1 && "$en_botao" == "en " && -z "$en_resto" \
   && "$r_erro" == 401 && "$erro_lang" == en && "$erro_texto" == 1 && -z "$erro_resto" \
   && "$r_pt" == "303 /entrar" && "$c_pt" == "$(printf "$COOKIE31" pt)|" && "$volta_lang" == pt-BR && "$volta_botao" == "pt " ]]
