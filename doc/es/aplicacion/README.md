@@ -715,7 +715,7 @@ Cambiar el nombre del primer administrador desde el panel no toca el `.env`: el 
 
 <sub><b>v1.15.0</b> · menú Usuarios, pantalla Activar el segundo factor, con el segundo factor opcional y una clave de ejemplo que no fue guardada · captura del 2026-10-13</sub>
 
-Con el segundo factor obligatorio, que es el valor por defecto, cada cuenta registra el suyo en la entrada: vea [Entrar ➜ Registre el segundo factor](#entrar). Esta pantalla es la del segundo factor opcional (`PAINEL_SEGUNDO_FATOR_OBRIGATORIO=nao`) y la de quien desactivó el suyo y quiere registrarlo de nuevo sin salir del panel: haga clic en **Segundo factor** en la fila de la propia cuenta. Cada administrador activa el suyo, con cualquier aplicación autenticadora de código por tiempo (TOTP).
+Con el segundo factor obligatorio, que es el valor por defecto, cada cuenta registra el suyo en la entrada: vea [Entrar ➜ Registre el segundo factor](#entrar). Esta pantalla es la del segundo factor opcional (`PAINEL_SEGUNDO_FATOR_OBRIGATORIO=nao`) y la de quien desactivó el suyo y quiere registrarlo de nuevo sin salir del panel: haga clic en **Segundo factor**, en el menú **⋯** (Más acciones) de la fila de la propia cuenta. Cada administrador activa el suyo, con cualquier aplicación autenticadora de código por tiempo (TOTP).
 
 | Elemento de la pantalla | Qué hace |
 |---|---|
@@ -754,7 +754,7 @@ Con el segundo factor activado, el mismo botón **Segundo factor** abre esta pan
 
 <sub><b>v1.15.0</b> · menú Usuarios, pantalla Desactivar el segundo factor, de un usuario del FTP · captura del 2026-10-13</sub>
 
-El usuario del FTP registra su segundo factor en la entrada del panel, y solo allí. Después de eso, su fila en la pestaña Usuarios gana el botón **Segundo factor**, que abre esta pantalla: el administrador solo lo desactiva, no ve la clave y no lo registra por él. Vale solo para el panel: en el FTP, la cuenta sigue entrando con la contraseña.
+El usuario del FTP registra su segundo factor en la entrada del panel, y solo allí. Después de eso, el menú **⋯** (Más acciones) de su fila en la pestaña Usuarios gana el botón **Segundo factor**, que abre esta pantalla: el administrador solo lo desactiva, no ve la clave y no lo registra por él. Vale solo para el panel: en el FTP, la cuenta sigue entrando con la contraseña.
 
 | Elemento de la pantalla | Qué hace |
 |---|---|
@@ -762,7 +762,7 @@ El usuario del FTP registra su segundo factor en la entrada del panel, y solo al
 | **Sí, desactivar el segundo factor** | Borra la clave guardada del usuario. Con el segundo factor obligatorio, registra una aplicación de nuevo en la entrada siguiente; con el opcional, vuelve a entrar en el panel solo con usuario y contraseña |
 | **Cancelar** | Vuelve a la lista sin modificar nada |
 
-**Resultado esperado:** la lista vuelve con el mismo mensaje de la desactivación de un administrador, y el botón **Segundo factor** sale de la fila del usuario. Eliminar el usuario desde el panel también borra su segundo factor.
+**Resultado esperado:** la lista vuelve con el mismo mensaje de la desactivación de un administrador, y el botón **Segundo factor** sale del menú de la fila del usuario. Eliminar el usuario desde el panel también borra su segundo factor.
 
 </details>
 

@@ -6,6 +6,7 @@ import time
 
 import idioma
 import pastas
+import tema
 from cena import miniatura
 from config import CFG, SESSAO_ABSOLUTA
 from estado import dias_restantes, sem_tls
@@ -135,17 +136,34 @@ def aviso_rede():
 
 
 def cabeca(titulo, resumo, acao='', quieta=False):
-    """Começo de toda aba do menu, em faixa com as cores da tela de entrada: o ícone da aba, o título, uma linha que
-    diz o que a tela mostra, a cena da entrada em miniatura e, à direita, a ação principal da tela. `titulo` é o nome
-    da aba em português, como está em ABAS: sai aqui no idioma do pedido."""
-    return (f'<div class="cabeca"><span class="selo-aba">{icone(DESENHO_DA_ABA.get(titulo, "painel"))}</span>'
-            f'<div><h1 class="titulo-aba">{t(titulo)}</h1><p class="suave">{resumo}</p></div>{miniatura(quieta)}{acao}</div>')
+    """Começo de toda aba do menu: o ícone da aba, o título, uma linha que diz o que a tela mostra e, à direita, a ação
+    principal da tela. A Visão geral é a tela de destaque: só ela leva a faixa com a cena da entrada em miniatura; as
+    outras abrem numa barra limpa, que não disputa com o conteúdo. `titulo` é o nome da aba em português, como está
+    em ABAS: sai aqui no idioma do pedido."""
+    destaque = titulo == 'Visão geral'
+    return (f'<div class="cabeca{" destaque" if destaque else ""}"><span class="selo-aba">{icone(DESENHO_DA_ABA.get(titulo, "painel"))}</span>'
+            f'<div><h1 class="titulo-aba">{t(titulo)}</h1><p class="suave">{resumo}</p></div>'
+            f'{miniatura(quieta) if destaque else ""}{acao}</div>')
 
 
 def vazio(colunas, desenho, titulo, texto):
     """Linha de uma tabela sem nada para mostrar: o que falta e quando passa a aparecer."""
     return (f'<tr class="vazio"><td colspan="{colunas}"><div>{icone(desenho)}<strong>{titulo}</strong>'
             f'<span class="suave">{texto}</span></div></td></tr>')
+
+
+def menu_acoes(chave, nome, principal, outras):
+    """Ações de uma linha de tabela: a principal à vista e as demais num menu que abre por cima da tela.
+
+    O menu é um `popover` do próprio navegador: abre e fecha sem script (a CSP do painel não aceita script), fecha
+    com Esc e com clique fora, e fica na camada de cima, sem ser cortado pela rolagem da tabela. Navegador sem
+    `popover` mostra as ações em lista, logo abaixo do botão. `chave` deixa o identificador único na página."""
+    if not outras:
+        return principal
+    alvo = f'acoes-{chave}'
+    return (f'{principal} <button type="button" class="botao mais" popovertarget="{alvo}" '
+            f'aria-label="{t("Mais ações de {nome}", nome=e(nome))}" title="{t("Mais ações")}">{icone("reticencias")}</button>'
+            f'<div class="menu-acoes" id="{alvo}" popover>{outras}</div>')
 
 
 def como(titulo, miolo):
@@ -163,6 +181,26 @@ def troca_de_idioma(campo, valor):
                      for codigo, (sigla, nome, da_lingua) in idioma.NOMES.items())
     return (f'<form class="idioma" method="post" action="/idioma"><input type="hidden" name="{campo}" value="{e(valor)}">'
             f'<div role="group" aria-label="{t("Idioma das telas")}">{botoes}</div></form>')
+
+
+# Tema ➜ (desenho do botão, nome). A ordem é a dos botões.
+TEMAS = (('claro', 'sol', 'Tema claro'), ('escuro', 'lua', 'Tema escuro'), ('auto', 'sistema', 'Tema do sistema'))
+
+
+def troca_de_tema(campo, valor):
+    """Os botões de tema (sol, lua e o do sistema): um formulário pequeno, como o do idioma, que volta para a tela
+    de onde saiu. Só o desenho fica à vista; o nome vai no title e para o leitor de tela."""
+    botoes = ''.join(f'<button type="submit" name="tema" value="{codigo}" title="{t(nome)}" '
+                     f'aria-pressed="{"true" if codigo == tema.atual() else "false"}">{icone(desenho)}'
+                     f'<span class="so-leitor">{t(nome)}</span></button>'
+                     for codigo, desenho, nome in TEMAS)
+    return (f'<form class="tema" method="post" action="/tema"><input type="hidden" name="{campo}" value="{e(valor)}">'
+            f'<div role="group" aria-label="{t("Tema das telas")}">{botoes}</div></form>')
+
+
+def preferencias(campo, valor):
+    """Idioma e tema, lado a lado: no menu e na tela de entrada."""
+    return f'<div class="preferencias">{troca_de_idioma(campo, valor)}{troca_de_tema(campo, valor)}</div>'
 
 
 def menu_lateral(sessao, ativa):
@@ -190,7 +228,7 @@ def menu_lateral(sessao, ativa):
         links += (f'<a href="{caminho}" title="{e(pasta)}"' + (' class="ativa" aria-current="page"' if caminho == ativa else '')
                   + f'>{icone("pasta")}<span class="nome-pasta">{e(pasta.rsplit("/", 1)[-1])}</span></a>')
     nome, papel = (sessao['admin'], t('Administrador')) if admin else (sessao['usuario'], t('Usuário do FTP'))
-    return (f'<nav aria-label="{t("Abas do painel")}">{links}</nav>{troca_de_idioma("csrf", sessao["csrf"])}'
+    return (f'<nav aria-label="{t("Abas do painel")}">{links}</nav>{preferencias("csrf", sessao["csrf"])}'
             '<form class="sair" method="post" action="/sair">'
             f'<input type="hidden" name="csrf" value="{e(sessao["csrf"])}">'
             f'<span class="avatar">{icone("escudo" if admin else "usuario")}</span><span class="quem">{e(nome)}<span>{papel}</span>'
@@ -224,14 +262,21 @@ def pagina(titulo, miolo, sessao=None, ativa='', porta=False):
 <p class="autoria">{t('Desenvolvido pela')} {AUTORIA}</p>
 </footer>
 """
+    # Tema escolhido no navegador: o claro e o escuro valem por cima do sistema; o automático segue o sistema.
+    escolhido = tema.atual()
+    marca_tema = f' data-tema="{escolhido}"' if escolhido != 'auto' else ''
+    cores = {'claro': '<meta name="color-scheme" content="light">\n<meta name="theme-color" content="#fbfbfc">',
+             'escuro': '<meta name="color-scheme" content="dark">\n<meta name="theme-color" content="#2b2e33">'}.get(
+        escolhido, '<meta name="color-scheme" content="light dark">\n'
+                   '<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">\n'
+                   '<meta name="theme-color" content="#2b2e33" media="(prefers-color-scheme: dark)">')
     return f"""<!doctype html>
-<html lang="{idioma.da_pagina()}">
+<html lang="{idioma.da_pagina()}"{marca_tema}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0e2648">
+{cores}
 <title>{e(titulo)} · AllSafe FTP</title>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/marca/icone-32.png" type="image/png" sizes="32x32">

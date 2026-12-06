@@ -78,8 +78,8 @@ docker compose exec painel openssl x509 -in /painel/tls/painel-cert.pem -noout -
 | Aba | O que mostra | O que dá para fazer |
 |---|---|---|
 | Visão geral | FTP no ar ou fora, quantidade de usuários, espaço usado e livre, último envio, validade do certificado do FTP, o modo de TLS do FTP, a faixa **Servidor e containers** (processador e memória do servidor e dos containers da stack, cada um com o uso contra o que há ou o que foi alocado), a faixa **Envio aos destinos** (destinos ligados, enviados, na fila e não enviados, quando há destino gravado), os arquivos recebidos por dia nos últimos 14 dias, o último envio de cada usuário, o espaço de cada pasta, os dados para configurar o equipamento (servidor, porta de controle, portas passivas, protocolo) e os últimos registros da atividade | Só consultar; cada cartão termina no atalho para a aba do detalhe |
-| Usuários | Todas as contas em uma lista, cada uma com o **perfil** embaixo do nome. Primeiro os administradores do painel, com a marca **você** na conta de quem está usando o painel e quantas sessões cada um tem abertas; depois os usuários do FTP, um por linha: pasta, com a marca **dividida** quando outro usuário também a alcança, e o nome, com a marca **bloqueado** quando o FTP o está recusando por senhas erradas demais, espaço usado, quantidade de arquivos e último envio; a coluna **TLS** diz se o usuário é obrigado a usar TLS | Criar, escolhendo o perfil (Administrador, Completo, Envio, Só envio ou Leitura), a pasta e, para equipamento sem suporte a TLS, já dispensado do TLS; editar, para trocar o perfil, a pasta e os limites e tirar um bloqueio; trocar a senha; remover, com a pasta dele ou sem ela; abrir a pasta do usuário na aba Arquivos; dispensar um usuário do TLS e voltar a exigir; trocar a senha e o nome de um administrador e removê-lo |
-| Arquivos | As pastas dos usuários do FTP e o que há em cada uma: nome, tamanho e data de cada arquivo | Entrar nas pastas, pelo nome ou pelo botão **Abrir**, baixar um arquivo pelo navegador, enviar um arquivo para a pasta aberta, criar uma pasta, trocar o nome e apagar arquivo e pasta, mandar um arquivo na hora a um [destino](#destinos) gravado, e abrir o cadastro de usuário já com a pasta aberta |
+| Usuários | Todas as contas em uma lista, cada uma com o **perfil** embaixo do nome. Primeiro os administradores do painel, com a marca **você** na conta de quem está usando o painel e quantas sessões cada um tem abertas; depois os usuários do FTP, um por linha: pasta, com a marca **dividida** quando outro usuário também a alcança, e o nome, com a marca **bloqueado** quando o FTP o está recusando por senhas erradas demais, espaço usado, quantidade de arquivos e último envio; a coluna **TLS** diz se o usuário é obrigado a usar TLS | Criar, escolhendo o perfil (Administrador, Completo, Envio, Só envio ou Leitura), a pasta e, para equipamento sem suporte a TLS, já dispensado do TLS; editar, para trocar o perfil, a pasta e os limites e tirar um bloqueio; trocar a senha; remover, com a pasta dele ou sem ela; abrir a pasta do usuário na aba Arquivos; dispensar um usuário do TLS e voltar a exigir; trocar a senha e o nome de um administrador e removê-lo. Em cada linha, uma ação fica à vista (**Editar**, no usuário do FTP; **Trocar senha**, no administrador) e as demais ficam no menu **⋯** (Mais ações) da linha |
+| Arquivos | As pastas dos usuários do FTP e o que há em cada uma: nome, tamanho e data de cada arquivo | Entrar nas pastas, pelo nome ou pelo botão **Abrir**, baixar um arquivo pelo navegador, enviar um arquivo para a pasta aberta, criar uma pasta, trocar o nome e apagar arquivo e pasta, mandar um arquivo na hora a um [destino](#destinos) gravado, e abrir o cadastro de usuário já com a pasta aberta. Em cada linha, **Abrir** ou **Baixar** fica à vista e as demais ações ficam no menu **⋯** (Mais ações) da linha |
 | Destinos | Os lugares de fora para onde o painel envia sozinho os arquivos das pastas, armazenamentos S3, remotos do rclone e bots do Telegram: se cada um está ligado, a pasta, o intervalo, a última passada e o total enviado, sem mostrar os segredos | **Configurar**, **Testar**, **Enviar agora**, **Alterar** e **Remover** cada destino; com o destino gravado, a aba Arquivos ganha o botão de enviar um arquivo na hora: veja [Destinos](#destinos) |
 | Servidor | Os três containers da stack (servidor FTP, painel e frente web), cada um com o que usa de processador, memória e processos contra o que foi alocado a ele, e, separados, os recursos do servidor em que a stack roda: processador, memória, disco e rede do FTP, com o estado, a medida de agora e o histórico dos últimos minutos | Só consultar; **Atualizar sozinha** refaz a leitura a cada 10 s, sem contar como uso da sessão: veja [Servidor](#servidor) |
 | Serviço | O que o serviço guarda (usuários por perfil, arquivos, espaço usado e o tamanho de cada pasta) e o envio aos destinos: para cada destino gravado, o que já foi enviado, o que não foi, com o motivo, e o que está na fila, com o nome dos arquivos | Só consultar; nada é enviado, repetido nem apagado por ela: veja [Serviço](#servico) |
@@ -153,14 +153,14 @@ Em inglês e em espanhol mudam todas as telas, os avisos, os erros dos formulár
 | Criar um usuário | Usuários ➜ **Novo usuário** | Cria a conta, com o perfil marcado, e a pasta dela: `DATA_DIR/dados/<usuario>` com o campo **Pasta** em branco, ou a pasta escolhida. Com a senha em branco, o painel gera uma senha forte e a mostra **uma única vez** |
 | Escolher o que o usuário pode fazer | Usuários ➜ **Novo usuário**, campo **Perfil**; depois, **Editar**, cartão **Perfil** | O usuário passa a ter o perfil escolhido na entrada seguinte dele no FTP: veja [Perfis](#perfis) |
 | Criar um usuário para equipamento sem suporte a TLS | Usuários ➜ **Novo usuário**, com a caixa **Equipamento sem suporte a TLS** | O usuário já nasce dispensado do TLS e o equipamento entra em seguida. Sem marcar a caixa, o usuário só entra com TLS |
-| Trocar a senha | Usuários ➜ **Trocar senha** | A senha antiga deixa de valer no próximo login |
+| Trocar a senha | Usuários ➜ **Trocar senha**, no menu **⋯** (Mais ações) da linha | A senha antiga deixa de valer no próximo login |
 | Trocar a pasta | Usuários ➜ **Editar** | O usuário passa a entrar na pasta nova na entrada seguinte. **Os arquivos da pasta anterior continuam nela**, sem serem movidos nem apagados |
 | Limitar um usuário | Usuários ➜ **Editar**, cartão **Limites** | Sessões ao mesmo tempo, taxa de download e de envio, horário de entrada e downloads ao mesmo tempo pelo painel, só para aquele usuário. Campo em branco: vale o limite da stack. Vale na entrada seguinte dele no FTP |
 | Liberar outra pasta a um usuário | Usuários ➜ **Editar**, cartão **Outras pastas** | O usuário passa a abrir aquela pasta no painel, com a permissão escolhida só para ela: Leitura, Envio ou Completo. A pasta do cadastro continua só dele, e por FTP nada muda: veja [Outras pastas](#outras-pastas) |
-| Remover um usuário | Usuários ➜ **Remover** | Pede confirmação. A conta some; **os arquivos da pasta são preservados** |
-| Remover um usuário e a pasta dele | Usuários ➜ **Remover**, com a caixa **Apagar também a pasta e tudo o que há nela** | Pede também a sua senha atual. A conta some e a pasta é apagada com tudo o que tem dentro, **sem lixeira**. A caixa só aparece quando a pasta é só dele |
-| Deixar um usuário entrar sem TLS | Usuários ➜ **Dispensar TLS**, ou a caixa **Equipamento sem suporte a TLS** em **Novo usuário** | Pede confirmação e vale em instantes, sem derrubar quem está conectado; os demais continuam obrigados a usar TLS |
-| Voltar a exigir o TLS de um usuário | Usuários ➜ **Exigir TLS**, ou **Editar**, cartão **TLS** | Pede confirmação e vale em instantes, para as entradas seguintes dele. Troque a senha dele, que passou em texto puro |
+| Remover um usuário | Usuários ➜ **Remover**, no menu **⋯** (Mais ações) da linha | Pede confirmação. A conta some; **os arquivos da pasta são preservados** |
+| Remover um usuário e a pasta dele | Usuários ➜ **Remover**, no menu **⋯** (Mais ações) da linha, com a caixa **Apagar também a pasta e tudo o que há nela** | Pede também a sua senha atual. A conta some e a pasta é apagada com tudo o que tem dentro, **sem lixeira**. A caixa só aparece quando a pasta é só dele |
+| Deixar um usuário entrar sem TLS | Usuários ➜ **Dispensar TLS**, no menu **⋯** (Mais ações) da linha, ou a caixa **Equipamento sem suporte a TLS** em **Novo usuário** | Pede confirmação e vale em instantes, sem derrubar quem está conectado; os demais continuam obrigados a usar TLS |
+| Voltar a exigir o TLS de um usuário | Usuários ➜ **Exigir TLS**, no menu **⋯** (Mais ações) da linha, ou **Editar**, cartão **TLS** | Pede confirmação e vale em instantes, para as entradas seguintes dele. Troque a senha dele, que passou em texto puro |
 
 **Resultado esperado:** o usuário criado entra por FTPS logo em seguida, sem reiniciar o FTP.
 
@@ -401,9 +401,9 @@ A aba Arquivos mostra as pastas de `DATA_DIR/dados`, entrega pelo navegador qual
 4. Para criar uma pasta, entre na pasta onde ela vai ficar, escreva o nome em **Nova pasta** e clique em **Criar pasta**.
 5. Para enviar um arquivo, entre na pasta onde ele vai ficar, escolha o arquivo no cartão **Enviar arquivo** e clique em **Enviar arquivo**. Para gravar com outro nome, preencha **Gravar com o nome**.
 6. Para prender um usuário a uma pasta, entre nela e clique em **Novo usuário nesta pasta**: o cadastro abre com o campo **Pasta** preenchido.
-7. Para trocar o nome de um arquivo ou de uma pasta, clique em **Renomear** na linha dele, escreva o nome novo, digite a sua senha atual e clique em **Trocar nome**. O item continua na mesma pasta.
-8. Para apagar um arquivo ou uma pasta, clique em **Apagar** na linha dele, marque a caixa de confirmação, digite a sua senha atual e clique em **Apagar de vez**.
-9. Para mandar um arquivo ao bot do Telegram, ao remoto do rclone ou ao S3 na hora, clique em **Telegram**, em **rclone** ou em **S3** na linha dele. Os botões aparecem depois que o destino é gravado: veja [Destinos](#destinos).
+7. Para trocar o nome de um arquivo ou de uma pasta, abra o menu **⋯** (Mais ações) da linha dele, clique em **Renomear**, escreva o nome novo, digite a sua senha atual e clique em **Trocar nome**. O item continua na mesma pasta.
+8. Para apagar um arquivo ou uma pasta, abra o menu **⋯** (Mais ações) da linha dele, clique em **Apagar**, marque a caixa de confirmação, digite a sua senha atual e clique em **Apagar de vez**.
+9. Para mandar um arquivo ao bot do Telegram, ao remoto do rclone ou ao S3 na hora, abra o menu **⋯** (Mais ações) da linha dele e clique em **Telegram**, em **rclone** ou em **S3**. Os botões aparecem depois que o destino é gravado: veja [Destinos](#destinos).
 
 **Resultado esperado:** o arquivo salvo é idêntico ao que o equipamento enviou, e a aba Log ganha a linha `Arquivo baixado`, com o administrador, o caminho e o tamanho. A pasta criada aparece na lista com o aviso `Pasta criada.`, vazia, já com o dono e a permissão que o FTP usa, e fica na aba Log como `Pasta criada`. O arquivo enviado aparece na lista com o aviso `Arquivo enviado.`, com o dono e a permissão dos arquivos que chegam por FTP, e fica na aba Log como `Arquivo enviado pelo painel`. O item renomeado aparece com o nome novo e o aviso `Nome trocado.`, com o mesmo conteúdo, dono e permissão; o apagado some da lista com o aviso `Apagado.`. Os dois ficam na aba Log, como `Arquivo ou pasta renomeado` e `Arquivo ou pasta apagado`.
 
@@ -411,9 +411,9 @@ A aba Arquivos mostra as pastas de `DATA_DIR/dados`, entrega pelo navegador qual
 
 | Na lista | O que aparece | O que dá para fazer |
 |---|---|---|
-| Pasta | Nome e data da última alteração; dentro dela, a linha `Pasta do usuário do FTP` diz de quem é | Entrar, pelo nome ou pelo botão **Abrir**, renomear e apagar |
-| Arquivo | Nome, tamanho e data da última alteração | Baixar, renomear e apagar; com um destino gravado, enviar ao bot do Telegram, ao remoto do rclone ou ao S3 |
-| Item marcado `link simbólico` ou `arquivo especial` | Nome e data | Renomear e apagar; o painel não abre nem baixa, e mostra **não abre aqui** no lugar do botão. Apagar um link simbólico apaga só o link, nunca aquilo para onde ele aponta |
+| Pasta | Nome e data da última alteração; dentro dela, a linha `Pasta do usuário do FTP` diz de quem é | Entrar, pelo nome ou pelo botão **Abrir**; renomear e apagar, no menu **⋯** (Mais ações) da linha |
+| Arquivo | Nome, tamanho e data da última alteração | Baixar; renomear e apagar e, com um destino gravado, enviar ao bot do Telegram, ao remoto do rclone ou ao S3, no menu **⋯** (Mais ações) da linha |
+| Item marcado `link simbólico` ou `arquivo especial` | Nome e data | Renomear e apagar, no menu **⋯** (Mais ações) da linha; o painel não abre nem baixa, e mostra **não abre aqui** no lugar do botão. Apagar um link simbólico apaga só o link, nunca aquilo para onde ele aponta |
 
 Limites:
 
@@ -493,7 +493,7 @@ O dono dos arquivos pega os próprios backups pelo navegador, sem depender de qu
 4. Clique em **Baixar** na linha do arquivo. O navegador salva o arquivo com o nome original.
 5. Com o perfil Envio ou Completo, o cartão **Nova pasta**, abaixo da lista, cria uma pasta vazia dentro da que está aberta.
 6. Com a permissão de envio pelo painel, dada pelo administrador, o cartão **Enviar arquivo** grava um arquivo na pasta que está aberta: veja [Enviar arquivo pelo painel](#enviar-arquivo).
-7. Com o perfil Completo, cada linha tem **Renomear** e **Apagar**. Os dois pedem a senha do FTP da própria conta; apagar pede também a caixa de confirmação, e não tem lixeira.
+7. Com o perfil Completo, o menu **⋯** (Mais ações) de cada linha tem **Renomear** e **Apagar**. Os dois pedem a senha do FTP da própria conta; apagar pede também a caixa de confirmação, e não tem lixeira.
 8. Clique em **Sair** ao terminar.
 
 **Resultado esperado:** o arquivo salvo é idêntico ao que o equipamento enviou, e a aba Log, que só o administrador vê, ganha as linhas `Entrada` e `Arquivo baixado`, com o nome do usuário do FTP, o caminho e o tamanho. Pasta criada, arquivo enviado, nome trocado e item apagado ganham a linha deles, com o mesmo usuário.
@@ -769,10 +769,10 @@ O maior arquivo que o bot envia de uma vez é o de [`PAINEL_TELEGRAM_MAX_MB`](co
 | Novo com o mesmo acesso | Abre o formulário de um destino novo do mesmo tipo. Campo de segredo em branco copia o deste destino, no servidor | Sim, para gravar |
 | Remover | Apaga a configuração, o andamento e os segredos deste destino, e só dele. O que já foi enviado continua lá, e nenhum arquivo do servidor é apagado | Sim |
 
-**Enviar um arquivo na hora.** Depois que um destino é gravado, cada arquivo da aba [Arquivos](#arquivos) ganha um botão com o nome dele, **Telegram**, **rclone** ou **S3**, ao lado do **Baixar**. O botão envia aquele arquivo ao destino naquele momento, com o que está gravado.
+**Enviar um arquivo na hora.** Depois que um destino é gravado, cada arquivo da aba [Arquivos](#arquivos) ganha um botão com o nome dele, **Telegram**, **rclone** ou **S3**, no menu **⋯** (Mais ações) da linha, ao lado do **Baixar**. O botão envia aquele arquivo ao destino naquele momento, com o que está gravado.
 
 1. Abra a aba **Arquivos** e entre na pasta do arquivo.
-2. Na linha do arquivo, clique em **Telegram**, em **rclone** ou em **S3**.
+2. No menu **⋯** (Mais ações) da linha do arquivo, clique em **Telegram**, em **rclone** ou em **S3**.
 3. Com mais de um destino pronto daquele tipo, escolha na tela seguinte o **Destino que recebe** e clique em **Enviar**.
 
 **Resultado esperado:** a tela volta para a mesma pasta com o aviso **Bot do Telegram: arquivo enviado**, **Remoto do rclone: arquivo enviado** ou **Armazenamento S3: arquivo enviado**, com o nome do destino quando ele tem um. Quando o envio passa de 20 segundos, o aviso diz que ele continua em segundo plano, e o resultado aparece na aba Log. Quando não dá certo, o aviso traz o motivo em uma frase.
@@ -1003,8 +1003,8 @@ Cada pessoa que administra o painel tem o **próprio usuário e a própria senha
 |---|---|---|
 | Criar um administrador | Usuários ➜ **Novo usuário**, com o perfil **Administrador** | Cria a conta. Os campos de pasta e de TLS saem da tela, e entra o da sua senha atual. Com a senha em branco, o painel gera uma senha forte e a mostra **uma única vez** |
 | Trocar a senha, a minha ou a de outro | Usuários ➜ **Trocar senha**, na linha do administrador | A senha antiga deixa de valer na hora e as outras sessões desse administrador são encerradas |
-| Trocar o nome, o meu ou o de outro | Usuários ➜ **Trocar nome**, na linha do administrador | A entrada passa a ser pelo nome novo; a senha continua a mesma |
-| Remover um administrador | Usuários ➜ **Remover**, na linha do administrador | A conta some e as sessões dela são encerradas |
+| Trocar o nome, o meu ou o de outro | Usuários ➜ **Trocar nome**, no menu **⋯** (Mais ações) da linha do administrador | A entrada passa a ser pelo nome novo; a senha continua a mesma |
+| Remover um administrador | Usuários ➜ **Remover**, no menu **⋯** (Mais ações) da linha do administrador | A conta some e as sessões dela são encerradas |
 
 **Resultado esperado:** a lista volta com o aviso da alteração (`Administrador criado.`, `Senha trocada.`, `Nome trocado.` ou `Administrador removido.`, com o aviso das sessões encerradas) e o administrador novo entra logo em seguida, sem reiniciar nada.
 
@@ -1046,7 +1046,7 @@ Toda conta que entra no painel passa pela senha **e** pelo código de seis dígi
 |---|---|---|
 | Cadastrar o meu | Tela de entrada, depois de usuário e senha | A tela **Cadastre o segundo fator** mostra o código QR e a chave. Leia com o aplicativo e digite o código que ele mostrar |
 | Entrar depois de cadastrado | Tela de entrada | Depois de usuário e senha, a tela **Código de verificação** pede o código do aplicativo |
-| Trocar de aparelho ou de aplicativo | Usuários ➜ **Segundo fator**, na linha da conta | Pede a senha de quem está no painel. A chave é apagada e, na próxima entrada, a conta cadastra de novo, com uma chave nova |
+| Trocar de aparelho ou de aplicativo | Usuários ➜ **Segundo fator**, no menu **⋯** (Mais ações) da linha da conta | Pede a senha de quem está no painel. A chave é apagada e, na próxima entrada, a conta cadastra de novo, com uma chave nova |
 | Ver quem já cadastrou | Usuários: na linha do administrador, `segundo fator ligado` ou `cadastra o segundo fator na próxima entrada`; na do usuário do FTP, o botão **Segundo fator** aparece para quem cadastrou | A aba Segurança, item **Segundo fator**, lista os administradores que ainda não cadastraram |
 
 **Cadastrar, passo a passo:**
@@ -1062,7 +1062,7 @@ Toda conta que entra no painel passa pela senha **e** pelo código de seis dígi
 
 **Entrar:** digite usuário e senha como sempre. A tela seguinte pede o código; digite o que o aplicativo mostra naquele momento e clique em **Confirmar**. O painel só abre depois do código certo.
 
-**Perdi ou troquei o aparelho:** peça a um administrador para desligar o segundo fator da sua conta, em Usuários ➜ **Segundo fator**. Na entrada seguinte, o painel pede o cadastro de novo. Sem outro administrador, quem tem acesso ao servidor desliga pelo terminal:
+**Perdi ou troquei o aparelho:** peça a um administrador para desligar o segundo fator da sua conta, em Usuários ➜ **Segundo fator**, no menu **⋯** (Mais ações) da linha dela. Na entrada seguinte, o painel pede o cadastro de novo. Sem outro administrador, quem tem acesso ao servidor desliga pelo terminal:
 
 ```bash
 docker compose exec painel python3 /opt/painel/servidor.py --segundo-fator desligar NOME
@@ -1080,8 +1080,8 @@ Para o usuário do FTP, o nome leva `ftp.` na frente: `--segundo-fator desligar 
 
 | Quero | Onde | O que acontece |
 |---|---|---|
-| Ligar o meu | Usuários ➜ **Segundo fator**, na minha linha | O painel mostra o código QR e a chave. Leia com o aplicativo e confirme com o código que ele mostrar e a sua senha |
-| Desligar o meu ou o de outro | Usuários ➜ **Segundo fator**, na linha da conta | Pede a sua senha. A chave é apagada e a conta volta a entrar só com usuário e senha |
+| Ligar o meu | Usuários ➜ **Segundo fator**, no menu **⋯** (Mais ações) da minha linha | O painel mostra o código QR e a chave. Leia com o aplicativo e confirme com o código que ele mostrar e a sua senha |
+| Desligar o meu ou o de outro | Usuários ➜ **Segundo fator**, no menu **⋯** (Mais ações) da linha da conta | Pede a sua senha. A chave é apagada e a conta volta a entrar só com usuário e senha |
 | Ver quem está sem ele | Usuários, na linha de cada administrador, ou aba Segurança, item **Segundo fator dos administradores** | `segundo fator ligado` ou `sem segundo fator` |
 
 Quem já tinha o segundo fator continua com ele ao trocar o valor da variável, nos dois sentidos: a chave gravada não muda.

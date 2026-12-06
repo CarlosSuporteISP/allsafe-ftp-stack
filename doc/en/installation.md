@@ -143,7 +143,7 @@ Open the address of the panel in the browser and sign in with the user `admin` (
 
 Which profile to use: [Profiles](profiles.md). On the `xlarge` and `extended` profiles the startup takes minutes, because Docker publishes the passive ports one by one: [startup time](profiles.md#tempo-de-subida).
 
-> ⚠️ **Old device that does not speak TLS?** The default requires TLS and refuses that device. To accept without TLS only its user, an administrator exempts it in the panel, when creating the user or in Users ➜ **Exempt from TLS**; to accept it from everyone, there is `FTP_TLS_MODE=0` (or `1`). On either path, whoever gets in without TLS leaves password and file readable to whoever is on the same network. Read the conditions first: [Security](security.md#ftp-sem-tls).
+> ⚠️ **Old device that does not speak TLS?** The default requires TLS and refuses that device. To accept without TLS only its user, an administrator exempts it in the panel, when creating the user or in Users ➜ **Exempt from TLS**, in the **⋯** (More actions) menu of the row; to accept it from everyone, there is `FTP_TLS_MODE=0` (or `1`). On either path, whoever gets in without TLS leaves password and file readable to whoever is on the same network. Read the conditions first: [Security](security.md#ftp-sem-tls).
 
 <details>
 <summary>Technical detail — what <code>deploy.sh</code> and the entrypoint do</summary>

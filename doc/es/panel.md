@@ -78,8 +78,8 @@ docker compose exec painel openssl x509 -in /painel/tls/painel-cert.pem -noout -
 | Pestaña | Qué muestra | Qué se puede hacer |
 |---|---|---|
 | Visión general | FTP en servicio o fuera, cantidad de usuarios, espacio usado y libre, último envío, validez del certificado del FTP, el modo de TLS del FTP, la franja **Servidor y contenedores** (procesador y memoria del servidor y de los contenedores de la stack, cada uno con el uso frente a lo que hay o a lo que fue asignado), la franja **Envío a los destinos** (destinos activados, enviados, en la cola y no enviados, cuando hay destino guardado), los archivos recibidos por día en los últimos 14 días, el último envío de cada usuario, el espacio de cada carpeta, los datos para configurar el equipo (servidor, puerto de control, puertos pasivos, protocolo) y los últimos registros de la actividad | Solo consultar; cada tarjeta termina en el atajo a la pestaña del detalle |
-| Usuarios | Todas las cuentas en una lista, cada una con el **perfil** debajo del nombre. Primero los administradores del panel, con la etiqueta **usted** en la cuenta de quien está usando el panel y cuántas sesiones tiene abiertas cada uno; después los usuarios del FTP, uno por fila: carpeta, con la etiqueta **compartida** cuando otro usuario también la alcanza, y el nombre, con la etiqueta **bloqueado** cuando el FTP lo está rechazando por demasiadas contraseñas incorrectas, espacio usado, cantidad de archivos y último envío; la columna **TLS** dice si el usuario está obligado a usar TLS | Crear, eligiendo el perfil (Administrador, Completo, Envío, Solo envío o Lectura), la carpeta y, para equipo sin soporte de TLS, ya dispensado del TLS; editar, para cambiar el perfil, la carpeta y los límites y quitar un bloqueo; cambiar la contraseña; eliminar, con su carpeta o sin ella; abrir la carpeta del usuario en la pestaña Archivos; dispensar a un usuario del TLS y volver a exigirlo; cambiar la contraseña y el nombre de un administrador y eliminarlo |
-| Archivos | Las carpetas de los usuarios del FTP y lo que hay en cada una: nombre, tamaño y fecha de cada archivo | Entrar en las carpetas, por el nombre o por el botón **Abrir**, descargar un archivo por el navegador, enviar un archivo a la carpeta abierta, crear una carpeta, cambiar el nombre y borrar archivo y carpeta, mandar un archivo en el acto a un [destino](#destinos) guardado, y abrir el registro de usuario ya con la carpeta abierta |
+| Usuarios | Todas las cuentas en una lista, cada una con el **perfil** debajo del nombre. Primero los administradores del panel, con la etiqueta **usted** en la cuenta de quien está usando el panel y cuántas sesiones tiene abiertas cada uno; después los usuarios del FTP, uno por fila: carpeta, con la etiqueta **compartida** cuando otro usuario también la alcanza, y el nombre, con la etiqueta **bloqueado** cuando el FTP lo está rechazando por demasiadas contraseñas incorrectas, espacio usado, cantidad de archivos y último envío; la columna **TLS** dice si el usuario está obligado a usar TLS | Crear, eligiendo el perfil (Administrador, Completo, Envío, Solo envío o Lectura), la carpeta y, para equipo sin soporte de TLS, ya dispensado del TLS; editar, para cambiar el perfil, la carpeta y los límites y quitar un bloqueo; cambiar la contraseña; eliminar, con su carpeta o sin ella; abrir la carpeta del usuario en la pestaña Archivos; dispensar a un usuario del TLS y volver a exigirlo; cambiar la contraseña y el nombre de un administrador y eliminarlo. En cada fila una acción queda a la vista (**Editar**, en el usuario del FTP; **Cambiar contraseña**, en el administrador) y las demás quedan en el menú **⋯** (Más acciones) de la fila |
+| Archivos | Las carpetas de los usuarios del FTP y lo que hay en cada una: nombre, tamaño y fecha de cada archivo | Entrar en las carpetas, por el nombre o por el botón **Abrir**, descargar un archivo por el navegador, enviar un archivo a la carpeta abierta, crear una carpeta, cambiar el nombre y borrar archivo y carpeta, mandar un archivo en el acto a un [destino](#destinos) guardado, y abrir el registro de usuario ya con la carpeta abierta. En cada fila, **Abrir** o **Descargar** queda a la vista y las demás acciones quedan en el menú **⋯** (Más acciones) de la fila |
 | Destinos | Los lugares de fuera a donde el panel envía por sí solo los archivos de las carpetas, almacenamientos S3, remotos del rclone y bots de Telegram: si cada uno está activado, la carpeta, el intervalo, la última pasada y el total enviado, sin mostrar los secretos | **Configurar**, **Probar**, **Enviar ahora**, **Modificar** y **Eliminar** cada destino; con el destino guardado, la pestaña Archivos gana el botón de enviar un archivo en el acto: vea [Destinos](#destinos) |
 | Servidor | Los tres contenedores de la stack (servidor FTP, panel y frente web), cada uno con lo que usa de procesador, memoria y procesos frente a lo que le fue asignado, y, separados, los recursos del servidor en que la stack corre: procesador, memoria, disco y red del FTP, con el estado, la medida de ahora y el historial de los últimos minutos | Solo consultar; **Actualizar sola** rehace la lectura cada 10 s, sin contar como uso de la sesión: vea [Servidor](#servidor) |
 | Servicio | Lo que guarda el servicio (usuarios por perfil, archivos, espacio usado y el tamaño de cada carpeta) y el envío a los destinos: para cada destino guardado, lo que ya se envió, lo que no, con el motivo, y lo que está en la cola, con el nombre de los archivos | Solo consultar; nada se envía, se repite ni se borra por ella: vea [Servicio](#servico) |
@@ -153,14 +153,14 @@ En inglés y en español cambian todas las pantallas, los avisos, los errores de
 | Crear un usuario | Usuarios ➜ **Nuevo usuario** | Crea la cuenta, con el perfil marcado, y su carpeta: `DATA_DIR/dados/<usuario>` con el campo **Carpeta** en blanco, o la carpeta elegida. Con la contraseña en blanco, el panel genera una contraseña fuerte y la muestra **una única vez** |
 | Elegir lo que el usuario puede hacer | Usuarios ➜ **Nuevo usuario**, campo **Perfil**; después, **Editar**, tarjeta **Perfil** | El usuario pasa a tener el perfil elegido en su siguiente entrada en el FTP: vea [Perfiles](#perfis) |
 | Crear un usuario para equipo sin soporte de TLS | Usuarios ➜ **Nuevo usuario**, con la casilla **Equipo sin soporte de TLS** | El usuario ya nace dispensado del TLS y el equipo entra enseguida. Sin marcar la casilla, el usuario solo entra con TLS |
-| Cambiar la contraseña | Usuarios ➜ **Cambiar contraseña** | La contraseña antigua deja de valer en el próximo inicio de sesión |
+| Cambiar la contraseña | Usuarios ➜ **Cambiar contraseña**, en el menú **⋯** (Más acciones) de la fila | La contraseña antigua deja de valer en el próximo inicio de sesión |
 | Cambiar la carpeta | Usuarios ➜ **Editar** | El usuario pasa a entrar en la carpeta nueva en la siguiente entrada. **Los archivos de la carpeta anterior siguen en ella**, sin ser movidos ni borrados |
 | Limitar a un usuario | Usuarios ➜ **Editar**, tarjeta **Límites** | Sesiones al mismo tiempo, tasa de descarga y de envío, horario de entrada y descargas al mismo tiempo por el panel, solo para ese usuario. Campo en blanco: vale el límite de la stack. Vale en su siguiente entrada en el FTP |
 | Liberar otra carpeta a un usuario | Usuarios ➜ **Editar**, tarjeta **Otras carpetas** | El usuario pasa a abrir esa carpeta en el panel, con el permiso elegido solo para ella: Lectura, Envío o Completo. La carpeta del registro sigue siendo solo suya, y por FTP nada cambia: vea [Otras carpetas](#outras-pastas) |
-| Eliminar a un usuario | Usuarios ➜ **Eliminar** | Pide confirmación. La cuenta desaparece; **los archivos de la carpeta se conservan** |
-| Eliminar a un usuario y su carpeta | Usuarios ➜ **Eliminar**, con la casilla **Borrar también la carpeta y todo lo que hay en ella** | Pide también su contraseña actual. La cuenta desaparece y la carpeta se borra con todo lo que tiene dentro, **sin papelera**. La casilla solo aparece cuando la carpeta es solo de él |
-| Dejar que un usuario entre sin TLS | Usuarios ➜ **Dispensar del TLS**, o la casilla **Equipo sin soporte de TLS** en **Nuevo usuario** | Pide confirmación y vale en instantes, sin derribar a quien está conectado; los demás siguen obligados a usar TLS |
-| Volver a exigir el TLS de un usuario | Usuarios ➜ **Exigir TLS**, o **Editar**, tarjeta **TLS** | Pide confirmación y vale en instantes, para sus siguientes entradas. Cambie su contraseña, que pasó en texto plano |
+| Eliminar a un usuario | Usuarios ➜ **Eliminar**, en el menú **⋯** (Más acciones) de la fila | Pide confirmación. La cuenta desaparece; **los archivos de la carpeta se conservan** |
+| Eliminar a un usuario y su carpeta | Usuarios ➜ **Eliminar**, en el menú **⋯** (Más acciones) de la fila, con la casilla **Borrar también la carpeta y todo lo que hay en ella** | Pide también su contraseña actual. La cuenta desaparece y la carpeta se borra con todo lo que tiene dentro, **sin papelera**. La casilla solo aparece cuando la carpeta es solo de él |
+| Dejar que un usuario entre sin TLS | Usuarios ➜ **Dispensar del TLS**, en el menú **⋯** (Más acciones) de la fila, o la casilla **Equipo sin soporte de TLS** en **Nuevo usuario** | Pide confirmación y vale en instantes, sin derribar a quien está conectado; los demás siguen obligados a usar TLS |
+| Volver a exigir el TLS de un usuario | Usuarios ➜ **Exigir TLS**, en el menú **⋯** (Más acciones) de la fila, o **Editar**, tarjeta **TLS** | Pide confirmación y vale en instantes, para sus siguientes entradas. Cambie su contraseña, que pasó en texto plano |
 
 **Resultado esperado:** el usuario creado entra por FTPS enseguida, sin reiniciar el FTP.
 
@@ -401,9 +401,9 @@ La pestaña Archivos muestra las carpetas de `DATA_DIR/dados`, entrega por el na
 4. Para crear una carpeta, entre en la carpeta donde va a quedar, escriba el nombre en **Nueva carpeta** y haga clic en **Crear carpeta**.
 5. Para enviar un archivo, entre en la carpeta donde va a quedar, elija el archivo en la tarjeta **Enviar archivo** y haga clic en **Enviar archivo**. Para guardarlo con otro nombre, rellene **Guardar con el nombre**.
 6. Para atar un usuario a una carpeta, entre en ella y haga clic en **Nuevo usuario en esta carpeta**: el registro abre con el campo **Carpeta** rellenado.
-7. Para cambiar el nombre de un archivo o de una carpeta, haga clic en **Renombrar** en su fila, escriba el nombre nuevo, escriba su contraseña actual y haga clic en **Cambiar nombre**. El elemento sigue en la misma carpeta.
-8. Para borrar un archivo o una carpeta, haga clic en **Borrar** en su fila, marque la casilla de confirmación, escriba su contraseña actual y haga clic en **Borrar definitivamente**.
-9. Para mandar un archivo al bot de Telegram, al remoto del rclone o al S3 en el acto, haga clic en **Telegram**, en **rclone** o en **S3** en su fila. Los botones aparecen después de que el destino es guardado: vea [Destinos](#destinos).
+7. Para cambiar el nombre de un archivo o de una carpeta, abra el menú **⋯** (Más acciones) de su fila, haga clic en **Renombrar**, escriba el nombre nuevo, escriba su contraseña actual y haga clic en **Cambiar nombre**. El elemento sigue en la misma carpeta.
+8. Para borrar un archivo o una carpeta, abra el menú **⋯** (Más acciones) de su fila, haga clic en **Borrar**, marque la casilla de confirmación, escriba su contraseña actual y haga clic en **Borrar definitivamente**.
+9. Para mandar un archivo al bot de Telegram, al remoto del rclone o al S3 en el acto, abra el menú **⋯** (Más acciones) de su fila y haga clic en **Telegram**, en **rclone** o en **S3**. Los botones aparecen después de que el destino es guardado: vea [Destinos](#destinos).
 
 **Resultado esperado:** el archivo guardado es idéntico al que el equipo envió, y la pestaña Log gana la línea `Archivo descargado`, con el administrador, la ruta y el tamaño. La carpeta creada aparece en la lista con el aviso `Carpeta creada.`, vacía, ya con el dueño y el permiso que el FTP usa, y queda en la pestaña Log como `Carpeta creada`. El archivo enviado aparece en la lista con el aviso `Archivo enviado.`, con el dueño y el permiso de los archivos que llegan por FTP, y queda en la pestaña Log como `Archivo enviado por el panel`. El elemento renombrado aparece con el nombre nuevo y el aviso `Nombre cambiado.`, con el mismo contenido, dueño y permiso; el borrado desaparece de la lista con el aviso `Borrado.`. Los dos quedan en la pestaña Log, como `Archivo o carpeta renombrado` y `Archivo o carpeta borrado`.
 
@@ -411,9 +411,9 @@ La pestaña Archivos muestra las carpetas de `DATA_DIR/dados`, entrega por el na
 
 | En la lista | Qué aparece | Qué se puede hacer |
 |---|---|---|
-| Carpeta | Nombre y fecha de la última modificación; dentro de ella, la línea `Carpeta del usuario del FTP` dice de quién es | Entrar, por el nombre o por el botón **Abrir**, renombrar y borrar |
-| Archivo | Nombre, tamaño y fecha de la última modificación | Descargar, renombrar y borrar; con un destino guardado, enviar al bot de Telegram, al remoto del rclone o al S3 |
-| Elemento marcado `enlace simbólico` o `archivo especial` | Nombre y fecha | Renombrar y borrar; el panel no lo abre ni lo descarga, y muestra **no se abre aquí** en lugar del botón. Borrar un enlace simbólico borra solo el enlace, nunca aquello a lo que apunta |
+| Carpeta | Nombre y fecha de la última modificación; dentro de ella, la línea `Carpeta del usuario del FTP` dice de quién es | Entrar, por el nombre o por el botón **Abrir**; renombrar y borrar, en el menú **⋯** (Más acciones) de la fila |
+| Archivo | Nombre, tamaño y fecha de la última modificación | Descargar; renombrar y borrar y, con un destino guardado, enviar al bot de Telegram, al remoto del rclone o al S3, en el menú **⋯** (Más acciones) de la fila |
+| Elemento marcado `enlace simbólico` o `archivo especial` | Nombre y fecha | Renombrar y borrar, en el menú **⋯** (Más acciones) de la fila; el panel no lo abre ni lo descarga, y muestra **no se abre aquí** en lugar del botón. Borrar un enlace simbólico borra solo el enlace, nunca aquello a lo que apunta |
 
 Límites:
 
@@ -493,7 +493,7 @@ El dueño de los archivos obtiene sus propias copias de seguridad por el navegad
 4. Haga clic en **Descargar** en la fila del archivo. El navegador guarda el archivo con el nombre original.
 5. Con el perfil Envío o Completo, la tarjeta **Nueva carpeta**, debajo de la lista, crea una carpeta vacía dentro de la que está abierta.
 6. Con el permiso de envío por el panel, dado por el administrador, la tarjeta **Enviar archivo** guarda un archivo en la carpeta que está abierta: vea [Enviar archivo por el panel](#enviar-arquivo).
-7. Con el perfil Completo, cada fila tiene **Renombrar** y **Borrar**. Los dos piden la contraseña del FTP de la propia cuenta; borrar pide también la casilla de confirmación, y no tiene papelera.
+7. Con el perfil Completo, el menú **⋯** (Más acciones) de cada fila tiene **Renombrar** y **Borrar**. Los dos piden la contraseña del FTP de la propia cuenta; borrar pide también la casilla de confirmación, y no tiene papelera.
 8. Haga clic en **Salir** al terminar.
 
 **Resultado esperado:** el archivo guardado es idéntico al que el equipo envió, y la pestaña Log, que solo el administrador ve, gana las líneas `Entrada` y `Archivo descargado`, con el nombre del usuario del FTP, la ruta y el tamaño. Carpeta creada, archivo enviado, nombre cambiado y elemento borrado ganan su línea, con el mismo usuario.
@@ -769,10 +769,10 @@ El mayor archivo que el bot envía de una vez es el de [`PAINEL_TELEGRAM_MAX_MB`
 | Nuevo con el mismo acceso | Abre el formulario de un destino nuevo del mismo tipo. Un campo de secreto en blanco copia el de este destino, en el servidor | Sí, para guardar |
 | Eliminar | Borra la configuración, el avance y los secretos de este destino, y solo de él. Lo que ya fue enviado sigue allí, y ningún archivo del servidor se borra | Sí |
 
-**Enviar un archivo en el acto.** Después de que un destino es guardado, cada archivo de la pestaña [Archivos](#arquivos) gana un botón con su nombre, **Telegram**, **rclone** o **S3**, al lado del **Descargar**. El botón envía ese archivo al destino en ese momento, con lo que está guardado.
+**Enviar un archivo en el acto.** Después de que un destino es guardado, cada archivo de la pestaña [Archivos](#arquivos) gana un botón con su nombre, **Telegram**, **rclone** o **S3**, en el menú **⋯** (Más acciones) de la fila, al lado del **Descargar**. El botón envía ese archivo al destino en ese momento, con lo que está guardado.
 
 1. Abra la pestaña **Archivos** y entre en la carpeta del archivo.
-2. En la fila del archivo, haga clic en **Telegram**, en **rclone** o en **S3**.
+2. En el menú **⋯** (Más acciones) de la fila del archivo, haga clic en **Telegram**, en **rclone** o en **S3**.
 3. Con más de un destino listo de ese tipo, elija en la pantalla siguiente el **Destino que recibe** y haga clic en **Enviar**.
 
 **Resultado esperado:** la pantalla vuelve a la misma carpeta con el aviso **Bot de Telegram: archivo enviado**, **Remoto del rclone: archivo enviado** o **Almacenamiento S3: archivo enviado**, con el nombre del destino cuando tiene uno. Cuando el envío pasa de 20 segundos, el aviso dice que sigue en segundo plano, y el resultado aparece en la pestaña Log. Cuando no sale bien, el aviso trae el motivo en una frase.
@@ -1003,8 +1003,8 @@ Cada persona que administra el panel tiene el **propio usuario y la propia contr
 |---|---|---|
 | Crear un administrador | Usuarios ➜ **Nuevo usuario**, con el perfil **Administrador** | Crea la cuenta. Los campos de carpeta y de TLS salen de la pantalla, y entra el de su contraseña actual. Con la contraseña en blanco, el panel genera una contraseña fuerte y la muestra **una única vez** |
 | Cambiar la contraseña, la mía o la de otro | Usuarios ➜ **Cambiar contraseña**, en la fila del administrador | La contraseña antigua deja de valer en el acto y las otras sesiones de ese administrador se cierran |
-| Cambiar el nombre, el mío o el de otro | Usuarios ➜ **Cambiar nombre**, en la fila del administrador | La entrada pasa a ser por el nombre nuevo; la contraseña sigue siendo la misma |
-| Eliminar un administrador | Usuarios ➜ **Eliminar**, en la fila del administrador | La cuenta desaparece y sus sesiones se cierran |
+| Cambiar el nombre, el mío o el de otro | Usuarios ➜ **Cambiar nombre**, en el menú **⋯** (Más acciones) de la fila del administrador | La entrada pasa a ser por el nombre nuevo; la contraseña sigue siendo la misma |
+| Eliminar un administrador | Usuarios ➜ **Eliminar**, en el menú **⋯** (Más acciones) de la fila del administrador | La cuenta desaparece y sus sesiones se cierran |
 
 **Resultado esperado:** la lista vuelve con el aviso de la modificación (`Administrador creado.`, `Contraseña cambiada.`, `Nombre cambiado.` o `Administrador eliminado.`, con el aviso de las sesiones cerradas) y el administrador nuevo entra enseguida, sin reiniciar nada.
 
@@ -1046,7 +1046,7 @@ Toda cuenta que entra en el panel pasa por la contraseña **y** por el código d
 |---|---|---|
 | Registrar el mío | Pantalla de entrada, después de usuario y contraseña | La pantalla **Registre el segundo factor** muestra el código QR y la clave. Léalo con la aplicación y escriba el código que ella muestre |
 | Entrar después de registrado | Pantalla de entrada | Después de usuario y contraseña, la pantalla **Código de verificación** pide el código de la aplicación |
-| Cambiar de aparato o de aplicación | Usuarios ➜ **Segundo factor**, en la fila de la cuenta | Pide la contraseña de quien está en el panel. La clave se borra y, en la próxima entrada, la cuenta registra de nuevo, con una clave nueva |
+| Cambiar de aparato o de aplicación | Usuarios ➜ **Segundo factor**, en el menú **⋯** (Más acciones) de la fila de la cuenta | Pide la contraseña de quien está en el panel. La clave se borra y, en la próxima entrada, la cuenta registra de nuevo, con una clave nueva |
 | Ver quién ya registró | Usuarios: en la fila del administrador, `segundo factor activado` o `registra el segundo factor en el próximo inicio de sesión`; en la del usuario del FTP, el botón **Segundo factor** aparece para quien registró | La pestaña Seguridad, elemento **Segundo factor**, lista los administradores que todavía no registraron |
 
 **Registrar, paso a paso:**
@@ -1062,7 +1062,7 @@ Toda cuenta que entra en el panel pasa por la contraseña **y** por el código d
 
 **Entrar:** escriba usuario y contraseña como siempre. La pantalla siguiente pide el código; escriba el que la aplicación muestra en ese momento y haga clic en **Confirmar**. El panel solo abre después del código correcto.
 
-**Perdí o cambié el aparato:** pida a un administrador que desactive el segundo factor de su cuenta, en Usuarios ➜ **Segundo factor**. En la entrada siguiente, el panel pide el registro de nuevo. Sin otro administrador, quien tiene acceso al servidor lo desactiva por la terminal:
+**Perdí o cambié el aparato:** pida a un administrador que desactive el segundo factor de su cuenta, en Usuarios ➜ **Segundo factor**, en el menú **⋯** (Más acciones) de su fila. En la entrada siguiente, el panel pide el registro de nuevo. Sin otro administrador, quien tiene acceso al servidor lo desactiva por la terminal:
 
 ```bash
 docker compose exec painel python3 /opt/painel/servidor.py --segundo-fator desligar NOMBRE
@@ -1080,8 +1080,8 @@ Para el usuario del FTP, el nombre lleva `ftp.` delante: `--segundo-fator deslig
 
 | Quiero | Dónde | Qué ocurre |
 |---|---|---|
-| Activar el mío | Usuarios ➜ **Segundo factor**, en mi fila | El panel muestra el código QR y la clave. Léalo con la aplicación y confirme con el código que ella muestre y su contraseña |
-| Desactivar el mío o el de otro | Usuarios ➜ **Segundo factor**, en la fila de la cuenta | Pide su contraseña. La clave se borra y la cuenta vuelve a entrar solo con usuario y contraseña |
+| Activar el mío | Usuarios ➜ **Segundo factor**, en el menú **⋯** (Más acciones) de mi fila | El panel muestra el código QR y la clave. Léalo con la aplicación y confirme con el código que ella muestre y su contraseña |
+| Desactivar el mío o el de otro | Usuarios ➜ **Segundo factor**, en el menú **⋯** (Más acciones) de la fila de la cuenta | Pide su contraseña. La clave se borra y la cuenta vuelve a entrar solo con usuario y contraseña |
 | Ver quién está sin él | Usuarios, en la fila de cada administrador, o pestaña Seguridad, elemento **Segundo factor de los administradores** | `segundo factor activado` o `sin segundo factor` |
 
 Quien ya tenía el segundo factor sigue con él al cambiar el valor de la variable, en los dos sentidos: la clave guardada no cambia.

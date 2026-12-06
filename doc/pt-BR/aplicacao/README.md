@@ -715,7 +715,7 @@ Trocar o nome do primeiro administrador pelo painel não mexe no `.env`: o `PAIN
 
 <sub><b>v1.15.0</b> · menu Usuários, tela Ligar o segundo fator, com o segundo fator opcional e uma chave de exemplo que não foi gravada · captura de 2026-10-13</sub>
 
-Com o segundo fator obrigatório, que é o padrão, cada conta cadastra o dela na entrada: veja [Entrar ➜ Cadastre o segundo fator](#entrar). Esta tela é a do segundo fator opcional (`PAINEL_SEGUNDO_FATOR_OBRIGATORIO=nao`) e a de quem desligou o próprio e quer cadastrar de novo sem sair do painel: clique em **Segundo fator** na linha da própria conta. Cada administrador liga o dele, com qualquer aplicativo autenticador de código por tempo (TOTP).
+Com o segundo fator obrigatório, que é o padrão, cada conta cadastra o dela na entrada: veja [Entrar ➜ Cadastre o segundo fator](#entrar). Esta tela é a do segundo fator opcional (`PAINEL_SEGUNDO_FATOR_OBRIGATORIO=nao`) e a de quem desligou o próprio e quer cadastrar de novo sem sair do painel: clique em **Segundo fator**, no menu **⋯** (Mais ações) da linha da própria conta. Cada administrador liga o dele, com qualquer aplicativo autenticador de código por tempo (TOTP).
 
 | Item da tela | O que faz |
 |---|---|
@@ -754,7 +754,7 @@ Com o segundo fator ligado, o mesmo botão **Segundo fator** abre esta tela, na 
 
 <sub><b>v1.15.0</b> · menu Usuários, tela Desligar o segundo fator, de um usuário do FTP · captura de 2026-10-13</sub>
 
-O usuário do FTP cadastra o segundo fator dele na entrada do painel, e só lá. Depois disso, a linha dele na aba Usuários ganha o botão **Segundo fator**, que abre esta tela: o administrador só desliga, não vê a chave e não cadastra por ele. Vale só para o painel: no FTP, a conta continua entrando com a senha.
+O usuário do FTP cadastra o segundo fator dele na entrada do painel, e só lá. Depois disso, o menu **⋯** (Mais ações) da linha dele na aba Usuários ganha o botão **Segundo fator**, que abre esta tela: o administrador só desliga, não vê a chave e não cadastra por ele. Vale só para o painel: no FTP, a conta continua entrando com a senha.
 
 | Item da tela | O que faz |
 |---|---|
@@ -762,7 +762,7 @@ O usuário do FTP cadastra o segundo fator dele na entrada do painel, e só lá.
 | **Sim, desligar o segundo fator** | Apaga a chave guardada do usuário. Com o segundo fator obrigatório, ele cadastra um aplicativo de novo na entrada seguinte; com o opcional, volta a entrar no painel só com usuário e senha |
 | **Cancelar** | Volta para a lista sem alterar nada |
 
-**Resultado esperado:** a lista volta com a mesma mensagem do desligamento de um administrador, e o botão **Segundo fator** sai da linha do usuário. Remover o usuário pelo painel também apaga o segundo fator dele.
+**Resultado esperado:** a lista volta com a mesma mensagem do desligamento de um administrador, e o botão **Segundo fator** sai do menu da linha do usuário. Remover o usuário pelo painel também apaga o segundo fator dele.
 
 </details>
 

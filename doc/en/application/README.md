@@ -715,7 +715,7 @@ Changing the name of the first administrator through the panel does not touch th
 
 <sub><b>v1.15.0</b> · Users menu, Turn on the second factor screen, with the optional second factor and an example key that was not saved · captured on 2026-10-13</sub>
 
-With the second factor required, which is the default, each account sets up its own at sign-in: see [Sign in ➜ Set up the second factor](#entrar). This screen is that of the optional second factor (`PAINEL_SEGUNDO_FATOR_OBRIGATORIO=nao`) and of whoever turned off their own and wants to set it up again without leaving the panel: click **Second factor** on the row of your own account. Each administrator turns on their own, with any authenticator app of time-based codes (TOTP).
+With the second factor required, which is the default, each account sets up its own at sign-in: see [Sign in ➜ Set up the second factor](#entrar). This screen is that of the optional second factor (`PAINEL_SEGUNDO_FATOR_OBRIGATORIO=nao`) and of whoever turned off their own and wants to set it up again without leaving the panel: click **Second factor**, in the **⋯** (More actions) menu of the row of your own account. Each administrator turns on their own, with any authenticator app of time-based codes (TOTP).
 
 | Screen item | What it does |
 |---|---|
@@ -754,7 +754,7 @@ With the second factor on, the same **Second factor** button opens this screen, 
 
 <sub><b>v1.15.0</b> · Users menu, Turn off the second factor screen, of an FTP user · captured on 2026-10-13</sub>
 
-The FTP user sets up their second factor at the sign-in to the panel, and only there. After that, their row in the Users tab gets the **Second factor** button, which opens this screen: the administrator only turns it off, does not see the key and does not set it up for them. It applies to the panel only: on FTP, the account keeps signing in with the password.
+The FTP user sets up their second factor at the sign-in to the panel, and only there. After that, the **⋯** (More actions) menu of their row in the Users tab gets the **Second factor** button, which opens this screen: the administrator only turns it off, does not see the key and does not set it up for them. It applies to the panel only: on FTP, the account keeps signing in with the password.
 
 | Screen item | What it does |
 |---|---|
@@ -762,7 +762,7 @@ The FTP user sets up their second factor at the sign-in to the panel, and only t
 | **Yes, turn off the second factor** | Deletes the stored key of the user. With the second factor required, they set up an app again at the following sign-in; with the optional one, they go back to signing in to the panel with user and password only |
 | **Cancel** | Goes back to the list without changing anything |
 
-**Expected result:** the list comes back with the same message as when an administrator is turned off, and the **Second factor** button leaves the row of the user. Removing the user through the panel also deletes their second factor.
+**Expected result:** the list comes back with the same message as when an administrator is turned off, and the **Second factor** button leaves the menu of the row of the user. Removing the user through the panel also deletes their second factor.
 
 </details>
 

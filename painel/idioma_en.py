@@ -35,6 +35,15 @@ EN = {
         'This administrator no longer exists.',
     'Senha trocada':
         'Password changed',
+    'Tema claro': 'Light theme',
+    'Tema escuro': 'Dark theme',
+    'Tema do sistema': 'System theme',
+    'Tema das telas': 'Screen theme',
+    'Tema não aceito.': 'Theme not accepted.',
+    'Mais ações':
+        'More actions',
+    'Mais ações de {nome}':
+        'More actions for {nome}',
     'Trocar nome':
         'Change name',
     'Remover administrador':

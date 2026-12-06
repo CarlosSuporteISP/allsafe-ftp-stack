@@ -32,18 +32,29 @@
   --vermelho-72: oklch(0.72 0.17 25);
 
   /* Papéis, tema escuro (o padrão). */
-  --fundo: var(--n-19);
-  --superficie: var(--n-23);
-  --superficie-2: var(--n-27);
-  --campo: var(--n-16);
-  --borda: var(--n-31);
+  --fundo: oklch(0.22 0.045 258);
+  /* Luz da marca atrás de tudo, parada: é o que o vidro deixa ver. Três focos do azul ALL SAFE em claridades
+     diferentes; nenhum roxo, nenhum ciano. */
+  --ambiente:
+    radial-gradient(60rem 42rem at 8% -6%, oklch(0.55 0.17 257 / 0.8), transparent 70%),
+    radial-gradient(52rem 40rem at 104% 18%, oklch(0.5 0.13 240 / 0.7), transparent 70%),
+    radial-gradient(64rem 46rem at 62% 112%, oklch(0.46 0.15 262 / 0.75), transparent 70%);
+  --superficie: oklch(0.32 0.045 258 / 0.42);
+  --superficie-2: oklch(0.42 0.045 258 / 0.4);
+  --campo: oklch(0.12 0.025 258 / 0.5);
+  --borda: oklch(1 0 0 / 0.1);
+  /* O vidro: desfoque forte com saturação, e a luz que bate na borda de cima. */
+  --vidro-filtro: blur(28px) saturate(170%);
+  --vidro-borda: oklch(1 0 0 / 0.16);
+  --vidro-brilho: inset 0 1px 0 oklch(1 0 0 / 0.22), inset 0 0 0 1px oklch(1 0 0 / 0.04);
+  --vidro-sombra: 0 1px 1px oklch(0.05 0.03 258 / 0.25), 0 16px 48px -12px oklch(0.05 0.03 258 / 0.55);
   --borda-campo: var(--n-55);
   --texto: var(--n-94);
   --suave: var(--n-75);
-  --acao: var(--azul-55);
-  --acao-realce: var(--azul-50);
+  --acao: oklch(0.58 0.19 256);
+  --acao-realce: oklch(0.53 0.19 257);
   --sobre-acao: oklch(0.99 0 0);
-  --link: var(--azul-78);
+  --link: oklch(0.76 0.13 252);
   --bom: var(--verde-78);
   --atencao: var(--ambar-82);
   --ruim: var(--vermelho-72);
@@ -61,9 +72,19 @@
   --marca-lado: oklch(0.4 0.1 257);
   --marca-frente: oklch(0.32 0.085 258);
   --marca-toque: oklch(1 0 0 / 0.08);
-  /* Os pontos do chão da cena, planos: aparecem no pé do menu lateral e no lado direito da faixa de cabeçalho. */
-  --marca-pontos: radial-gradient(circle, color-mix(in oklab, var(--marca-traco) 45%, transparent) 1px, transparent 1.5px) 0 0 / 20px 20px;
-  --sombra: none;
+  --sombra: var(--vidro-brilho), var(--vidro-sombra);
+  --borda-cartao: var(--vidro-borda);
+  /* Menu lateral e barra de cima: o vidro mais escuro, sobre a mesma luz. */
+  --console: oklch(0.2 0.04 258 / 0.45);
+  --console-borda: oklch(1 0 0 / 0.12);
+  --console-texto: oklch(0.82 0.025 255);
+  --console-forte: oklch(0.98 0.01 255);
+  --console-icone: oklch(0.7 0.04 255);
+  --console-grupo: oklch(0.68 0.04 255);
+  --console-toque: oklch(1 0 0 / 0.07);
+  --console-ativo: oklch(0.62 0.17 255 / 0.28);
+  --console-realce: oklch(0.8 0.13 252);
+  --destaque-fundo: linear-gradient(in oklch 115deg, oklch(0.36 0.12 257 / 0.6), oklch(0.2 0.06 258 / 0.35));
 
   --texto-miudo: 0.8125rem;
   --texto-rotulo: 0.875rem;
@@ -71,7 +92,7 @@
   --texto-destaque: 1.2rem;
   --titulo: 1.44rem;
   --raio: 8px;
-  --raio-cartao: 12px;
+  --raio-cartao: 16px;
   --largura: 1392px;
   --passo: 150ms;
   --curva: cubic-bezier(0.16, 1, 0.3, 1);
@@ -82,11 +103,28 @@
 
 @media (prefers-color-scheme: light) {
   :root {
-    --fundo: var(--n-97);
-    --superficie: var(--n-99);
-    --superficie-2: var(--n-94);
-    --campo: var(--n-100);
-    --borda: var(--n-88);
+    --fundo: oklch(0.955 0.018 250);
+    --ambiente:
+      radial-gradient(60rem 42rem at 8% -6%, oklch(0.8 0.1 258 / 0.8), transparent 70%),
+      radial-gradient(52rem 40rem at 104% 18%, oklch(0.86 0.07 248 / 0.8), transparent 70%),
+      radial-gradient(64rem 46rem at 62% 112%, oklch(0.8 0.09 262 / 0.75), transparent 70%);
+    --superficie: oklch(1 0 0 / 0.5);
+    --superficie-2: oklch(1 0 0 / 0.55);
+    --campo: oklch(1 0 0 / 0.68);
+    --borda: oklch(0.3 0.04 258 / 0.12);
+    --vidro-borda: oklch(1 0 0 / 0.75);
+    --vidro-brilho: inset 0 1px 0 oklch(1 0 0 / 0.9), inset 0 0 0 1px oklch(1 0 0 / 0.25);
+    --vidro-sombra: 0 1px 2px oklch(0.3 0.05 258 / 0.08), 0 16px 44px -14px oklch(0.3 0.06 258 / 0.28);
+    --console: oklch(1 0 0 / 0.42);
+    --console-borda: oklch(0.3 0.04 258 / 0.12);
+    --console-texto: oklch(0.36 0.04 258);
+    --console-forte: oklch(0.2 0.04 258);
+    --console-icone: oklch(0.45 0.05 258);
+    --console-grupo: oklch(0.45 0.04 258);
+    --console-toque: oklch(0.3 0.05 258 / 0.07);
+    --console-ativo: oklch(1 0 0 / 0.75);
+    --console-realce: oklch(0.5 0.18 257);
+    --destaque-fundo: linear-gradient(in oklch 115deg, oklch(0.84 0.08 256 / 0.7), oklch(1 0 0 / 0.45));
     --borda-campo: var(--n-62);
     --texto: var(--n-24);
     --suave: var(--n-47);
@@ -97,7 +135,8 @@
     --atencao: var(--ambar-50);
     --ruim: var(--vermelho-52);
     --foco: var(--azul-46);
-    --sombra: 0 1px 2px oklch(0.24 0.03 255 / 0.06);
+    --borda-cartao: var(--vidro-borda);
+    --sombra: var(--vidro-brilho), var(--vidro-sombra);
   }
 }
 
@@ -110,7 +149,8 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--fundo);
+  background: var(--ambiente), var(--fundo);
+  background-attachment: fixed;
   color: var(--texto);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
   font-size: var(--texto-base);
@@ -125,29 +165,30 @@ a { color: var(--link); text-decoration: none; text-underline-offset: 0.15em; }
 
 h1, h2 { text-wrap: balance; }
 h1 { margin: 0 0 16px; font-size: var(--titulo); line-height: 1.2; letter-spacing: -0.02em; }
-/* Começo de aba, em faixa com a cor da marca: o ícone da aba, o título, uma linha do que a tela mostra, a cena da
-   entrada em miniatura e, à direita, a ação principal. À esquerda a faixa é lisa, para o texto; os pontos do chão
-   da cena só aparecem do meio para a direita. */
-.cabeca, main > h1 {
-  border-radius: var(--raio-cartao);
-  background: linear-gradient(90deg, var(--marca-fundo) 35%, transparent 90%), var(--marca-pontos), linear-gradient(160deg, var(--marca-fundo), var(--marca-fundo-2));
-  color: var(--marca-texto);
-}
-.cabeca { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 20px; padding: 16px 20px; overflow: hidden; }
+/* Começo de aba: barra de comando limpa, sem faixa. O selo da aba, o título forte, uma linha do que a tela mostra e,
+   à direita, a ação principal; um fio embaixo separa do conteúdo. */
+.cabeca { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 0 0 24px; padding: 0 0 20px; border-bottom: 1px solid var(--borda); }
 .cabeca > div:not(.cena) { flex: 1 1 16rem; min-width: 0; }
-.cabeca h1 { margin: 0 0 2px; }
+.cabeca h1 { margin: 0 0 2px; font-size: 1.625rem; font-weight: 700; letter-spacing: -0.025em; }
 .cabeca p { margin: 0; }
-.cabeca .suave { color: var(--marca-suave); }
 .cabeca .botao { margin: 0; }
-.cabeca .botao:not(.principal) { border-color: color-mix(in oklab, var(--marca-traco) 70%, transparent); background: var(--marca-toque); color: var(--marca-texto); }
-.cabeca .botao.principal { border-color: color-mix(in oklab, var(--marca-realce) 55%, transparent); }
-.cabeca :focus-visible, header :focus-visible { outline-color: var(--marca-realce); }
-/* O ícone da aba, em peça da cena: a face de cima e, embaixo, a da frente. */
-.selo-aba { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 4px; border-radius: var(--raio); background: var(--marca-topo); box-shadow: 0 4px 0 var(--marca-frente); }
+/* O selo da aba: o ícone em azul, num quadrado com o tom do azul e um contorno fino. */
+.selo-aba { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid color-mix(in oklab, var(--link) 35%, transparent); border-radius: 10px; background: color-mix(in oklab, var(--acao) 16%, var(--superficie)); color: var(--link); }
 .selo-aba .i { width: 22px; height: 22px; }
-/* Tela de dentro de uma aba (criar, editar, confirmar): o título em faixa fina, sem ícone nem cena. */
-main > h1 { padding: 12px 20px; }
-main > h1 code, .cabeca code { border-color: color-mix(in oklab, var(--marca-traco) 70%, transparent); background: var(--marca-toque); color: inherit; }
+/* Visão geral, a tela de destaque: a faixa da marca, com a cena da entrada à direita. */
+.cabeca.destaque {
+  overflow: hidden;
+  padding: 24px 28px;
+  border: 1px solid var(--vidro-borda);
+  border-radius: 20px;
+  background: var(--destaque-fundo);
+  box-shadow: var(--sombra);
+  color: var(--texto);
+}
+.cabeca.destaque h1 { font-size: 1.875rem; }
+.cabeca.destaque .selo-aba { width: 52px; height: 52px; border-color: var(--vidro-borda); background: color-mix(in oklab, var(--acao) 30%, transparent); box-shadow: var(--vidro-brilho); }
+/* Tela de dentro de uma aba (criar, editar, confirmar): o título com o fio embaixo, sem selo. */
+main > h1 { margin: 0 0 24px; padding: 0 0 16px; border-bottom: 1px solid var(--borda); font-size: 1.5rem; letter-spacing: -0.025em; }
 h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: var(--texto-base); font-weight: 600; line-height: 1.3; }
 h3 { margin: 4px 0; font-size: var(--texto-rotulo); font-weight: 600; line-height: 1.3; }
 p { max-width: 75ch; margin: 0 0 12px; text-wrap: pretty; }
@@ -203,14 +244,16 @@ header {
   align-items: center;
   gap: 4px 24px;
   padding: 8px 16px;
-  background: linear-gradient(160deg, var(--marca-fundo), var(--marca-fundo-2));
-  color: var(--marca-texto);
+  border-bottom: 1px solid var(--console-borda);
+  background: var(--console);
+  color: var(--console-forte);
 }
+header :focus-visible { outline-color: var(--console-realce); }
 
 .marca-topo { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
 .marca-topo img { display: block; border-radius: 6px; }
 
-nav { display: flex; align-items: center; gap: 4px; order: 1; flex: 0 0 100%; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--marca-traco) transparent; }
+nav { display: flex; align-items: center; gap: 4px; order: 1; flex: 0 0 100%; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--console-borda) transparent; }
 nav a {
   position: relative;
   display: inline-flex;
@@ -220,13 +263,14 @@ nav a {
   min-height: 44px;
   padding: 0 12px;
   border-radius: var(--raio);
-  color: var(--marca-suave);
+  color: var(--console-texto);
   white-space: nowrap;
   transition: background-color var(--passo) var(--curva), color var(--passo) var(--curva);
 }
-nav a.ativa { color: var(--marca-texto); font-weight: 600; }
-nav a.ativa .i { color: var(--marca-realce); }
-nav a.ativa::after { content: ""; position: absolute; right: 12px; bottom: 0; left: 12px; height: 2px; border-radius: 2px 2px 0 0; background: var(--marca-realce); }
+nav a .i { color: var(--console-icone); }
+nav a.ativa { background: var(--console-ativo); color: var(--console-forte); font-weight: 600; }
+nav a.ativa .i { color: var(--console-realce); }
+nav a.ativa::after { content: ""; position: absolute; right: 12px; bottom: 0; left: 12px; height: 2px; border-radius: 2px 2px 0 0; background: var(--console-realce); }
 nav .sinal { display: inline-flex; }
 /* Pasta liberada ao usuário do FTP: o nome é o que o administrador deu à pasta e pode ser longo. */
 nav a .nome-pasta { min-width: 0; max-width: 14rem; overflow: hidden; text-overflow: ellipsis; }
@@ -235,13 +279,13 @@ nav a .sinal .i, nav a.ativa .sinal .i { color: var(--ambar-82); }
 .grupo { display: none; }
 .sair { display: flex; align-items: center; gap: 12px; margin: 0 0 0 auto; }
 /* Quem está na sessão: o desenho do papel, o nome e, embaixo, o papel. */
-.avatar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--marca-toque); color: var(--marca-realce); }
+.avatar { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--console-borda); border-radius: 10px; background: var(--console-toque); color: var(--console-realce); }
 .quem { display: flex; flex-direction: column; min-width: 0; font-size: var(--texto-rotulo); font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
-.quem span { color: var(--marca-suave); font-weight: 400; }
+.quem span { color: var(--console-texto); font-weight: 400; }
 .sair button { margin: 0; }
 /* Idioma das telas: dois botões colados, com o do idioma em uso marcado. No menu, que é escuro nos dois temas, as
    cores são as da marca; na tela de entrada, as do tema. */
-.idioma { --idioma-traco: color-mix(in oklab, var(--marca-traco) 70%, transparent); --idioma-texto: var(--marca-suave); --idioma-marcado: var(--marca-toque); --idioma-forte: var(--marca-texto); margin: 0 0 0 auto; }
+.idioma { --idioma-traco: var(--console-borda); --idioma-texto: var(--console-texto); --idioma-marcado: var(--console-ativo); --idioma-forte: var(--console-forte); margin: 0 0 0 auto; }
 .idioma + .sair { margin-left: 0; }
 .idioma div { display: inline-flex; overflow: hidden; border: 1px solid var(--idioma-traco); border-radius: var(--raio); }
 form.idioma button[type="submit"] { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: auto; min-width: 40px; min-height: 32px; margin: 0; padding: 4px 10px; border: 0; border-radius: 0; background: transparent; color: var(--idioma-texto); font-size: var(--texto-rotulo); font-weight: 400; letter-spacing: 0.04em; }
@@ -272,7 +316,7 @@ footer .autoria { margin-top: 4px; }
 .cartao {
   margin: 0 0 16px;
   padding: 20px;
-  border: 1px solid var(--borda);
+  border: 1px solid var(--borda-cartao);
   border-radius: var(--raio-cartao);
   background: var(--superficie);
   box-shadow: var(--sombra);
@@ -318,22 +362,22 @@ footer .autoria { margin-top: 4px; }
 .situacao {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
+  gap: 0;
   margin: 0 0 12px;
   overflow: hidden;
-  border: 1px solid var(--borda);
+  border: 1px solid var(--borda-cartao);
   border-radius: var(--raio-cartao);
-  background: var(--borda);
+  background: var(--superficie);
   box-shadow: var(--sombra);
 }
-.situacao > div { display: flex; flex-direction: column; min-width: 0; padding: 12px 16px; background: var(--superficie); }
+.situacao > div { display: flex; flex-direction: column; min-width: 0; padding: 12px 16px; box-shadow: -1px 0 0 var(--borda), 0 -1px 0 var(--borda); }
 .situacao h2 { margin-bottom: 6px; color: var(--suave); font-size: var(--texto-miudo); }
 .situacao h2 > svg { width: 16px; height: 16px; }
 /* Em cada medida o ícone vira um bloco no canto, e o número é o que se lê primeiro. */
 .situacao > div:not(.estado) { position: relative; }
 .situacao > div:not(.estado) h2 { min-height: 36px; padding-right: 44px; }
 .situacao > div:not(.estado) h2 > svg { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; padding: 8px; border-radius: var(--raio); background: color-mix(in oklab, var(--link) 14%, transparent); color: var(--link); }
-.situacao .numero { font-size: var(--titulo); }
+.situacao .numero { font-size: 1.75rem; }
 .situacao .numero.menor { font-size: var(--texto-destaque); }
 .situacao .suave, .situacao .atalho { margin-bottom: 0; font-size: var(--texto-miudo); }
 .situacao .atalho { padding-top: 4px; }
@@ -393,6 +437,9 @@ p > strong.numero { margin: 0 6px 0 0; color: var(--texto); font-size: 1.25rem; 
 .colunas rect { fill: color-mix(in oklab, var(--link) 45%, var(--superficie)); }
 .colunas .hoje rect { fill: var(--link); }
 .colunas .hoje .dia { color: var(--texto); font-weight: 600; }
+.colunas rect { rx: 0.6px; }
+.dupla .colunas { flex: 1 1 auto; min-height: 112px; }
+.dupla .colunas svg { flex: 1 1 64px; height: auto; min-height: 64px; }
 
 /* Barra dividida em partes, com a legenda: o quadrado da cor, o número e o nome da parte. */
 .faixa { display: block; width: 100%; height: 8px; margin: 4px 0 10px; border-radius: 999px; background: var(--superficie-2); }
@@ -513,6 +560,9 @@ p > strong.numero { margin: 0 6px 0 0; color: var(--texto); font-size: 1.25rem; 
 .ok { --tom: var(--bom); }
 .ok::before { content: "✓"; }
 .nota { color: var(--suave); font-size: var(--texto-rotulo); }
+/* Aviso solto na tela: a caixa vai de borda a borda, alinhada aos cartões, e o texto dentro dela continua na medida
+   de leitura (a sobra fica à direita, dentro da caixa). */
+main > :is(.aviso, .erro, .ok) { max-width: none; padding-right: max(16px, 100% - 82ch); }
 
 .segredo { margin: 16px 0; }
 .segredo code { display: block; padding: 12px; font-size: var(--texto-destaque); user-select: all; }
@@ -530,7 +580,8 @@ thead th { color: var(--suave); font-size: var(--texto-rotulo); font-weight: 600
 tbody th { width: 1%; font-weight: 600; white-space: nowrap; }
 tbody tr:last-child > * { border-bottom: 0; }
 tbody tr { transition: background-color var(--passo) var(--curva); }
-.acoes { min-width: 12rem; padding-left: 2px; }
+/* O texto do botão (32 px de altura) fica na linha do texto das outras células. */
+.acoes { min-width: 12rem; padding-block: 4px; padding-left: 2px; }
 .acoes .botao, .sem-acao { justify-content: flex-start; white-space: nowrap; }
 .sem-acao { display: inline-flex; align-items: center; min-height: 32px; margin: 2px 0; font-size: var(--texto-rotulo); }
 .contas .acoes .botao { min-width: 0; }
@@ -663,6 +714,9 @@ textarea {
   font-size: var(--texto-rotulo);
   overflow-wrap: anywhere;
 }
+/* Campo de arquivo: o botão do navegador com a cara dos botões do painel. */
+input[type="file"] { padding: 6px; }
+input[type="file"]::file-selector-button { margin: 0 12px 0 0; padding: 6px 12px; border: 1px solid var(--borda-campo); border-radius: 6px; background: var(--superficie-2); color: var(--texto); font: inherit; font-size: var(--texto-rotulo); font-weight: 600; cursor: pointer; }
 /* Caixa de marcar: fica ao lado do texto, do tamanho dela, e não na largura do campo. */
 label.marcar { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 4px 0; font-weight: 400; }
 label.marcar input { width: 20px; height: 20px; min-height: 0; flex: none; padding: 0; }
@@ -702,30 +756,60 @@ button:active, .botao:active { transform: scale(0.97); }
 button:disabled { opacity: 0.55; cursor: not-allowed; }
 form button[type="submit"], .botao.principal { border-color: transparent; background: var(--acao); color: var(--sobre-acao); }
 form button.perigo, .botao.perigo { border-color: var(--borda); background: var(--superficie-2); color: var(--ruim); }
-form.sair button[type="submit"] { border-color: color-mix(in oklab, var(--marca-traco) 70%, transparent); background: transparent; color: var(--marca-suave); font-weight: 400; }
+form.sair button[type="submit"] { border-color: var(--console-borda); background: transparent; color: var(--console-texto); font-weight: 400; }
 /* Botão de linha de tabela: compacto, com o ícone da ação; no toque, a altura sobe para 44px. */
 td .botao { gap: 6px; margin: 2px 0; min-height: 32px; padding: 4px 10px; background: transparent; font-size: var(--texto-rotulo); font-weight: 400; }
 td .botao .i { width: 16px; height: 16px; color: var(--link); }
 td .botao.perigo { background: transparent; }
 td .botao.perigo .i { color: inherit; }
 p > .botao { margin-top: 0; }
+/* Botão do menu de ações da linha: quadrado, só com o ícone; o nome vai para o leitor de tela (aria-label). */
+td .botao.mais, .acoes .botao.mais { min-width: 0; width: 32px; padding: 0; vertical-align: top; }
+td .botao.mais .i { width: 18px; height: 18px; color: var(--suave); }
+.botao.mais:has(+ .menu-acoes:popover-open) { border-color: var(--borda-campo); background: var(--superficie-2); }
+/* Menu da linha (popover): na camada de cima, ancorado embaixo do botão quando o navegador sabe ancorar; sem isso,
+   no meio da tela. Uma ação por linha, da largura do menu; a que apaga fica por último, com a cor dela. */
+.menu-acoes {
+  min-width: 13rem;
+  margin: auto;
+  padding: 6px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-cartao);
+  background: var(--superficie-2);
+  color: var(--texto);
+  box-shadow: 0 2px 4px oklch(0.12 0.02 255 / 0.18), 0 16px 40px -8px oklch(0.12 0.02 255 / 0.45);
+  opacity: 1;
+  transform: none;
+  transition: opacity 120ms var(--curva), transform 120ms var(--curva), overlay 120ms allow-discrete, display 120ms allow-discrete;
+}
+.menu-acoes:popover-open { display: grid; gap: 2px; }
+@starting-style { .menu-acoes:popover-open { opacity: 0; transform: translateY(-4px); } }
+.menu-acoes .botao, td .menu-acoes .botao { justify-content: flex-start; width: 100%; min-width: 0; min-height: 40px; margin: 0; padding: 6px 10px; border: 0; border-radius: var(--raio); background: transparent; font-size: var(--texto-rotulo); white-space: nowrap; }
+.menu-acoes .botao.perigo { margin-top: 4px; box-shadow: 0 -5px 0 -4px var(--borda); border-radius: 0 0 var(--raio) var(--raio); }
+.menu-acoes::backdrop { background: transparent; }
+@supports (position-area: bottom) {
+  .menu-acoes { margin: 4px 0; position-area: bottom span-left; position-try-fallbacks: flip-block; }
+}
 
 @media (hover: hover) {
   a:hover { text-decoration: underline; }
-  nav a:hover { background: var(--marca-toque); color: var(--marca-texto); text-decoration: none; }
+  nav a:hover { background: var(--console-toque); color: var(--console-forte); text-decoration: none; }
   tbody tr:hover { background: color-mix(in oklab, var(--superficie-2) 45%, transparent); }
   input:not([type="hidden"]):hover, textarea:hover, select:hover { border-color: var(--suave); }
   button:hover, .botao:hover { border-color: var(--borda-campo); text-decoration: none; }
   td .botao:hover { background: var(--superficie-2); }
+  .menu-acoes .botao:hover { background: color-mix(in oklab, var(--texto) 8%, transparent); }
+  .menu-acoes .botao.perigo:hover { background: var(--perigo); color: var(--sobre-acao); }
   form button[type="submit"]:hover, .botao.principal:hover { border-color: transparent; background: var(--acao-realce); }
   form button.perigo:hover, .botao.perigo:hover { border-color: transparent; background: var(--perigo); color: var(--sobre-acao); }
-  form.sair button[type="submit"]:hover { border-color: var(--marca-realce); background: var(--marca-toque); color: var(--marca-texto); }
+  form.sair button[type="submit"]:hover { border-color: var(--console-borda); background: var(--console-toque); color: var(--console-forte); }
   form.idioma button[type="submit"]:hover { background: var(--idioma-marcado); color: var(--idioma-forte); }
-  .cabeca .botao:not(.principal):hover { border-color: var(--marca-realce); background: oklch(1 0 0 / 0.14); }
 }
 
 @media (pointer: coarse) {
   td .botao { min-height: 44px; padding: 8px 12px; }
+  td .botao.mais { width: 44px; }
+  .menu-acoes .botao, td .menu-acoes .botao { min-height: 44px; }
   form.idioma button[type="submit"] { min-width: 44px; min-height: 44px; }
   .atalho a { padding: 12px 0; }
 }
@@ -825,11 +909,11 @@ p > .botao { margin-top: 0; }
   61%, 95% { opacity: 1; }
   100% { opacity: 0; transform: translate3d(15.3em, 0, 0.45em); }
 }
-/* A cena em miniatura, na faixa de cabeçalho das telas de dentro: sem o chão (a faixa já tem os pontos), sem os
+/* A cena em miniatura, na faixa de cabeçalho das telas de dentro: sem o chão (a faixa é lisa), sem os
    nomes e sem girar. Os pacotes atravessam uma vez, na chegada à tela, e ficam entregues ao lado da pasta: menos de
    cinco segundos de movimento, sem repetição, e por isso sem botão de pausar. Na tela que se recarrega sozinha
    (.quieta) e com movimento reduzido, a cena já chega parada, com os pacotes entregues. */
-.cena.mini { --u: 6.5px; order: 0; flex: none; align-self: center; place-content: center; width: 28em; height: 7em; margin-right: 1.5em; }
+.cena.mini { --u: 8px; order: 0; flex: none; align-self: center; place-content: center; width: 28em; height: 7em; margin-right: 1.5em; }
 .mini .palco { top: 1em; transform: rotateX(70deg) rotateZ(-32deg); animation: none; }
 .mini .chao { display: none; }
 .mini .l1 { --atraso: 0.2s; }
@@ -853,12 +937,40 @@ p > .botao { margin-top: 0; }
 .pausa:focus-visible + .pausa-rotulo { outline: 2px solid var(--marca-realce); outline-offset: 2px; }
 .pausa:checked ~ .cena .palco, .pausa:checked ~ .cena .palco > * { animation-play-state: paused; }
 .entrada-acesso { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; }
-.entrada-acesso > * { width: 100%; max-width: 400px; }
+/* O acesso numa peça só, na superfície do tema: o título, o formulário e o idioma juntos, e não soltos no meio da
+   coluna. */
+.acesso-caixa { width: 100%; max-width: 440px; padding: 32px; border: 1px solid var(--borda-cartao); border-radius: 16px; background: var(--superficie); box-shadow: var(--sombra); }
+.acesso-caixa > :first-child { margin-top: 0; }
+.acesso-caixa > :last-child { margin-bottom: 0; }
 .entrada-acesso h1 { margin-bottom: 8px; }
 .entrada-acesso button { width: 100%; margin-top: 20px; }
 .entrada-acesso .nota, .entrada-acesso .aviso { margin: 24px 0 0; }
 .entrada-acesso .nota + p, .entrada-acesso .aviso + p { margin-top: 12px; }
 .entrada-acesso .idioma { --idioma-traco: var(--borda); --idioma-texto: var(--suave); --idioma-marcado: var(--superficie-2); --idioma-forte: var(--texto); margin: 16px 0 0; }
+
+/* ------------------------------------------------------------ vidro */
+
+/* O que o vidro cobre: o menu e a barra de cima, a faixa da Visão geral, os cartões, a faixa de situação, os avisos
+   soltos, o menu da linha e o acesso da tela de entrada. Por dentro de cada um o conteúdo fica nítido: só a camada
+   de fora desfoca o que passa por trás. Sem suporte ao desfoque, ou com o sistema pedindo menos transparência ou mais
+   contraste, tudo volta a ser opaco. */
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header, .com-menu::before, .cabeca.destaque, .cartao, .situacao, main > :is(.aviso, .erro, .ok), .menu-acoes, .acesso-caixa {
+    -webkit-backdrop-filter: var(--vidro-filtro);
+    backdrop-filter: var(--vidro-filtro);
+  }
+  .menu-acoes { background: color-mix(in oklab, var(--superficie-2) 60%, var(--fundo) 30%); }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --superficie: oklch(0.28 0.04 258); --superficie-2: oklch(0.34 0.04 258); --console: oklch(0.19 0.035 258); }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root { --ambiente: none; --superficie: oklch(0.28 0.04 258); --superficie-2: oklch(0.34 0.04 258); --campo: oklch(0.2 0.03 258); --console: oklch(0.19 0.035 258); }
+  header, .com-menu::before, .cabeca.destaque, .cartao, .situacao, main > :is(.aviso, .erro, .ok), .menu-acoes, .acesso-caixa { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-color-scheme: light) and (prefers-reduced-transparency: reduce), (prefers-color-scheme: light) and (prefers-contrast: more) {
+  :root { --superficie: var(--n-99); --superficie-2: var(--n-94); --campo: var(--n-100); --console: var(--n-97); }
+}
 
 /* ------------------------------------------------------------ larguras */
 
@@ -867,7 +979,7 @@ p > .botao { margin-top: 0; }
 @media (min-width: 1280px) {
   .com-menu { display: grid; grid-template-columns: 208px minmax(0, 1fr); grid-template-rows: 1fr auto; }
   /* A coluna do menu vai até o fim da página, mesmo quando a tela é mais alta que o menu. */
-  .com-menu::before { content: ""; grid-area: 1 / 1 / 3 / 2; background: var(--marca-fundo-2); }
+  .com-menu::before { content: ""; grid-area: 1 / 1 / 3 / 2; border-right: 1px solid var(--console-borda); background: var(--console); }
   .com-menu header {
     grid-area: 1 / 1 / 3 / 2;
     position: sticky;
@@ -881,18 +993,18 @@ p > .botao { margin-top: 0; }
     height: 100dvh;
     padding: 20px 12px 16px;
     overflow-y: auto;
-    /* Liso em cima, para as abas, e embaixo, para a conta; os pontos do chão da cena aparecem só no meio. */
-    background: linear-gradient(180deg, var(--marca-fundo) 40%, transparent 62%, transparent calc(100% - 15rem), var(--marca-fundo-2) calc(100% - 9rem)), var(--marca-pontos), linear-gradient(160deg, var(--marca-fundo), var(--marca-fundo-2));
+    border-bottom: 0;
+    background: transparent;
   }
-  .com-menu .marca-topo { gap: 12px; padding: 0 12px; font-size: var(--texto-destaque); }
+  .com-menu .marca-topo { gap: 12px; padding: 4px 12px 16px; border-bottom: 1px solid var(--console-borda); font-size: var(--texto-destaque); }
   .com-menu .marca-topo img { width: 36px; height: 36px; border-radius: var(--raio); }
   .com-menu nav { order: 0; flex: 1 0 auto; flex-direction: column; align-items: stretch; gap: 2px; overflow: visible; }
-  .com-menu .grupo { display: block; padding: 20px 12px 4px; color: var(--marca-suave); font-size: var(--texto-rotulo); }
+  .com-menu .grupo { display: block; padding: 20px 12px 6px; color: var(--console-grupo); font-size: var(--texto-miudo); font-weight: 600; }
   .com-menu .grupo:first-child { padding-top: 0; }
-  .com-menu nav a.ativa { background: oklch(1 0 0 / 0.1); }
+  .com-menu nav a { min-height: 40px; }
   .com-menu nav a.ativa::after { top: 10px; right: auto; bottom: 10px; left: 0; width: 3px; height: auto; border-radius: 0 3px 3px 0; }
   .com-menu nav .sinal { margin-left: auto; }
-  .com-menu .sair { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; margin: 0; padding: 16px 12px 0; border-top: 1px solid color-mix(in oklab, var(--marca-traco) 40%, transparent); }
+  .com-menu .sair { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; margin: 0; padding: 12px; border: 1px solid var(--console-borda); border-radius: var(--raio-cartao); background: var(--console-toque); }
   .com-menu .sair button { grid-column: 1 / -1; }
   .com-menu .idioma { margin: 0; padding: 0 12px; }
   /* O conteúdo usa a largura que sobra ao lado do menu, sem teto: diminuir o zoom ou alargar a janela dá mais
@@ -921,13 +1033,10 @@ p > .botao { margin-top: 0; }
   .contas .acoes .botao { margin-right: 4px; }
 }
 
-/* Ações da lista de usuários, com a tabela inteira: dois botões por linha, e a coluna pede 18.75rem ("Trocar senha"
-   e "Trocar nome", da linha do administrador, são o par mais largo) e não cresce além disso, para a sobra de
-   largura ir para as outras colunas; a partir de 1360 px os botões ficam da mesma largura, para as duas linhas
-   formarem colunas (a coluna pede 20.5rem); a partir de 1600 px, todos na mesma linha, cada um na própria largura,
-   que é quando a tabela de 1265 px cabe ao lado do menu. */
+/* Ações da lista de usuários, com a tabela inteira: a principal e o botão do menu, na mesma linha, e a coluna só da
+   largura deles; a sobra vai para as colunas de dados. */
 @media (min-width: 1096px) {
-  .contas .acoes { width: 1%; min-width: 18.75rem; }
+  .contas .acoes { width: 1%; min-width: 0; white-space: nowrap; }
 }
 
 /* Até 1360 px a tabela inteira cabe por pouco (com o menu ao lado, a partir de 1280 px, a largura útil volta a ser a
@@ -935,9 +1044,6 @@ p > .botao { margin-top: 0; }
 @media (min-width: 1096px) and (max-width: 1359px) {
   .contas th, .contas td { padding-inline: 6px; }
   .lista .contas tr > :last-child { padding-right: 12px; }
-  .contas .acoes { min-width: 18rem; padding-left: 2px; }
-  /* Em inglês os rótulos são mais largos: "Change password" e "Change name" são o par que a coluna tem de caber. */
-  :lang(en) .contas .acoes { min-width: 21rem; }
 }
 
 /* Listas da aba Bloqueios entre o celular e 1096 px: cada bloqueio vira um bloco em grade, com o endereço (ou o
@@ -997,17 +1103,6 @@ p > .botao { margin-top: 0; }
   .acoes .botao[form] { min-width: 0; }   /* envio a um destino: nome curto, e a coluna do nome do arquivo precisa do espaço */
 }
 
-@media (min-width: 1360px) {
-  .contas .acoes { min-width: 20.5rem; }
-  .contas .acoes .botao { min-width: 9.25rem; }
-}
-
-/* O mesmo em inglês, em que o botão mais largo é "Change password": só até 1600 px, de onde os botões voltam à
-   própria largura, todos na mesma linha. */
-@media (min-width: 1360px) and (max-width: 1599px) {
-  :lang(en) .contas .acoes { min-width: 23.5rem; }
-  :lang(en) .contas .acoes .botao { min-width: 10.75rem; }
-}
 
 /* Tela bem larga (ou zoom reduzido): as duas seções da aba Servidor ficam lado a lado, numa linha só de sete cartões
    da mesma largura, com os títulos e os resumos alinhados. */
@@ -1020,7 +1115,6 @@ p > .botao { margin-top: 0; }
 
 @media (min-width: 1600px) {
   .acoes { white-space: nowrap; }
-  .contas .acoes .botao { min-width: 0; }
 }
 
 @media (max-width: 900px) {
@@ -1034,7 +1128,8 @@ p > .botao { margin-top: 0; }
   .entrada-nome img { width: 44px; height: 44px; border-radius: 10px; }
   .entrada-chamada { max-width: none; font-size: var(--texto-base); font-weight: 400; letter-spacing: 0; line-height: 1.5; color: var(--marca-suave); }
   .entrada-pontos, .vitrine { display: none; }
-  .entrada-acesso { justify-content: flex-start; padding: 32px 16px; }
+  .entrada-acesso { justify-content: flex-start; padding: 24px 16px 32px; }
+  .acesso-caixa { padding: 24px 20px; }
 }
 
 @media (max-width: 640px) {
@@ -1052,9 +1147,11 @@ p > .botao { margin-top: 0; }
   .lista tr > :last-child { padding-right: 16px; }
   .acoes, .acoes .botao { min-width: 0; }
   .acoes .botao, .etiqueta { white-space: normal; }
-  .cabeca { padding: 12px 16px; }
+  .cabeca { padding: 0 0 16px; }
+  .cabeca.destaque { padding: 16px; }
+  .cabeca h1, .cabeca.destaque h1 { font-size: 1.375rem; }
   .cabeca > div:not(.cena) { flex-basis: 10rem; }
-  main > h1 { padding: 12px 16px; }
+  main > h1 { padding: 0 0 12px; font-size: 1.25rem; }
   .cartao.lista > .como { padding: 4px 16px; }
   .cartao.dobra { padding: 4px 16px; }
   .passos { grid-template-columns: minmax(0, 1fr); }

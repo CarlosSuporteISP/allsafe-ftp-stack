@@ -6,6 +6,19 @@ Neste projeto a versão sobe sempre no número do meio (`1.1.0`, `1.2.0`) ou no 
 
 ↩ [README do projeto](README.pt-BR.md)
 
+## [1.18.0] - 2026-12-05
+
+As listas do painel ficam mais limpas: cada linha mostra uma ação à vista e guarda as demais num menu **⋯** (Mais ações). A tela de entrada leva o formulário num cartão, e o visual do menu lateral e da faixa de cabeçalho fica sem a textura de pontos.
+
+### Alterado
+
+- **Lista de Usuários**: cada linha mostra só uma ação à vista e o botão **Mais ações** (ícone ⋯, com o rótulo `Mais ações de <nome>` para leitor de tela), que abre um menu com as demais. Usuário do FTP: **Editar** à vista; no menu, **Dispensar TLS** ou **Exigir TLS** (com `FTP_TLS_EXCECOES=sim`), **Segundo fator** (quando ligado), **Trocar senha** e **Remover**. Administrador: **Trocar senha** à vista; no menu, **Trocar nome**, **Segundo fator** (quando aplicável) e **Remover**, que não aparece na própria conta.
+- **Lista de Arquivos**: na aba Arquivos, em **Meus arquivos** e nas pastas liberadas do usuário do FTP de perfil completo, **Abrir** (pasta) ou **Baixar** (arquivo) ficam à vista. No menu **⋯** da linha ficam os botões de envio a destino (Telegram, rclone e S3, quando há destino pronto), **Renomear** e **Apagar**. O item que não abre no painel (link simbólico ou arquivo especial) mantém o texto à vista e leva **Renomear** e **Apagar** no menu.
+- **Menu da linha**: fecha com Esc ou com um clique fora, sem script, porque usa o popover nativo do navegador.
+- **Tela de entrada**: o formulário fica num cartão.
+- **Visual**: o menu lateral e a faixa de cabeçalho ficam sem a textura de pontos, as superfícies do tema escuro passam a ter camadas e os avisos se alinham à largura dos cartões.
+- **Documentação, nos três idiomas**: o painel, o guia de operação, a instalação, a configuração, a solução de problemas, a aplicação e os READMEs passam a dizer que as ações de linha estão no menu **⋯** (Mais ações).
+
 ## [1.17.0] - 2026-10-23
 
 Os perfis passam a aceitar de fato o número de sessões que anunciam: o FTP aceita no máximo metade das portas passivas em sessões ao mesmo tempo, e a faixa de cada perfil tinha uma porta por sessão. A imagem base troca para a versão do Debian com a correção da `libpcre2`.

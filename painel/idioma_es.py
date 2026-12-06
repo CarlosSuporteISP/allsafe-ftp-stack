@@ -34,6 +34,15 @@ ES = {
         'Este administrador ya no existe.',
     'Senha trocada':
         'Contraseña cambiada',
+    'Tema claro': 'Tema claro',
+    'Tema escuro': 'Tema oscuro',
+    'Tema do sistema': 'Tema del sistema',
+    'Tema das telas': 'Tema de las pantallas',
+    'Tema não aceito.': 'Tema no aceptado.',
+    'Mais ações':
+        'Más acciones',
+    'Mais ações de {nome}':
+        'Más acciones de {nome}',
     'Trocar nome':
         'Cambiar nombre',
     'Remover administrador':

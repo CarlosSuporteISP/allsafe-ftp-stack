@@ -143,7 +143,7 @@ Abra la dirección del panel en el navegador y entre con el usuario `admin` (el 
 
 Qué perfil usar: [Perfiles](perfiles.md). En los perfiles `xlarge` y `extended` el arranque lleva minutos, porque Docker publica los puertos pasivos uno por uno: [tiempo de arranque](perfiles.md#tempo-de-subida).
 
-> ⚠️ **¿Equipo antiguo que no habla TLS?** El valor por defecto exige TLS y rechaza ese equipo. Para aceptar sin TLS solo a su usuario, un administrador lo dispensa en el panel, al crear el usuario o en Usuarios ➜ **Dispensar del TLS**; para aceptar a todos, existe la `FTP_TLS_MODE=0` (o `1`). Por cualquier camino, quien entra sin TLS deja contraseña y archivo legibles para quien esté en la misma red. Lea las condiciones antes: [Seguridad](seguridad.md#ftp-sem-tls).
+> ⚠️ **¿Equipo antiguo que no habla TLS?** El valor por defecto exige TLS y rechaza ese equipo. Para aceptar sin TLS solo a su usuario, un administrador lo dispensa en el panel, al crear el usuario o en Usuarios ➜ **Dispensar del TLS**, en el menú **⋯** (Más acciones) de la fila; para aceptar a todos, existe la `FTP_TLS_MODE=0` (o `1`). Por cualquier camino, quien entra sin TLS deja contraseña y archivo legibles para quien esté en la misma red. Lea las condiciones antes: [Seguridad](seguridad.md#ftp-sem-tls).
 
 <details>
 <summary>Detalle técnico — qué hacen el <code>deploy.sh</code> y el entrypoint</summary>

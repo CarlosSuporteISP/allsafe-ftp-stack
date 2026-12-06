@@ -78,8 +78,8 @@ docker compose exec painel openssl x509 -in /painel/tls/painel-cert.pem -noout -
 | Tab | What it shows | What can be done |
 |---|---|---|
 | Overview | FTP up or down, number of users, space used and free, last upload, validity of the FTP certificate, the TLS mode of the FTP, the **Server and containers** band (processor and memory of the server and of the stack containers, each with the use against what exists or what was allocated), the **Sending to destinations** band (destinations on, sent, in the queue and not sent, when there is a saved destination), the files received per day in the last 14 days, the last upload of each user, the space of each folder, the data to configure the device (server, control port, passive ports, protocol) and the latest activity records | View only; each card ends with the shortcut to the tab with the detail |
-| Users | All the accounts in one list, each with the **profile** under the name. First the panel administrators, with the **you** mark on the account of whoever is using the panel and how many sessions each one has open; then the FTP users, one per row: folder, with the **shared** mark when another user also reaches it, and the name, with the **blocked** mark when the FTP is refusing it because of too many wrong passwords, space used, number of files and last upload; the **TLS** column says whether the user is required to use TLS | Create, choosing the profile (Administrator, Full, Upload, Upload only or Read only), the folder and, for a device without TLS support, already exempt from TLS; edit, to change the profile, the folder and the limits and to lift a block; change the password; remove, with their folder or without it; open the user's folder in the Files tab; exempt a user from TLS and require it again; change the password and the name of an administrator and remove them |
-| Files | The folders of the FTP users and what is in each one: name, size and date of each file | Enter the folders, by the name or by the **Open** button, download a file through the browser, upload a file to the open folder, create a folder, change the name of and delete files and folders, send a file right away to a saved [destination](#destinos), and open the user form already with the open folder |
+| Users | All the accounts in one list, each with the **profile** under the name. First the panel administrators, with the **you** mark on the account of whoever is using the panel and how many sessions each one has open; then the FTP users, one per row: folder, with the **shared** mark when another user also reaches it, and the name, with the **blocked** mark when the FTP is refusing it because of too many wrong passwords, space used, number of files and last upload; the **TLS** column says whether the user is required to use TLS | Create, choosing the profile (Administrator, Full, Upload, Upload only or Read only), the folder and, for a device without TLS support, already exempt from TLS; edit, to change the profile, the folder and the limits and to lift a block; change the password; remove, with their folder or without it; open the user's folder in the Files tab; exempt a user from TLS and require it again; change the password and the name of an administrator and remove them. In each row one action is in plain sight (**Edit**, on the FTP user; **Change password**, on the administrator) and the others are in the **⋯** (More actions) menu of the row |
+| Files | The folders of the FTP users and what is in each one: name, size and date of each file | Enter the folders, by the name or by the **Open** button, download a file through the browser, upload a file to the open folder, create a folder, change the name of and delete files and folders, send a file right away to a saved [destination](#destinos), and open the user form already with the open folder. In each row, **Open** or **Download** is in plain sight and the other actions are in the **⋯** (More actions) menu of the row |
 | Destinations | The outside places to which the panel sends by itself the files of the folders, S3 storages, rclone remotes and Telegram bots: whether each one is on, the folder, the interval, the last run and the total sent, without showing the secrets | **Configure**, **Test**, **Send now**, **Change** and **Remove** each destination; with the destination saved, the Files tab gets the button to send a file right away: see [Destinations](#destinos) |
 | Server | The three containers of the stack (FTP server, panel and web front end), each with what it uses of processor, memory and processes against what was allocated to it, and, separately, the resources of the server the stack runs on: processor, memory, disk and FTP network, with the state, the current measurement and the history of the last minutes | View only; **Auto-refresh** redoes the reading every 10 s, without counting as use of the session: see [Server](#servidor) |
 | Service | What the service holds (users per profile, files, space used and the size of each folder) and the sending to the destinations: for each saved destination, what has already been sent, what was not, with the reason, and what is in the queue, with the names of the files | View only; nothing is sent, repeated or deleted by it: see [Service](#servico) |
@@ -153,14 +153,14 @@ In English and in Spanish, all the screens, the notices, the form errors and the
 | Create a user | Users ➜ **New user** | Creates the account, with the profile selected, and its folder: `DATA_DIR/dados/<usuario>` with the **Folder** field blank, or the folder chosen. With the password blank, the panel generates a strong password and shows it **only once** |
 | Choose what the user can do | Users ➜ **New user**, **Profile** field; afterwards, **Edit**, **Profile** card | The user gets the chosen profile at their next sign-in to the FTP: see [Profiles](#perfis) |
 | Create a user for a device without TLS support | Users ➜ **New user**, with the **Device without TLS support** box | The user is created already exempt from TLS and the device signs in right after. Without ticking the box, the user only signs in with TLS |
-| Change the password | Users ➜ **Change password** | The old password stops working at the next login |
+| Change the password | Users ➜ **Change password**, in the **⋯** (More actions) menu of the row | The old password stops working at the next login |
 | Change the folder | Users ➜ **Edit** | The user starts entering the new folder at the next sign-in. **The files of the previous folder stay in it**, without being moved or deleted |
 | Limit a user | Users ➜ **Edit**, **Limits** card | Simultaneous sessions, download and upload rate, sign-in hours and simultaneous downloads through the panel, for that user only. Blank field: the stack limit applies. It takes effect at their next sign-in to the FTP |
 | Grant another folder to a user | Users ➜ **Edit**, **Other folders** card | The user starts opening that folder in the panel, with the permission chosen for it alone: Read only, Upload or Full. The folder of the record stays theirs alone, and by FTP nothing changes: see [Other folders](#outras-pastas) |
-| Remove a user | Users ➜ **Remove** | Asks for confirmation. The account goes away; **the files of the folder are preserved** |
-| Remove a user and their folder | Users ➜ **Remove**, with the **Also delete the folder and everything in it** box | Also asks for your current password. The account goes away and the folder is deleted with everything inside it, **with no recycle bin**. The box only appears when the folder is theirs alone |
-| Let a user sign in without TLS | Users ➜ **Exempt from TLS**, or the **Device without TLS support** box in **New user** | Asks for confirmation and takes effect in moments, without dropping whoever is connected; the others are still required to use TLS |
-| Require TLS from a user again | Users ➜ **Require TLS**, or **Edit**, **TLS** card | Asks for confirmation and takes effect in moments, for their next sign-ins. Change their password, which travelled in plain text |
+| Remove a user | Users ➜ **Remove**, in the **⋯** (More actions) menu of the row | Asks for confirmation. The account goes away; **the files of the folder are preserved** |
+| Remove a user and their folder | Users ➜ **Remove**, in the **⋯** (More actions) menu of the row, with the **Also delete the folder and everything in it** box | Also asks for your current password. The account goes away and the folder is deleted with everything inside it, **with no recycle bin**. The box only appears when the folder is theirs alone |
+| Let a user sign in without TLS | Users ➜ **Exempt from TLS**, in the **⋯** (More actions) menu of the row, or the **Device without TLS support** box in **New user** | Asks for confirmation and takes effect in moments, without dropping whoever is connected; the others are still required to use TLS |
+| Require TLS from a user again | Users ➜ **Require TLS**, in the **⋯** (More actions) menu of the row, or **Edit**, **TLS** card | Asks for confirmation and takes effect in moments, for their next sign-ins. Change their password, which travelled in plain text |
 
 **Expected result:** the user created signs in by FTPS right after, without restarting the FTP.
 
@@ -401,9 +401,9 @@ The Files tab shows the folders of `DATA_DIR/dados`, delivers through the browse
 4. To create a folder, enter the folder where it will stay, write the name in **New folder** and click **Create folder**.
 5. To upload a file, enter the folder where it will stay, choose the file in the **Upload file** card and click **Upload file**. To save it with another name, fill in **Save as**.
 6. To tie a user to a folder, enter it and click **New user in this folder**: the form opens with the **Folder** field filled in.
-7. To change the name of a file or a folder, click **Rename** on its row, write the new name, type your current password and click **Change name**. The item stays in the same folder.
-8. To delete a file or a folder, click **Delete** on its row, tick the confirmation box, type your current password and click **Delete for good**.
-9. To send a file to the Telegram bot, to the rclone remote or to S3 right away, click **Telegram**, **rclone** or **S3** on its row. The buttons appear after the destination is saved: see [Destinations](#destinos).
+7. To change the name of a file or a folder, open the **⋯** (More actions) menu of its row, click **Rename**, write the new name, type your current password and click **Change name**. The item stays in the same folder.
+8. To delete a file or a folder, open the **⋯** (More actions) menu of its row, click **Delete**, tick the confirmation box, type your current password and click **Delete for good**.
+9. To send a file to the Telegram bot, to the rclone remote or to S3 right away, open the **⋯** (More actions) menu of its row and click **Telegram**, **rclone** or **S3**. The buttons appear after the destination is saved: see [Destinations](#destinos).
 
 **Expected result:** the saved file is identical to the one the device uploaded, and the Log tab gets the line `File downloaded`, with the administrator, the path and the size. The folder created appears in the list with the notice `Folder created.`, empty, already with the owner and the permission the FTP uses, and stays in the Log tab as `Folder created`. The uploaded file appears in the list with the notice `File uploaded.`, with the owner and the permission of the files that arrive by FTP, and stays in the Log tab as `File uploaded through the panel`. The renamed item appears with the new name and the notice `Name changed.`, with the same content, owner and permission; the deleted one disappears from the list with the notice `Deleted.`. Both stay in the Log tab, as `File or folder renamed` and `File or folder deleted`.
 
@@ -411,9 +411,9 @@ The Files tab shows the folders of `DATA_DIR/dados`, delivers through the browse
 
 | In the list | What appears | What can be done |
 |---|---|---|
-| Folder | Name and date of the last change; inside it, the line `Folder of the FTP user` says whose it is | Enter, by the name or by the **Open** button, rename and delete |
-| File | Name, size and date of the last change | Download, rename and delete; with a saved destination, send to the Telegram bot, to the rclone remote or to S3 |
-| Item marked `symbolic link` or `special file` | Name and date | Rename and delete; the panel neither opens nor downloads it, and shows **does not open here** in place of the button. Deleting a symbolic link deletes only the link, never what it points to |
+| Folder | Name and date of the last change; inside it, the line `Folder of the FTP user` says whose it is | Enter, by the name or by the **Open** button; rename and delete, in the **⋯** (More actions) menu of the row |
+| File | Name, size and date of the last change | Download; rename and delete and, with a saved destination, send to the Telegram bot, to the rclone remote or to S3, in the **⋯** (More actions) menu of the row |
+| Item marked `symbolic link` or `special file` | Name and date | Rename and delete, in the **⋯** (More actions) menu of the row; the panel neither opens nor downloads it, and shows **does not open here** in place of the button. Deleting a symbolic link deletes only the link, never what it points to |
 
 Limits:
 
@@ -493,7 +493,7 @@ The owner of the files gets their own backups through the browser, without depen
 4. Click **Download** on the row of the file. The browser saves the file with the original name.
 5. With the Upload or Full profile, the **New folder** card, below the list, creates an empty folder inside the one that is open.
 6. With the permission to upload through the panel, given by the administrator, the **Upload file** card writes a file into the folder that is open: see [Upload a file through the panel](#enviar-arquivo).
-7. With the Full profile, each row has **Rename** and **Delete**. Both ask for the FTP password of the account itself; deleting also asks for the confirmation box, and there is no recycle bin.
+7. With the Full profile, the **⋯** (More actions) menu of each row has **Rename** and **Delete**. Both ask for the FTP password of the account itself; deleting also asks for the confirmation box, and there is no recycle bin.
 8. Click **Sign out** when done.
 
 **Expected result:** the saved file is identical to the one the device uploaded, and the Log tab, which only the administrator sees, gets the lines `Sign-in` and `File downloaded`, with the name of the FTP user, the path and the size. Folder created, file uploaded, name changed and item deleted get their line, with the same user.
@@ -769,10 +769,10 @@ The largest file the bot sends at once is the one in [`PAINEL_TELEGRAM_MAX_MB`](
 | New with the same access | Opens the form of a new destination of the same type. A blank secret field copies the one of this destination, on the server | Yes, to save |
 | Remove | Deletes the settings, the progress and the secrets of this destination, and only of it. What was already sent stays there, and no file on the server is deleted | Yes |
 
-**Send one file right away.** Once a destination is saved, each file in the [Files](#arquivos) tab gets a button with its name, **Telegram**, **rclone** or **S3**, next to **Download**. The button sends that file to the destination at that moment, with what is saved.
+**Send one file right away.** Once a destination is saved, each file in the [Files](#arquivos) tab gets a button with its name, **Telegram**, **rclone** or **S3**, in the **⋯** (More actions) menu of the row, next to **Download**. The button sends that file to the destination at that moment, with what is saved.
 
 1. Open the **Files** tab and enter the folder of the file.
-2. On the line of the file, click **Telegram**, **rclone** or **S3**.
+2. In the **⋯** (More actions) menu of the file row, click **Telegram**, **rclone** or **S3**.
 3. With more than one destination of that type ready, choose the **Destination that receives** on the next page and click **Send**.
 
 **Expected result:** the page comes back to the same folder with the notice **Telegram bot: file sent**, **rclone remote: file sent** or **S3 storage: file sent**, with the name of the destination when it has one. When the send takes more than 20 seconds, the notice says it continues in the background, and the result appears in the Log tab. When it does not work, the notice gives the reason in one sentence.
@@ -1003,8 +1003,8 @@ Each person who administers the panel has their **own user name and password**. 
 |---|---|---|
 | Create an administrator | Users ➜ **New user**, with the **Administrator** profile | Creates the account. The folder and TLS fields leave the screen, and that of your current password comes in. With the password blank, the panel generates a strong password and shows it **only once** |
 | Change the password, mine or another's | Users ➜ **Change password**, on the row of the administrator | The old password stops working right away and the other sessions of that administrator are ended |
-| Change the name, mine or another's | Users ➜ **Change name**, on the row of the administrator | The sign-in becomes by the new name; the password stays the same |
-| Remove an administrator | Users ➜ **Remove**, on the row of the administrator | The account goes away and its sessions are ended |
+| Change the name, mine or another's | Users ➜ **Change name**, in the **⋯** (More actions) menu of the row of the administrator | The sign-in becomes by the new name; the password stays the same |
+| Remove an administrator | Users ➜ **Remove**, in the **⋯** (More actions) menu of the row of the administrator | The account goes away and its sessions are ended |
 
 **Expected result:** the list comes back with the notice of the change (`Administrator created.`, `Password changed.`, `Name changed.` or `Administrator removed.`, with the notice of the sessions closed) and the new administrator signs in right after, without restarting anything.
 
@@ -1046,7 +1046,7 @@ Every account that signs in to the panel goes through the password **and** the s
 |---|---|---|
 | Set mine up | Sign-in screen, after user and password | The **Set up the second factor** screen shows the QR code and the key. Read it with the app and type the code it shows |
 | Sign in after the setup | Sign-in screen | After user and password, the **Verification code** screen asks for the code from the app |
-| Change device or app | Users ➜ **Second factor**, in the row of the account | Asks for the password of who is in the panel. The key is deleted and, at the next sign-in, the account sets up again, with a new key |
+| Change device or app | Users ➜ **Second factor**, in the **⋯** (More actions) menu of the row of the account | Asks for the password of who is in the panel. The key is deleted and, at the next sign-in, the account sets up again, with a new key |
 | See who has set it up | Users: in the row of the administrator, `second factor on` or `sets up the second factor at the next sign-in`; in the row of the FTP user, the **Second factor** button appears for who has set it up | The Security tab, item **Second factor**, lists the administrators who have not set it up yet |
 
 **Setting it up, step by step:**
@@ -1062,7 +1062,7 @@ Every account that signs in to the panel goes through the password **and** the s
 
 **Signing in:** type user and password as always. The next screen asks for the code; type the one the app shows at that moment and click **Confirm**. The panel only opens after the right code.
 
-**I lost or replaced the device:** ask an administrator to turn off the second factor of your account, in Users ➜ **Second factor**. At the following sign-in, the panel asks for the setup again. Without another administrator, whoever has access to the server turns it off from the terminal:
+**I lost or replaced the device:** ask an administrator to turn off the second factor of your account, in Users ➜ **Second factor**, in the **⋯** (More actions) menu of its row. At the following sign-in, the panel asks for the setup again. Without another administrator, whoever has access to the server turns it off from the terminal:
 
 ```bash
 docker compose exec painel python3 /opt/painel/servidor.py --segundo-fator desligar NAME
@@ -1080,8 +1080,8 @@ For the FTP user, the name takes `ftp.` in front: `--segundo-fator desligar ftp.
 
 | I want to | Where | What happens |
 |---|---|---|
-| Turn mine on | Users ➜ **Second factor**, in my row | The panel shows the QR code and the key. Read it with the app and confirm with the code it shows and your password |
-| Turn off mine or someone else's | Users ➜ **Second factor**, in the row of the account | Asks for your password. The key is deleted and the account goes back to signing in with user and password only |
+| Turn mine on | Users ➜ **Second factor**, in the **⋯** (More actions) menu of my row | The panel shows the QR code and the key. Read it with the app and confirm with the code it shows and your password |
+| Turn off mine or someone else's | Users ➜ **Second factor**, in the **⋯** (More actions) menu of the row of the account | Asks for your password. The key is deleted and the account goes back to signing in with user and password only |
 | See who is without it | Users, in the row of each administrator, or Security tab, item **Second factor of the administrators** | `second factor on` or `no second factor` |
 
 Whoever already had the second factor keeps it when the value of the variable changes, in both directions: the saved key does not change.

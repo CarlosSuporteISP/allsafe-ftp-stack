@@ -23,7 +23,7 @@ from estado import (bloqueios, executar_usuario, impedimento_da_pasta, pastas_do
                     usuarios, vizinhos, vizinhos_de_todos)
 from icones import icone
 from idioma import N, do_comando, t, tn
-from pagina import cabeca, como, e, pagina, quando, tamanho
+from pagina import cabeca, como, e, menu_acoes, pagina, quando, tamanho
 from sessao import sessoes_por_admin
 
 # Perfil ➜ nome na tela e o que a conta pode fazer. O administrador é do painel; os outros quatro são do FTP.
@@ -105,11 +105,11 @@ def lista_usuarios(pedido, sessao, consulta, formulario, token):
     abertas = sessoes_por_admin()
     colunas = 7 if excecoes else 6
     com_fator = fator.ligados()
-    for nome in administradores.ler():
+    for ordem, nome in enumerate(administradores.ler()):
         destino = urllib.parse.quote(nome)
         proprio = nome == sessao['admin']
-        acoes = (f'<a class="botao" href="/administradores/senha?admin={destino}">{icone("chave")}{t("Trocar senha")}</a> '
-                 f'<a class="botao" href="/administradores/nome?admin={destino}">{icone("lapis")}{t("Trocar nome")}</a>')
+        principal = f'<a class="botao" href="/administradores/senha?admin={destino}">{icone("chave")}{t("Trocar senha")}</a>'
+        acoes = f'<a class="botao" href="/administradores/nome?admin={destino}">{icone("lapis")}{t("Trocar nome")}</a>'
         # Ligar, só o próprio administrador; desligar, qualquer um: é a saída de quem perdeu o aparelho.
         if proprio or nome in com_fator:
             acoes += (f' <a class="botao" href="/administradores/fator?admin={destino}">'
@@ -124,8 +124,8 @@ def lista_usuarios(pedido, sessao, consulta, formulario, token):
         linhas.append(f'<tr><td><strong>{e(nome)}</strong>{marca}<span class="perfil">{t(NOME_DO_PERFIL["administrador"])}</span></td>'
                       f'<td class="suave" colspan="{colunas - 2}">'
                       f'{tn(quantas, "Painel inteiro; {n} sessão aberta", "Painel inteiro; {n} sessões abertas")}; {segundo}</td>'
-                      f'<td class="acoes">{acoes}</td></tr>')
-    for nome, pasta in cadastro.items():
+                      f'<td class="acoes">{menu_acoes(f"a{ordem}", nome, principal, acoes)}</td></tr>')
+    for ordem, (nome, pasta) in enumerate(cadastro.items()):
         uso = uso_da_pasta(pasta)
         destino = urllib.parse.quote(nome)
         if pasta:
@@ -138,8 +138,9 @@ def lista_usuarios(pedido, sessao, consulta, formulario, token):
         else:
             celula = f'<span class="suave">{t("fora da pasta dos dados")}</span>'
         mais = ou_mais(uso['parcial'])
-        # A ordem dos botões põe um curto ao lado de um longo: as duas linhas da coluna ficam com largura parecida.
-        acoes = f'<a class="botao" href="/usuarios/editar?usuario={destino}">{icone("lapis")}{t("Editar")}</a>'
+        # Editar fica à vista; o resto vai para o menu da linha, na ordem do mais usado para o que apaga.
+        principal = f'<a class="botao" href="/usuarios/editar?usuario={destino}">{icone("lapis")}{t("Editar")}</a>'
+        acoes = ''
         senha = f' <a class="botao" href="/usuarios/senha?usuario={destino}">{icone("chave")}{t("Trocar senha")}</a>'
         marca = (f' <span class="etiqueta" title="{t("Criado pela instalação, uma vez; removido, não volta sozinho")}">'
                  f'{t("inicial")}</span>' if nome == CFG['ftp_usuario'] else '')
@@ -173,7 +174,7 @@ def lista_usuarios(pedido, sessao, consulta, formulario, token):
                       f'<td data-rotulo="{t("Uso")}">{e(tamanho(uso["bytes"]))}{mais}</td>'
                       f'<td data-rotulo="{t("Arquivos")}">{uso["arquivos"]}{mais}</td>'
                       f'<td class="quando" data-rotulo="{t("Último envio")}">{e(quando(uso["ultimo"]))}</td>{coluna_tls}'
-                      f'<td class="acoes">{acoes}</td></tr>')
+                      f'<td class="acoes">{menu_acoes(f"u{ordem}", nome, principal, acoes)}</td></tr>')
     corpo = ''.join(linhas) or f'<tr><td colspan="{colunas}" class="suave">{t("Nenhum usuário ainda.")}</td></tr>'
     nota_tls = (f'<li><span class="etiqueta atencao">{t("sem TLS")}</span> '
                 + t('Dispensado do TLS pelo administrador, em Editar ou ao criar: a senha e os arquivos desse usuário '

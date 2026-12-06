@@ -29,7 +29,7 @@ from estado import limpar_cache, uso_da_pasta, usuarios
 from icones import icone
 from idioma import N, t
 from limites import downloads_e_taxa, envio_pelo_painel
-from pagina import cabeca, como, e, pagina, quando, tamanho, vazio
+from pagina import cabeca, como, e, menu_acoes, pagina, quando, tamanho, vazio
 from sessao import quem
 
 VAGAS = threading.BoundedSemaphore(DOWNLOADS_MAX)
@@ -230,25 +230,31 @@ def linhas_da_lista(rota, caminho, pastas, arquivos, gerir=False, mais=None):
     base = caminho + '/' if caminho else ''
     linhas = []
     do_tamanho, do_modificado = t('Tamanho'), t('Modificado')
+    # Abrir ou Baixar ficam à vista; renomear, apagar e enviar a um destino vão para o menu da linha.
+    ordem = itertools.count()
     for nome, dados in pastas:
         gestao = botoes_de_gestao(rota, base + nome) if gerir else ''
         destino = e(endereco(rota, "pasta", base + nome))
+        abrir = f'<a class="botao" href="{destino}">{icone("pasta")}{t("Abrir")}</a>'
         linhas.append(f'<tr><td><a class="item" href="{destino}">{icone("pasta")}<strong>{e(visivel(nome))}</strong></a></td>'
                       f'<td class="suave" data-rotulo="{do_tamanho}">{t("pasta")}</td>'
                       f'<td class="quando" data-rotulo="{do_modificado}">{e(quando(dados.st_mtime))}</td>'
-                      f'<td class="acoes"><a class="botao" href="{destino}">{icone("pasta")}{t("Abrir")}</a>{gestao}</td></tr>')
+                      f'<td class="acoes">{menu_acoes(next(ordem), visivel(nome), abrir, gestao)}</td></tr>')
     for nome, dados in arquivos:
         gestao = botoes_de_gestao(rota, base + nome) if gerir else ''
         if stat.S_ISREG(dados.st_mode):
+            baixar = (f'<a class="botao" href="{e(endereco(rota + "/baixar", "arquivo", base + nome))}" download>'
+                      f'{icone("baixar")}{t("Baixar")}</a>')
+            outras = (mais(base + nome) if mais else '') + gestao
             linhas.append(f'<tr><td><span class="item">{icone("arquivo")}{e(visivel(nome))}</span></td><td data-rotulo="{do_tamanho}">{e(tamanho(dados.st_size))}</td>'
                           f'<td class="quando" data-rotulo="{do_modificado}">{e(quando(dados.st_mtime))}</td>'
-                          f'<td class="acoes"><a class="botao" href="{e(endereco(rota + "/baixar", "arquivo", base + nome))}" download>'
-                          f'{icone("baixar")}{t("Baixar")}</a>{mais(base + nome) if mais else ""}{gestao}</td></tr>')
+                          f'<td class="acoes">{menu_acoes(next(ordem), visivel(nome), baixar, outras)}</td></tr>')
         else:
             tipo = t('link simbólico') if stat.S_ISLNK(dados.st_mode) else t('arquivo especial')
+            fechado = f'<span class="suave sem-acao">{t("não abre aqui")}</span>'
             linhas.append(f'<tr><td><span class="item">{icone("atalho")}{e(visivel(nome))}</span> <span class="etiqueta">{tipo}</span></td><td class="suave" data-rotulo="{do_tamanho}">—</td>'
-                          f'<td class="quando" data-rotulo="{do_modificado}">{e(quando(dados.st_mtime))}</td><td class="acoes"><span class="suave sem-acao">{t("não abre aqui")}</span>'
-                          f'{gestao}</td></tr>')
+                          f'<td class="quando" data-rotulo="{do_modificado}">{e(quando(dados.st_mtime))}</td><td class="acoes">'
+                          f'{menu_acoes(next(ordem), visivel(nome), fechado, gestao)}</td></tr>')
     # Na pasta liberada (/pastas/<identificador>) a conta não entra por FTP: o texto da lista vazia não fala dele.
     return ''.join(linhas) or vazio(4, 'pasta', t('Pasta vazia'), t('O que for gravado nela aparece aqui.') if rota.startswith('/pastas/')
                                     else t('O que for enviado para ela por FTP aparece aqui.'))
